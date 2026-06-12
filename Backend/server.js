@@ -158,6 +158,52 @@ app.post("/login", (req, res) => {
     );
 });
 
+async function createDemoUser() {
+
+    db.get(
+        "SELECT * FROM users WHERE email = ?",
+        ["demo@agriconnect.com"],
+        async (err, user) => {
+
+            if (err) {
+                console.error(err);
+                return;
+            }
+
+            if (user) {
+                console.log("Demo user already exists.");
+                return;
+            }
+
+            const hashedPassword =
+                await bcrypt.hash("123456", 10);
+
+            db.run(
+                `INSERT INTO users
+                (name, email, password, role)
+                VALUES (?, ?, ?, ?)`,
+                [
+                    "Demo Farmer",
+                    "demo@agriconnect.com",
+                    hashedPassword,
+                    "farmer"
+                ],
+                (err) => {
+
+                    if (err) {
+                        console.error(err);
+                        return;
+                    }
+
+                    console.log("Demo user created.");
+                }
+            );
+        }
+    );
+}
+
+createDemoUser();
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
