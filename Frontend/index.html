@@ -9,9 +9,9 @@
 </head>
 <body>
 
-    <div class="page">
+    <!-- LANDING SECTION -->
 
-    <section class="hero">
+    <div class="hero">
 
         <h1>🌱 AgriConnect</h1>
 
@@ -20,7 +20,9 @@
             Experts and Cooperatives
         </p>
 
-    </section>
+    </div>
+
+    <!-- LOGIN / REGISTER -->
 
     <div id="authSection">
 
@@ -52,10 +54,23 @@
                 >
 
                 <select id="registerRole" required>
-                    <option value="">Choose Role</option>
-                    <option value="farmer">Farmer</option>
-                    <option value="expert">Expert</option>
-                    <option value="cooperative">Cooperative</option>
+
+                    <option value="">
+                        Select Role
+                    </option>
+
+                    <option value="farmer">
+                        Farmer
+                    </option>
+
+                    <option value="expert">
+                        Expert
+                    </option>
+
+                    <option value="cooperative">
+                        Cooperative
+                    </option>
+
                 </select>
 
                 <button type="submit">
@@ -75,6 +90,7 @@
                 <strong>Demo Account</strong>
 
                 <p>Email: demo@agriconnect.com</p>
+
                 <p>Password: 123456</p>
 
             </div>
@@ -105,11 +121,41 @@
 
     </div>
 
+    <!-- DASHBOARD -->
+
     <div id="dashboard" style="display:none;">
+
+        <!-- NAVBAR -->
 
         <nav class="dashboard-nav">
 
-            <h2>🌱 AgriConnect</h2>
+            <div class="logo">
+                🌱 AgriConnect
+            </div>
+
+            <div class="nav-links">
+
+                <a href="#" data-page="homePage">
+                    Home
+                </a>
+
+                <a href="#" data-page="newsPage">
+                    News
+                </a>
+
+                <a href="#" data-page="agrobotPage">
+                    AgerBot AI
+                </a>
+
+                <a href="#" data-page="expertsPage">
+                    Experts
+                </a>
+
+                <a href="#" data-page="marketplacePage">
+                    Marketplace
+                </a>
+
+            </div>
 
             <button id="logoutBtn">
                 Logout
@@ -117,41 +163,163 @@
 
         </nav>
 
-        <div class="welcome-card">
+        <!-- HOME -->
 
-            <h1 id="welcomeText"></h1>
+        <div id="homePage" class="page-section">
 
-            <p id="roleText"></p>
+            <div class="profile-card">
+
+                <h2>Welcome Back</h2>
+
+                <div class="profile-info">
+
+                    <p>
+                        <strong>Name:</strong>
+                        <span id="profileName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Role:</strong>
+                        <span id="profileRole"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="profileEmail"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="feature-card">
+
+                    <h3>📰 News</h3>
+
+                    <p>
+                        Latest agriculture news
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>🤖 AgerBot AI</h3>
+
+                    <p>
+                        Pest and disease detection
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>👨‍🌾 Experts</h3>
+
+                    <p>
+                        Get professional advice
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>🛒 Marketplace</h3>
+
+                    <p>
+                        Buy and sell products
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="dashboard-grid">
+        <!-- NEWS -->
 
-            <div class="feature-card">
-                <h3>News</h3>
-                <p>Latest Agriculture News</p>
+        <div
+            id="newsPage"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <h1>📰 Agriculture News</h1>
+
+            <p>
+                Latest agriculture updates,
+                market trends and government schemes.
+            </p>
+
+            <div class="coming-soon">
+                Coming Soon
             </div>
 
-            <div class="feature-card">
-                <h3>Agerbot Ai</h3>
-                <p>Pest and disease detection</p>
+        </div>
+
+        <!-- AGERBOT -->
+
+        <div
+            id="agrobotPage"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <h1>🤖 AgerBot AI</h1>
+
+            <p>
+                AI-powered agriculture assistant.
+            </p>
+
+            <div class="coming-soon">
+                Coming Soon
             </div>
 
-            <div class="feature-card">
-                <h3>👨‍🌾 Experts</h3>
-                <p>Get professional advice</p>
+        </div>
+
+        <!-- EXPERTS -->
+
+        <div
+            id="expertsPage"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <h1>👨‍🌾 Experts</h1>
+
+            <p>
+                Connect directly with agricultural experts.
+            </p>
+
+            <div class="coming-soon">
+                Coming Soon
             </div>
 
-            <div class="feature-card">
-                <h3>🛒 Marketplace</h3>
-                <p>Buy and sell products</p>
+        </div>
+
+        <!-- MARKETPLACE -->
+
+        <div
+            id="marketplacePage"
+            class="page-section"
+            style="display:none;"
+        >
+
+            <h1>🛒 Marketplace</h1>
+
+            <p>
+                Buy and sell agricultural products.
+            </p>
+
+            <div class="coming-soon">
+                Coming Soon
             </div>
 
         </div>
 
     </div>
-
-</div>
 
     <script src="js/app.js"></script>
 

@@ -130,19 +130,26 @@ function showDashboard() {
         "authSection"
     ).style.display = "none";
 
+    document.querySelector(".hero").style.display = "none";
+
     document.getElementById(
         "dashboard"
     ).style.display = "block";
 
     document.getElementById(
-        "welcomeText"
-    ).textContent =
-        `Welcome, ${user.name}`;
+    "profileName"
+).textContent =
+    user.name;
 
-    document.getElementById(
-        "roleText"
-    ).textContent =
-        `Role: ${user.role}`;
+document.getElementById(
+    "profileRole"
+).textContent =
+    user.role;
+
+document.getElementById(
+    "profileEmail"
+).textContent =
+    user.email;
 }
 
 /* =========================
