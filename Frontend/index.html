@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriConnect</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- LANDING SECTION -->
+    <!-- LANDING PAGE -->
 
     <div class="hero">
 
@@ -22,9 +22,11 @@
 
     </div>
 
-    <!-- LOGIN / REGISTER -->
+    <!-- AUTH SECTION -->
 
     <div id="authSection">
+
+        <!-- REGISTER -->
 
         <div class="auth-card">
 
@@ -81,6 +83,8 @@
 
         </div>
 
+        <!-- LOGIN -->
+
         <div class="auth-card">
 
             <h2>Login</h2>
@@ -130,107 +134,151 @@
         <nav class="dashboard-nav">
 
             <div class="logo">
+
                 🌱 AgriConnect
+
             </div>
 
             <div class="nav-links">
 
-                <a href="#" data-page="homePage">
-                    Home
-                </a>
+    <button
+        class="nav-btn active"
+        data-page="homePage">
+        Home
+    </button>
 
-                <a href="#" data-page="newsPage">
-                    News
-                </a>
+    <button
+        class="nav-btn"
+        data-page="newsPage">
+        News
+    </button>
 
-                <a href="#" data-page="agrobotPage">
-                    AgerBot AI
-                </a>
+    <button
+        class="nav-btn"
+        data-page="expertsPage">
+        Experts
+    </button>
 
-                <a href="#" data-page="expertsPage">
-                    Experts
-                </a>
-
-                <a href="#" data-page="marketplacePage">
-                    Marketplace
-                </a>
-
-            </div>
-
-            <button id="logoutBtn">
-                Logout
-            </button>
+</div>
 
         </nav>
 
-        <!-- HOME -->
+        <!-- HOME PAGE -->
 
         <div id="homePage" class="page-section">
 
-            <div class="profile-card">
+            <div class="home-layout">
 
-                <h2>Welcome Back</h2>
+                <!-- PROFILE SIDEBAR -->
 
-                <div class="profile-info">
+                <div class="profile-card">
 
-                    <p>
-                        <strong>Name:</strong>
-                        <span id="profileName"></span>
+                    <div class="profile-image">
+
+                        <img
+                            src="https://via.placeholder.com/150"
+                            alt="Profile Picture"
+                        >
+
+                    </div>
+
+                    <h2 id="profileName">
+
+                        Demo Farmer
+
+                    </h2>
+
+                    <p
+                        class="profile-role"
+                        id="profileRole">
+
+                        Farmer
+
                     </p>
 
-                    <p>
-                        <strong>Role:</strong>
-                        <span id="profileRole"></span>
+                    <p
+                        class="profile-email"
+                        id="profileEmail">
+
+                        demo@agriconnect.com
+
                     </p>
 
-                    <p>
-                        <strong>Email:</strong>
-                        <span id="profileEmail"></span>
-                    </p>
+                    <div class="profile-meta">
+
+                        <p>
+                            <strong>Member Since:</strong>
+                            July 2025
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            Active
+                        </p>
+
+                    </div>
+
+                    <div class="profile-actions">
+
+                        <button
+                            id="settingsBtn"
+                            class="settings-btn">
+
+                            ⚙️ Settings
+
+                        </button>
+
+                        <button
+                            id="logoutBtn"
+                            class="logout-btn">
+
+                            🚪 Logout
+
+                        </button>
+
+                    </div>
 
                 </div>
 
-            </div>
+                <!-- DASHBOARD OVERVIEW -->
 
-            <div class="dashboard-grid">
+                <div class="feature-overview">
 
-                <div class="feature-card">
+                    <h2>
+                        Dashboard Overview
+                    </h2>
 
-                    <h3>📰 News</h3>
+                    <div class="dashboard-grid">
 
-                    <p>
-                        Latest agriculture news
-                    </p>
+                        <div class="feature-card">
 
-                </div>
+                            <h3>
+                                📰 News
+                            </h3>
 
-                <div class="feature-card">
+                            <p>
+                                Latest agriculture news,
+                                weather updates and
+                                government schemes.
+                            </p>
 
-                    <h3>🤖 AgerBot AI</h3>
+                        </div>
 
-                    <p>
-                        Pest and disease detection
-                    </p>
+                        <div class="feature-card">
 
-                </div>
+                            <h3>
+                                👨‍🌾 Experts
+                            </h3>
 
-                <div class="feature-card">
+                            <p>
+                                Connect directly with
+                                agricultural experts
+                                for advice.
+                            </p>
 
-                    <h3>👨‍🌾 Experts</h3>
+                        </div>
 
-                    <p>
-                        Get professional advice
-                    </p>
-
-                </div>
-
-                <div class="feature-card">
-
-                    <h3>🛒 Marketplace</h3>
-
-                    <p>
-                        Buy and sell products
-                    </p>
+                    </div>
 
                 </div>
 
@@ -238,90 +286,110 @@
 
         </div>
 
-        <!-- NEWS -->
+        <!-- NEWS PAGE -->
 
         <div
             id="newsPage"
             class="page-section"
-            style="display:none;"
-        >
+            style="display:none;">
 
             <h1>📰 Agriculture News</h1>
 
-            <p>
-                Latest agriculture updates,
-                market trends and government schemes.
-            </p>
-
             <div class="coming-soon">
+
                 Coming Soon
+
             </div>
 
         </div>
 
-        <!-- AGERBOT -->
+        <!-- AGERBOT PAGE -->
 
         <div
-            id="agrobotPage"
+            id="agerbotPage"
             class="page-section"
-            style="display:none;"
-        >
+            style="display:none;">
 
             <h1>🤖 AgerBot AI</h1>
 
-            <p>
-                AI-powered agriculture assistant.
-            </p>
-
             <div class="coming-soon">
+
                 Coming Soon
+
             </div>
 
         </div>
 
-        <!-- EXPERTS -->
+        <!-- EXPERTS PAGE -->
 
         <div
             id="expertsPage"
             class="page-section"
-            style="display:none;"
-        >
+            style="display:none;">
 
             <h1>👨‍🌾 Experts</h1>
 
-            <p>
-                Connect directly with agricultural experts.
-            </p>
-
             <div class="coming-soon">
+
                 Coming Soon
+
             </div>
 
         </div>
 
-        <!-- MARKETPLACE -->
+        <!-- MARKETPLACE PAGE -->
 
         <div
             id="marketplacePage"
             class="page-section"
-            style="display:none;"
-        >
+            style="display:none;">
 
             <h1>🛒 Marketplace</h1>
 
-            <p>
-                Buy and sell agricultural products.
-            </p>
-
             <div class="coming-soon">
+
                 Coming Soon
+
             </div>
 
         </div>
 
+        <div
+    id="settingsPage"
+    class="page-section"
+    style="display:none;">
+
+    <h1>⚙️ Settings</h1>
+
+    <div class="settings-card">
+
+        <h3>Profile Settings</h3>
+
+        <input
+            type="text"
+            id="settingsName"
+            placeholder="Full Name"
+        >
+
+        <input
+            type="email"
+            id="settingsEmail"
+            placeholder="Email"
+        >
+
+        <button id="saveSettingsBtn">
+
+            Save Changes
+
+        </button>
+
     </div>
 
-    <script src="js/app.js"></script>
+</div>
+
+    </div>
+
+    <script src="app.js"></script>
 
 </body>
 </html>
