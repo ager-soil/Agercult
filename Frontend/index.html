@@ -171,72 +171,100 @@
 
                 <!-- PROFILE SIDEBAR -->
 
-                <div class="profile-card">
+               
+        <div class="profile-card">
 
-                    <div class="profile-image">
+    <div class="profile-details">
 
-                        <img
-                            src="https://via.placeholder.com/150"
-                            alt="Profile Picture"
-                        >
+        <div class="profile-left">
 
-                    </div>
+            <div class="profile-image">
 
-                    <h2 id="profileName">
+                <img
+                    src="https://via.placeholder.com/200"
+                    alt="Profile Picture"
+                >
 
-                        Demo Farmer
+            </div>
 
-                    </h2>
+            <h2 id="profileName">
+                Demo Farmer
+            </h2>
 
-                    <p
-                        class="profile-role"
-                        id="profileRole">
+            <p class="profile-role"
+                id="profileRole">
+                Farmer
+            </p>
 
-                        Farmer
+            <p class="profile-email"
+                id="profileEmail">
+                demo@agriconnect.com
+            </p>
 
-                    </p>
+            <div class="profile-actions">
 
-                    <p
-                        class="profile-email"
-                        id="profileEmail">
+                <button
+                    id="settingsBtn"
+                    class="settings-btn">
 
-                        demo@agriconnect.com
+                    ⚙️ Settings
 
-                    </p>
+                </button>
 
-                    <div class="profile-meta">
+                <button
+                    id="logoutBtn"
+                    class="logout-btn">
 
-                        <p>
-                            <strong>Member Since:</strong>
-                            July 2025
-                        </p>
+                    🚪 Logout
 
-                        <p>
-                            <strong>Status:</strong>
-                            Active
-                        </p>
+                </button>
 
-                    </div>
+            </div>
 
-                    <div class="profile-actions">
+        </div>
 
-                        <button
-                            id="settingsBtn"
-                            class="settings-btn">
+        <div class="profile-right">
 
-                            ⚙️ Settings
+            <div class="profile-section">
 
-                        </button>
+                <h3>📍 Farm Information</h3>
 
-                        <button
-                            id="logoutBtn"
-                            class="logout-btn">
+                <p><strong>Location:</strong> Kolkata, West Bengal</p>
 
-                            🚪 Logout
+                <p><strong>Farm Size:</strong> 5 Acres</p>
 
-                        </button>
+                <p><strong>Main Crop:</strong> Rice</p>
 
-                    </div>
+                <p><strong>Soil Type:</strong> Loamy Soil</p>
+
+                <p><strong>Irrigation:</strong> Borewell</p>
+
+            </div>
+
+            <div class="profile-section">
+
+                <h3>👨‍🌾 Farmer Information</h3>
+
+                <p><strong>Experience:</strong> 10 Years</p>
+
+                <p><strong>Phone:</strong> Not Added</p>
+
+                <p><strong>Member Since:</strong> July 2025</p>
+
+                <p><strong>Status:</strong> Active</p>
+
+                <p><strong>Account Type:</strong> Farmer Account</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
 
                 </div>
 
@@ -278,8 +306,43 @@
 
                         </div>
 
+                        <div class="feature-card">
+
+    <h3>
+        🌾 Crop Playbook
+    </h3>
+
+    <p>
+        Practical crop guidance for soil,
+        climate, nutrition and farm management.
+    </p>
+
+</div>
                     </div>
 
+                    <div class="crop-playbook">
+
+    <h2>🌾 Crop Playbook</h2>
+
+    <p>
+        Select a crop to view basic guidance for soil, climate,
+        nutrition and management.
+    </p>
+
+    <select id="cropSelect">
+        <option value="">Select Crop</option>
+        <option value="rice">Rice</option>
+        <option value="wheat">Wheat</option>
+        <option value="tomato">Tomato</option>
+        <option value="potato">Potato</option>
+        <option value="maize">Maize</option>
+    </select>
+
+    <div id="cropInfo" class="crop-info">
+        Please select a crop to view guidance.
+    </div>
+
+</div>
                 </div>
 
             </div>
