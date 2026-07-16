@@ -34,50 +34,18 @@
 
             <form id="registerForm">
 
-                <input
-                    type="text"
-                    id="registerName"
-                    placeholder="Full Name"
-                    required
-                >
-
-                <input
-                    type="email"
-                    id="registerEmail"
-                    placeholder="Email"
-                    required
-                >
-
-                <input
-                    type="password"
-                    id="registerPassword"
-                    placeholder="Password"
-                    required
-                >
+                <input type="text" id="registerName" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
 
                 <select id="registerRole" required>
-
-                    <option value="">
-                        Select Role
-                    </option>
-
-                    <option value="farmer">
-                        Farmer
-                    </option>
-
-                    <option value="expert">
-                        Expert
-                    </option>
-
-                    <option value="cooperative">
-                        Cooperative
-                    </option>
-
+                    <option value="">Select Role</option>
+                    <option value="farmer">Farmer</option>
+                    <option value="expert">Expert</option>
+                    <option value="cooperative">Cooperative</option>
                 </select>
 
-                <button type="submit">
-                    Register
-                </button>
+                <button type="submit">Register</button>
 
             </form>
 
@@ -90,34 +58,17 @@
             <h2>Login</h2>
 
             <div class="demo-account">
-
                 <strong>Demo Account</strong>
-
                 <p>Email: demo@agriconnect.com</p>
-
                 <p>Password: 123456</p>
-
             </div>
 
             <form id="loginForm">
 
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="Email"
-                    required
-                >
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
 
-                <input
-                    type="password"
-                    id="loginPassword"
-                    placeholder="Password"
-                    required
-                >
-
-                <button type="submit">
-                    Login
-                </button>
+                <button type="submit">Login</button>
 
             </form>
 
@@ -133,39 +84,14 @@
 
         <nav class="dashboard-nav">
 
-            <div class="logo">
-
-                🌱 AgriConnect
-
-            </div>
+            <div class="logo">🌱 AgriConnect</div>
 
             <div class="nav-links">
-
-    <button
-        class="nav-btn active"
-        data-page="homePage">
-        Home
-    </button>
-
-    <button
-        class="nav-btn"
-        data-page="newsPage">
-        VirtuFarm
-    </button>
-
-    <button
-        class="nav-btn"
-        data-page="newsPage">
-        AgerBot AI
-    </button>
-
-    <button
-        class="nav-btn"
-        data-page="expertsPage">
-        Experts
-    </button>
-
-</div>
+                <button class="nav-btn active" data-page="homePage">🏠 Home</button>
+                <button class="nav-btn" data-page="virtufarmPage">🚜 VirtuFarm</button>
+                <button class="nav-btn" data-page="agerbotPage">🤖 AgerBot AI</button>
+                <button class="nav-btn" data-page="expertsPage">👨‍🌾 Experts</button>
+            </div>
 
         </nav>
 
@@ -175,146 +101,165 @@
 
             <div class="home-layout">
 
-                <!-- PROFILE SIDEBAR -->
+                <div class="profile-card">
 
-               
-        <div class="profile-card">
+                    <div class="profile-details">
 
-    <div class="profile-details">
+                        <div class="profile-left">
 
-        <div class="profile-left">
+                            <div class="profile-image">
+                                <img src="https://via.placeholder.com/200" alt="Profile Picture">
+                            </div>
 
-            <div class="profile-image">
+                            <h2 id="profileName">Demo Farmer</h2>
+                            <p class="profile-role" id="profileRole">Farmer</p>
+                            <p class="profile-email" id="profileEmail">demo@agriconnect.com</p>
 
-                <img
-                    src="https://via.placeholder.com/200"
-                    alt="Profile Picture"
-                >
+                            <div class="profile-actions">
+                                <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+                                <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+                            </div>
 
-            </div>
+                        </div>
 
-            <h2 id="profileName">
-                Demo Farmer
-            </h2>
+                        <div class="profile-right">
 
-            <p class="profile-role"
-                id="profileRole">
-                Farmer
-            </p>
+                            <div class="profile-section">
+                                <h3>📍 Farm Information</h3>
+                                <p><strong>Location:</strong> <span id="profileLocation">Not added</span></p>
+                                <p><strong>Farm Size:</strong> <span id="profileFarmSize">Not added</span></p>
+                                <p><strong>Main Crop:</strong> <span id="profileMainCrop">Not added</span></p>
+                                <p><strong>Soil Type:</strong> <span id="profileSoilType">Not added</span></p>
+                                <p><strong>Irrigation:</strong> <span id="profileIrrigation">Not added</span></p>
+                            </div>
 
-            <p class="profile-email"
-                id="profileEmail">
-                demo@agriconnect.com
-            </p>
+                            <div class="profile-section">
+                                <h3>👨‍🌾 Farmer Information</h3>
+                                <p><strong>Experience:</strong> <span id="profileExperience">Not added</span></p>
+                                <p><strong>Phone:</strong> <span id="profilePhone">Not added</span></p>
+                                <p><strong>Member Since:</strong> <span id="profileMemberSince">—</span></p>
+                                <p><strong>Account Type:</strong> <span id="profileAccountType">Farmer Account</span></p>
+                            </div>
 
-            <div class="profile-actions">
+                        </div>
 
-                <button
-                    id="settingsBtn"
-                    class="settings-btn">
-
-                    ⚙️ Settings
-
-                </button>
-
-                <button
-                    id="logoutBtn"
-                    class="logout-btn">
-
-                    🚪 Logout
-
-                </button>
-
-            </div>
-
-        </div>
-
-        <div class="profile-right">
-
-            <div class="profile-section">
-
-                <h3>📍 Farm Information</h3>
-
-                <p><strong>Location:</strong> Kolkata, West Bengal</p>
-
-                <p><strong>Farm Size:</strong> 5 Acres</p>
-
-                <p><strong>Main Crop:</strong> Rice</p>
-
-                <p><strong>Soil Type:</strong> Loamy Soil</p>
-
-                <p><strong>Irrigation:</strong> Borewell</p>
-
-            </div>
-
-            <div class="profile-section">
-
-                <h3>👨‍🌾 Farmer Information</h3>
-
-                <p><strong>Experience:</strong> 10 Years</p>
-
-                <p><strong>Phone:</strong> Not Added</p>
-
-                <p><strong>Member Since:</strong> July 2025</p>
-
-                <p><strong>Status:</strong> Active</p>
-
-                <p><strong>Account Type:</strong> Farmer Account</p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-    </div>
-
-</div>
+                    </div>
 
                 </div>
 
-                    <div class="crop-playbook">
+                <div class="crop-playbook">
 
-    <h2>🌾 Crop Playbook</h2>
+                    <h2>🌾 Crop Playbook</h2>
 
-    <p>
-        Select a crop to view basic guidance for soil, climate,
-        nutrition and management.
-    </p>
+                    <p>
+                        Select a crop to view basic guidance for soil, climate,
+                        nutrition and management.
+                    </p>
 
-    <select id="cropSelect">
-        <option value="">Select Crop</option>
-        <option value="rice">Rice</option>
-        <option value="wheat">Wheat</option>
-        <option value="tomato">Tomato</option>
-        <option value="potato">Potato</option>
-        <option value="maize">Maize</option>
-    </select>
+                    <select id="cropSelect">
+                        <option value="">Select Crop</option>
+                        <option value="rice">Rice</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                        <option value="maize">Maize</option>
+                    </select>
 
-    <div id="cropInfo" class="crop-info">
-        Please select a crop to view guidance.
-    </div>
+                    <div id="cropInfo" class="crop-info">
+                        Please select a crop to view guidance.
+                    </div>
 
-</div>
+                    <div id="cropAskAi" class="crop-ask-ai" style="display:none;">
+                        <h4>Ask AgerBot AI about this crop</h4>
+                        <div class="ask-ai-row">
+                            <input type="text" id="cropAskInput" placeholder="e.g. When should I harvest?">
+                            <button id="cropAskBtn">Ask</button>
+                        </div>
+                        <div id="cropAskAnswer" class="crop-ask-answer"></div>
+                    </div>
+
                 </div>
 
             </div>
 
         </div>
 
-        <!-- NEWS PAGE -->
+        <!-- VIRTUFARM PAGE -->
 
-        <div
-            id="newsPage"
-            class="page-section"
-            style="display:none;">
+        <div id="virtufarmPage" class="page-section" style="display:none;">
 
-            <h1>📰 Farm Simulation</h1>
+            <h1>🚜 VirtuFarm — Farm Simulation</h1>
 
-            <div class="coming-soon">
+            <div id="virtufarmStart" class="vf-card">
 
-                Coming Soon
+                <p>Pick a crop and start a simulated farm. Manage water, fertilizer and pests
+                   across the growing season, then harvest for a yield score.</p>
+
+                <select id="vfCropSelect">
+                    <option value="">Select Crop</option>
+                    <option value="rice">Rice</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="tomato">Tomato</option>
+                    <option value="potato">Potato</option>
+                    <option value="maize">Maize</option>
+                </select>
+
+                <button id="vfStartBtn">Start Simulation</button>
+
+            </div>
+
+            <div id="virtufarmDashboard" class="vf-dashboard" style="display:none;">
+
+                <div class="vf-header">
+                    <div>
+                        <h2 id="vfCropName">Crop</h2>
+                        <span id="vfWeatherBadge" class="vf-weather">☀️ sunny</span>
+                    </div>
+                    <div class="vf-day">Day <span id="vfDay">0</span></div>
+                </div>
+
+                <div class="vf-meters">
+
+                    <div class="vf-meter">
+                        <label>💧 Water</label>
+                        <div class="meter-track"><div id="vfWaterBar" class="meter-fill water"></div></div>
+                    </div>
+
+                    <div class="vf-meter">
+                        <label>🌿 Fertilizer</label>
+                        <div class="meter-track"><div id="vfFertilizerBar" class="meter-fill fertilizer"></div></div>
+                    </div>
+
+                    <div class="vf-meter">
+                        <label>❤️ Health</label>
+                        <div class="meter-track"><div id="vfHealthBar" class="meter-fill health"></div></div>
+                    </div>
+
+                    <div class="vf-meter">
+                        <label>🐛 Pest Level</label>
+                        <div class="meter-track"><div id="vfPestBar" class="meter-fill pest"></div></div>
+                    </div>
+
+                </div>
+
+                <p class="vf-stage">Growth stage: <strong id="vfGrowthStage">seedling</strong></p>
+
+                <div class="vf-actions">
+                    <button data-action="water">💧 Water</button>
+                    <button data-action="fertilize">🌿 Fertilize</button>
+                    <button data-action="treatPest">🧪 Treat Pests</button>
+                    <button data-action="advanceDay" class="vf-primary">⏭️ Advance Day</button>
+                    <button data-action="harvest" id="vfHarvestBtn" class="vf-harvest" disabled>🌾 Harvest</button>
+                </div>
+
+                <div id="vfResult" class="vf-result" style="display:none;"></div>
+
+                <div class="vf-log">
+                    <h3>Farm Log</h3>
+                    <ul id="vfLogList"></ul>
+                </div>
+
+                <button id="vfRestartBtn" class="vf-restart">Start a New Simulation</button>
 
             </div>
 
@@ -322,91 +267,135 @@
 
         <!-- AGERBOT PAGE -->
 
-        <div
-            id="agerbotPage"
-            class="page-section"
-            style="display:none;">
+        <div id="agerbotPage" class="page-section" style="display:none;">
 
-            <h1>🤖 AgerBot AI</h1>
+            <h1>🤖 AgerBot AI — Pest &amp; Disease Detection</h1>
 
-            <div class="coming-soon">
+            <div class="ab-card">
 
-                Coming Soon
+                <p>Upload or capture a photo of a leaf, stem or fruit. AgerBot AI will analyze
+                   it for pests and disease and suggest treatment.</p>
+
+                <div id="abGeminiWarning" class="ai-warning" style="display:none;">
+                    ⚠️ Add your Gemini API key in <a href="#" id="abSettingsLink">Settings</a> to use AgerBot AI.
+                </div>
+
+                <select id="abCropSelect">
+                    <option value="">Crop (optional)</option>
+                    <option value="rice">Rice</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="tomato">Tomato</option>
+                    <option value="potato">Potato</option>
+                    <option value="maize">Maize</option>
+                </select>
+
+                <div class="ab-dropzone" id="abDropzone">
+                    <input type="file" id="abFileInput" accept="image/*" capture="environment" hidden>
+                    <div id="abPreviewWrap">
+                        <span>📷 Click to select an image</span>
+                    </div>
+                </div>
+
+                <button id="abAnalyzeBtn" disabled>Analyze Photo</button>
+
+            </div>
+
+            <div id="abResultCard" class="ab-result-card" style="display:none;"></div>
+
+            <div class="ab-history">
+                <h3>Scan History</h3>
+                <div id="abHistoryList" class="ab-history-list"></div>
+            </div>
+
+        </div>
+
+        <!-- EXPERTS PAGE (AI CHAT) -->
+
+        <div id="expertsPage" class="page-section" style="display:none;">
+
+            <h1>👨‍🌾 Expert Consultation</h1>
+
+            <div class="exp-card">
+
+                <div id="expGeminiWarning" class="ai-warning" style="display:none;">
+                    ⚠️ Add your Gemini API key in <a href="#" id="expSettingsLink">Settings</a> to chat with the AI expert.
+                </div>
+
+                <div id="expChatWindow" class="exp-chat-window">
+                    <div class="exp-bubble exp-bot">
+                        👋 Hi, I'm your AgerBot Expert Advisor. Ask me anything about crops, soil,
+                        pests, irrigation or farm planning.
+                    </div>
+                </div>
+
+                <div class="exp-input-row">
+                    <input type="text" id="expInput" placeholder="Type your question...">
+                    <button id="expSendBtn">Send</button>
+                </div>
 
             </div>
 
         </div>
 
-        <!-- EXPERTS PAGE -->
+        <!-- SETTINGS PAGE -->
 
-        <div
-            id="expertsPage"
-            class="page-section"
-            style="display:none;">
+        <div id="settingsPage" class="page-section" style="display:none;">
 
-            <h1>👨‍🌾 Experts</h1>
+            <h1>⚙️ Settings</h1>
 
-            <div class="coming-soon">
+            <div class="settings-card">
 
-                Coming Soon
+                <h3>Profile Settings</h3>
+
+                <input type="text" id="settingsName" placeholder="Full Name">
+                <input type="email" id="settingsEmail" placeholder="Email" disabled>
+                <input type="text" id="settingsLocation" placeholder="Location (e.g. Kolkata, West Bengal)">
+                <input type="text" id="settingsFarmSize" placeholder="Farm Size (e.g. 5 Acres)">
+                <input type="text" id="settingsMainCrop" placeholder="Main Crop">
+                <input type="text" id="settingsSoilType" placeholder="Soil Type">
+                <input type="text" id="settingsIrrigation" placeholder="Irrigation Type">
+                <input type="text" id="settingsExperience" placeholder="Experience (e.g. 10 Years)">
+                <input type="text" id="settingsPhone" placeholder="Phone">
+
+                <button id="saveSettingsBtn">Save Changes</button>
+
+            </div>
+
+            <div class="settings-card ai-config-card">
+
+                <h3>🔑 AI Configuration (Gemini API)</h3>
+
+                <p class="ai-config-hint">
+                    Your Gemini API key powers AgerBot AI and Expert Consultation. It is encrypted
+                    before being stored and never shown again after saving.
+                    Get a key from <strong>Google AI Studio</strong>.
+                </p>
+
+                <div id="geminiKeyStatus" class="gemini-status">Not configured</div>
+
+                <input type="password" id="settingsGeminiKey" placeholder="Paste your Gemini API key">
+                <input type="text" id="settingsGeminiModel" placeholder="Model (default: gemini-2.5-flash)">
+
+                <div class="ai-config-actions">
+                    <button id="saveGeminiKeyBtn">Save Key</button>
+                    <button id="removeGeminiKeyBtn" class="ai-remove-btn">Remove Key</button>
+                </div>
 
             </div>
 
         </div>
-
-        <!-- MARKETPLACE PAGE -->
-
-        <div
-            id="marketplacePage"
-            class="page-section"
-            style="display:none;">
-
-            <h1>🛒 Marketplace</h1>
-
-            <div class="coming-soon">
-
-                Coming Soon
-
-            </div>
-
-        </div>
-
-        <div
-    id="settingsPage"
-    class="page-section"
-    style="display:none;">
-
-    <h1>⚙️ Settings</h1>
-
-    <div class="settings-card">
-
-        <h3>Profile Settings</h3>
-
-        <input
-            type="text"
-            id="settingsName"
-            placeholder="Full Name"
-        >
-
-        <input
-            type="email"
-            id="settingsEmail"
-            placeholder="Email"
-        >
-
-        <button id="saveSettingsBtn">
-
-            Save Changes
-
-        </button>
 
     </div>
 
-</div>
-
-    </div>
-
-    <script src="app.js"></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/profile.js" defer></script>
+    <script src="js/settings.js" defer></script>
+    <script src="js/cropPlaybook.js" defer></script>
+    <script src="js/agerbot.js" defer></script>
+    <script src="js/expert.js" defer></script>
+    <script src="js/virtufarm.js" defer></script>
 
 </body>
 </html>
