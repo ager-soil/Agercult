@@ -173,3 +173,22 @@ if (removeGeminiBtn) {
         }
     });
 }
+
+//Delete Account
+
+document
+.getElementById("deleteAccountBtn")
+.addEventListener("click", () => {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to permanently delete your account?"
+        );
+
+    if(confirmDelete){
+
+        alert("Delete Account API will be connected later.");
+
+    }
+
+});
