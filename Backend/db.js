@@ -33,7 +33,6 @@ function createTables() {
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )
     `, () => {
-
         addColumnIfMissing("users", "location TEXT");
         addColumnIfMissing("users", "farm_size TEXT");
         addColumnIfMissing("users", "main_crop TEXT");
