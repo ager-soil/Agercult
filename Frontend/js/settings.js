@@ -174,21 +174,84 @@ if (removeGeminiBtn) {
     });
 }
 
-//Delete Account
+/* =========================
+   DELETE ACCOUNT
+========================= */
 
-document
-.getElementById("deleteAccountBtn")
-.addEventListener("click", () => {
+const deleteAccountBtn =
+    document.getElementById("deleteAccountBtn");
 
-    const confirmDelete =
-        confirm(
-            "Are you sure you want to permanently delete your account?"
+if (deleteAccountBtn) {
+
+    deleteAccountBtn.addEventListener("click", async () => {
+
+        const firstConfirmation = confirm(
+            "Are you sure you want to permanently delete your account? This action cannot be undone."
         );
 
-    if(confirmDelete){
+        if (!firstConfirmation) {
+            return;
+        }
 
-        alert("Delete Account API will be connected later.");
+        const confirmationText = prompt(
+            'Type DELETE to confirm permanent account deletion.'
+        );
 
-    }
+        if (confirmationText !== "DELETE") {
+            alert("Account deletion cancelled.");
+            return;
+        }
 
-});
+        const originalButtonText =
+            deleteAccountBtn.textContent;
+
+        deleteAccountBtn.disabled = true;
+        deleteAccountBtn.textContent = "Deleting Account...";
+
+        try {
+
+            const { ok, data } = await apiJson(
+                "/api/account",
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (!ok) {
+                alert(
+                    data.message ||
+                    "Failed to delete account"
+                );
+
+                deleteAccountBtn.disabled = false;
+                deleteAccountBtn.textContent =
+                    originalButtonText;
+
+                return;
+            }
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            alert(
+                data.message ||
+                "Your account has been permanently deleted."
+            );
+
+            window.location.href = "index.html";
+
+        } catch (err) {
+
+            console.error(err);
+
+            alert(
+                "Failed to delete the account. Please try again."
+            );
+
+            deleteAccountBtn.disabled = false;
+            deleteAccountBtn.textContent =
+                originalButtonText;
+        }
+
+    });
+}
