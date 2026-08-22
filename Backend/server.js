@@ -104,66 +104,6 @@ function handleAiError(res, err) {
     return res.status(500).json({ success: false, message: "Unexpected server error" });
 }
 
-//UPLOAD CONFIG
-
-const uploadsDirectory = path.join(
-    __dirname,
-    "uploads",
-    "profiles"
-);
-
-fs.mkdirSync(uploadsDirectory, {
-    recursive: true
-});
-
-app.use(
-    "/uploads",
-    express.static(path.join(__dirname, "uploads"))
-);
-
-// MULTER config
-
-const profileStorage = multer.diskStorage({
-    destination: (req, file, callback) => {
-        callback(null, uploadsDirectory);
-    },
-
-    filename: (req, file, callback) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-
-        callback(
-            null,
-            `user-${req.user.id}-${Date.now()}${extension}`
-        );
-    }
-});
-
-const profileUpload = multer({
-    storage: profileStorage,
-
-    limits: {
-        fileSize: 2 * 1024 * 1024
-    },
-
-    fileFilter: (req, file, callback) => {
-        const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
-
-        if (!allowedTypes.includes(file.mimetype)) {
-            return callback(
-                new Error(
-                    "Only JPG, PNG and WebP images are allowed."
-                )
-            );
-        }
-
-        callback(null, true);
-    }
-});
-
 /* =========================
    REGISTER
 ========================= */
@@ -293,7 +233,7 @@ app.post("/api/settings/profile", authenticateToken, async (req, res) => {
                 location = ?, farm_size = ?, main_crop = ?,
                 soil_type = ?, irrigation = ?, experience = ?, phone = ?
              WHERE id = ?`,
-            [profile_picture, name, location, farm_size, main_crop, soil_type, irrigation, experience, phone, req.user.id]
+            [name, location, farm_size, main_crop, soil_type, irrigation, experience, phone, req.user.id]
         );
 
         const user = await dbGet(
