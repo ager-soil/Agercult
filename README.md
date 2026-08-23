@@ -1,4 +1,4 @@
-# 🌱 AgriConnect
+# 🌱 AgerCult
 
 Smart agriculture platform for farmers, experts and cooperatives — profiles, crop
 guidance, a farm simulation game, and Gemini-powered AI tools for pest/disease
