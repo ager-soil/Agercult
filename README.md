@@ -98,3 +98,8 @@ dependency, requires Node 18+).
 - **Database resets** — `Backend/database.sqlite` is a local SQLite file
   (gitignored); delete it to start fresh, it's recreated automatically on the
   next server start along with the demo account.
+
+## Future features additions
+
+1. **PlotCrop** — A graphical dashboard for farm management
+2. **Multi-lingual support**
