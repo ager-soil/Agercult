@@ -11,9 +11,6 @@ detection and instant expert advice.
 2. **Crop Playbooks** — soil/climate/nutrition/management guidance for Rice,
    Wheat, Tomato, Potato and Maize, plus an "Ask AgerBot AI" box for follow-up
    questions.
-3. **VirtuFarm (Farm Simulation)** — pick a crop and run a simulated growing
-   season: water, fertilize and treat pests day by day, handle random weather
-   events, and harvest for a yield score.
 4. **AgerBot AI (Pest & Disease Detection)** — upload or capture a photo of a
    leaf/stem/fruit; Gemini Vision returns a diagnosis, severity, symptoms, and
    organic/chemical treatment recommendations. Scan history is saved per user.
