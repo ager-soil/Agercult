@@ -98,5 +98,4 @@ dependency, requires Node 18+).
 ## Future features additions
 
 1. **PlotCrop** — A graphical dashboard for farm management
-2. **Multi-lingual support**
-3. **Subscription (PlotCrop and Expert)**
+2. **Subscription (PlotCrop and Expert)**
