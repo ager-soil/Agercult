@@ -70,6 +70,94 @@ async function sendExpertMessage() {
     }
 }
 
+const speechButton = document.getElementById("speechButton");
+const expertMessage = document.getElementById("expInput");
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+  speechButton.disabled = true;
+  speechButton.title = "Speech recognition is not supported in this browser";
+} else {
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    speechButton.textContent = "⏹️";
+    speechButton.title = "Stop speaking";
+    speechButton.classList.add("listening");
+  };
+
+  recognition.onresult = (event) => {
+
+    let transcript = "";
+
+    for (
+      let i = event.resultIndex;
+      i < event.results.length;
+      i++
+    ) {
+      transcript += event.results[i][0].transcript;
+    }
+
+    expertMessage.value = transcript;
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+  };
+
+  recognition.onend = function () {
+
+    console.log("Speech recognition session ended");
+
+    // If the user has NOT pressed stop,
+    // automatically start a new recognition session.
+    if (isListening) {
+
+        setTimeout(() => {
+
+            try {
+                recognition.start();
+
+                console.log(
+                    "Agerbot AI Expert: microphone restarted"
+                );
+
+            } catch (error) {
+
+                console.log(
+                    "Could not restart speech recognition:",
+                    error
+                );
+            }
+
+        }, 300);
+
+    } else {
+
+        speechButton.textContent = "🎙️";
+        speechButton.title = "Speak";
+        speechButton.classList.remove("listening");
+    }
+};
+
+  speechButton.addEventListener("click", () => {
+
+    if (speechButton.classList.contains("listening")) {
+      recognition.stop();
+    } else {
+      recognition.start();
+    }
+
+  });
+}
+
 if (expSendBtn) {
 
     expSendBtn.addEventListener("click", sendExpertMessage);
