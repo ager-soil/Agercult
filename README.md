@@ -19,7 +19,8 @@ guidance, and Gemini-powered AI tools for pest/disease detection and instant exp
 
 Each user brings their own **Gemini API key**, entered from **Settings → AI
 Configuration** after logging in. The key is AES-256-GCM encrypted before
-being stored and is never shown again after saving.
+being stored and is never shown again after saving. Keep `ENCRYPTION_SECRET`
+backed up securely: changing it makes previously stored keys unreadable.
 
 ## Quick Start
 
@@ -28,12 +29,7 @@ npm run setup   # installs dependencies + creates .env with generated secrets
 npm start       # starts the server on http://localhost:3000
 ```
 
-Then open **http://localhost:3000** and log in with the demo account:
-
-- Email: `demo@agriconnect.com`
-- Password: `123456`
-
-(The demo account is created automatically the first time the server runs.)
+Then open **http://localhost:3000** and create a new account. New passwords must be at least 12 characters long. The application no longer creates or advertises a shared demo account.
 
 To use AgerBot AI or Expert Consultation, log in, go to **Settings → AI
 Configuration**, and paste a Gemini API key from
@@ -44,7 +40,7 @@ Configuration**, and paste a Gemini API key from
 ```bash
 npm install
 cp .env.example .env
-# edit .env and set JWT_SECRET (and optionally ENCRYPTION_SECRET) to a long random string
+# edit .env and set BOTH secrets to separate random values of at least 32 bytes
 npm start
 ```
 
@@ -73,8 +69,9 @@ Express.
 | Variable            | Required | Description                                              |
 |----------------------|----------|------------------------------------------------------------|
 | `PORT`               | no       | Server port (default `3000`)                               |
-| `JWT_SECRET`         | yes      | Signs login session tokens                                  |
-| `ENCRYPTION_SECRET`  | no       | Encrypts stored Gemini keys (falls back to `JWT_SECRET`)     |
+| `CORS_ORIGINS`       | no       | Comma-separated allowlist for additional frontend origins   |
+| `JWT_SECRET`         | yes      | Signs short-lived login session tokens                       |
+| `ENCRYPTION_SECRET`  | yes      | Separate key used to encrypt stored Gemini API keys           |
 
 Gemini API keys are **not** set via `.env` — each user adds their own from the
 Settings page.
@@ -89,11 +86,17 @@ dependency, requires Node 18+).
 
 - **"Add your Gemini API key" warning** — go to Settings → AI Configuration
   and save a key; AgerBot AI, Expert Consultation and "Ask AI" all need it.
-- **Login/scan/chat suddenly logs you out** — your session token expired
-  (tokens last 7 days); just log in again.
-- **Database resets** — `Backend/database.sqlite` is a local SQLite file
-  (gitignored); delete it to start fresh, it's recreated automatically on the
-  next server start along with the demo account.
+- **Login/scan/chat suddenly logs you out** — session tokens expire after one hour; log in again.
+- **Database resets** — `Backend/database.sqlite` is a local SQLite file (gitignored); deleting it resets local user and application data.
+
+## Security notes
+
+- Registration roles are allowlisted and passwords require at least 12 characters.
+- Login, registration and AI endpoints have request rate limits.
+- CORS allows same-origin requests and explicitly configured additional origins only.
+- Uploads are size-limited and checked against JPEG, PNG and WebP file signatures.
+- AI-generated diagnosis text is rendered as text, not interpreted as HTML.
+- Account deletion removes the account and its associated scans, chat history and farm simulation records.
 
 ## Future features additions
 
