@@ -51,7 +51,7 @@ app.use((req, res, next) => {
 app.use(cors({
     origin(origin, callback) {
         if (!origin) return callback(null, false);
-        if (allowedOrigins.has(origin)) return callback(null, true);
+        try { if (new URL(origin).host === req.get("host") || allowedOrigins.has(origin)) return callback(null, true); } catch {}
         return callback(new Error("Origin is not allowed by CORS"));
     },
     methods: ["GET", "POST", "DELETE", "OPTIONS"],
@@ -164,19 +164,23 @@ function handleAiError(res, err) {
    REGISTER
 ========================= */
 
-app.post("/register", async (req, res) => {
+app.post("/register", rateLimit({ windowMs: 3600000, max: 5, message: "Too many registration attempts. Try again later." }), async (req, res) => {
 
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role } = req.body || {};
 
-    if (!name || !email || !password || !role) {
+    if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string" || typeof role !== "string" || !name.trim() || !email.trim() || !password || !role) {
         return res.status(400).json({
             success: false,
             message: "All fields are required"
         });
     }
 
+    if (!["farmer", "expert", "cooperative"].includes(role)) return res.status(400).json({ success:false, message:"Invalid account role." });
+    if (name.trim().length > 80 || email.trim().length > 254 || password.length < 12 || Buffer.byteLength(password,"utf8") > 72 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return res.status(400).json({ success:false, message:"Enter a valid name and email. Passwords must be at least 12 characters." });
+    }
     try {
-        const existing = await dbGet("SELECT id FROM users WHERE email = ?", [email]);
+        const existing = await dbGet("SELECT id FROM users WHERE email = ?", [email.trim().toLowerCase()]);
 
         if (existing) {
             return res.status(409).json({
@@ -189,7 +193,7 @@ app.post("/register", async (req, res) => {
 
         const result = await dbRun(
             `INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)`,
-            [name, email, hashedPassword, role]
+            [name.trim(), email.trim().toLowerCase(), hashedPassword, role]
         );
 
         res.status(201).json({
@@ -208,11 +212,11 @@ app.post("/register", async (req, res) => {
    LOGIN
 ========================= */
 
-app.post("/login", async (req, res) => {
+app.post("/login", rateLimit({ windowMs: 900000, max: 8, message: "Too many login attempts. Try again in 15 minutes." }), async (req, res) => {
 
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
         return res.status(400).json({
             success: false,
             message: "Email and password are required"
@@ -220,9 +224,9 @@ app.post("/login", async (req, res) => {
     }
 
     try {
-        const user = await dbGet("SELECT * FROM users WHERE email = ?", [email]);
+        const user = await dbGet("SELECT * FROM users WHERE email = ?", [email.trim().toLowerCase()]);
 
-        if (!user) {
+        if (!user || user.email === "demo@agriconnect.com") {
             return res.status(401).json({ success: false, message: "Invalid email or password" });
         }
 
@@ -234,8 +238,8 @@ app.post("/login", async (req, res) => {
 
         const token = jwt.sign(
             { id: user.id, email: user.email, role: user.role },
-            process.env.JWT_SECRET,
-            { expiresIn: "7d" }
+            jwtSecret,
+            { expiresIn: "1h", algorithm: "HS256" }
         );
 
         res.json({
@@ -410,13 +414,13 @@ function parseAgerbotResponse(rawText) {
     }
 }
 
-app.post("/api/agerbot/scan", authenticateToken, upload.single("image"), async (req, res) => {
+app.post("/api/agerbot/scan", authenticateToken, rateLimit({ windowMs:60000, max:8, message:"Too many scans. Please wait a minute." }), upload.single("image"), validateImageUpload, async (req, res) => {
 
     if (!req.file) {
         return res.status(400).json({ success: false, message: "An image file is required" });
     }
 
-    const crop = req.body.crop || "";
+    const crop = typeof req.body.crop === "string" ? req.body.crop.trim().slice(0,80) : "";
 
     try {
         const { apiKey, model } = await getGeminiCredentials(req.user.id);
@@ -489,11 +493,11 @@ Give practical, safe, actionable advice on crops, soil, irrigation, pests, weath
 management. Keep replies concise (a few short paragraphs or a bullet list). If asked something unrelated
 to agriculture, politely steer the conversation back to farming topics.`;
 
-app.post("/api/expert/chat", authenticateToken, async (req, res) => {
+app.post("/api/expert/chat", authenticateToken, rateLimit({ windowMs:60000, max:20, message:"Too many messages. Please wait a minute." }), async (req, res) => {
 
-    const { message } = req.body;
+    const { message } = req.body || {};
 
-    if (!message || !message.trim()) {
+    if (typeof message !== "string" || !message.trim() || message.length > 4000) {
         return res.status(400).json({ success: false, message: "Message cannot be empty" });
     }
 
@@ -545,31 +549,26 @@ app.get("/api/expert/history", authenticateToken, async (req, res) => {
     }
 });
 
-async function createDemoUser() {
-
+app.delete("/api/account", authenticateToken, rateLimit({windowMs:3600000,max:3,message:"Too many deletion attempts. Try again later."}), async (req,res) => {
     try {
-        const existing = await dbGet("SELECT id FROM users WHERE email = ?", ["demo@agriconnect.com"]);
-
-        if (existing) {
-            console.log("Demo user already exists.");
-            return;
-        }
-
-        const hashedPassword = await bcrypt.hash("123456", 10);
-
-        await dbRun(
-            `INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)`,
-            ["Demo Farmer", "demo@agriconnect.com", hashedPassword, "farmer"]
-        );
-
-        console.log("Demo user created.");
-
+        await dbRun("DELETE FROM scans WHERE user_id = ?", [req.user.id]);
+        await dbRun("DELETE FROM chat_messages WHERE user_id = ?", [req.user.id]);
+        await dbRun("DELETE FROM farm_logs WHERE user_id = ?", [req.user.id]);
+        await dbRun("DELETE FROM farm_simulations WHERE user_id = ?", [req.user.id]);
+        await dbRun("DELETE FROM users WHERE id = ?", [req.user.id]);
+        res.json({success:true,message:"Your account and associated data have been deleted."});
     } catch (err) {
-        console.error("Failed to create demo user:", err.message);
+        console.error("Account deletion failed:",err);
+        res.status(500).json({success:false,message:"Failed to delete account data."});
     }
-}
+});
 
-createDemoUser();
+app.use((err,req,res,next)=>{
+    if(err&&err.name==="MulterError") return res.status(err.code==="LIMIT_FILE_SIZE"?413:400).json({success:false,message:err.code==="LIMIT_FILE_SIZE"?"Image must be 4 MB or smaller.":"Invalid image upload."});
+    if(err&&err.message==="Origin is not allowed by CORS") return res.status(403).json({success:false,message:"Origin not allowed."});
+    console.error("Request error:",err);
+    res.status(500).json({success:false,message:"Unexpected server error."});
+});
 
 const PORT = process.env.PORT || 3000;
 
