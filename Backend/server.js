@@ -1,6 +1,5 @@
 require("dotenv").config();
 const multer = require("multer");
-const fs = require("fs");
 const path = require("path");
 
 const express = require("express");
@@ -14,6 +13,54 @@ const { encrypt, decrypt } = require("./utils/crypto");
 const gemini = require("./utils/gemini");
 
 const app = express();
+const jwtSecret = process.env.JWT_SECRET || "";
+const encryptionSecret = process.env.ENCRYPTION_SECRET || "";
+if (Buffer.byteLength(jwtSecret) < 32) throw new Error("JWT_SECRET must be a random value of at least 32 bytes.");
+if (Buffer.byteLength(encryptionSecret) < 32) throw new Error("ENCRYPTION_SECRET must be a separate random value of at least 32 bytes.");
+
+const allowedOrigins = new Set((process.env.CORS_ORIGINS || process.env.APP_ORIGIN || "").split(",").map(v => v.trim()).filter(Boolean));
+const rateBuckets = new Map();
+function rateLimit({ windowMs, max, message }) {
+    return (req, res, next) => {
+        const now = Date.now();
+        const key = `${req.ip}:${req.baseUrl}${req.path}`;
+        let bucket = rateBuckets.get(key);
+        if (!bucket || now >= bucket.resetAt) {
+            bucket = { count: 0, resetAt: now + windowMs };
+            rateBuckets.set(key, bucket);
+        }
+        bucket.count += 1;
+        if (rateBuckets.size > 5000) {
+            for (const [entry, value] of rateBuckets) if (now >= value.resetAt) rateBuckets.delete(entry);
+        }
+        res.set("RateLimit-Limit", String(max));
+        res.set("RateLimit-Remaining", String(Math.max(0, max - bucket.count)));
+        if (bucket.count > max) return res.status(429).json({ success: false, message });
+        next();
+    };
+}
+app.use((req, res, next) => {
+    res.set({
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()"
+    });
+    next();
+});
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin) return callback(null, false);
+        if (allowedOrigins.has(origin)) return callback(null, true);
+        return callback(new Error("Origin is not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
+    maxAge: 600
+}));
+app.use(express.json({ limit: "1mb" }));
+
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: 4 * 1024 * 1024 },
@@ -25,8 +72,18 @@ const upload = multer({
     }
 });
 
-app.use(cors());
-app.use(express.json());
+function validateImageUpload(req, res, next) {
+    if (!req.file) return next();
+    const bytes = req.file.buffer;
+    let mime = null;
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mime = "image/jpeg";
+    else if (bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) mime = "image/png";
+    else if (bytes.length >= 12 && bytes.toString("ascii",0,4) === "RIFF" && bytes.toString("ascii",8,12) === "WEBP") mime = "image/webp";
+    if (!mime) return res.status(415).json({ success:false, message:"Upload a valid JPEG, PNG, or WebP image." });
+    req.file.mimetype = mime;
+    next();
+}
+
 app.use(
     express.static(
         path.join(__dirname, "../Frontend")
