@@ -226,7 +226,7 @@ app.post("/login", rateLimit({ windowMs: 900000, max: 8, message: "Too many logi
     try {
         const user = await dbGet("SELECT * FROM users WHERE email = ?", [email.trim().toLowerCase()]);
 
-        if (!user || user.email === "demo@agriconnect.com") {
+        if (!user) {
             return res.status(401).json({ success: false, message: "Invalid email or password" });
         }
 
@@ -550,6 +550,9 @@ app.get("/api/expert/history", authenticateToken, async (req, res) => {
 });
 
 app.delete("/api/account", authenticateToken, rateLimit({windowMs:3600000,max:3,message:"Too many deletion attempts. Try again later."}), async (req,res) => {
+    if (req.user.email === "demo@agriconnect.com") {
+        return res.status(403).json({success:false,message:"The shared demo account cannot be deleted."});
+    }
     try {
         await dbRun("DELETE FROM scans WHERE user_id = ?", [req.user.id]);
         await dbRun("DELETE FROM chat_messages WHERE user_id = ?", [req.user.id]);
