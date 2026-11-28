@@ -64,7 +64,6 @@
     current=code;localStorage.setItem("agercult-language",code);apply();
   }
   function recognitionLanguage(){
-    const map={"brx-IN":"hi-IN","doi-IN":"hi-IN","ks-IN":"ks-IN","kok-IN":"kok-IN","mai-IN":"mai-IN","mni-IN":"mni-IN","sa-IN":"hi-IN","sat-IN":"sat-IN","sd-IN":"sd-IN"};
     return getLanguage();
   }
   function attachVoice(input,button){
