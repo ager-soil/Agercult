@@ -2,28 +2,51 @@ const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
 
 const dbPath = path.join(__dirname, "database.sqlite");
+let resolveReady;
+let rejectReady;
+const ready = new Promise((resolve, reject) => {
+    resolveReady = resolve;
+    rejectReady = reject;
+});
 
 const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error("Database connection failed:", err.message);
-    } else {
-        console.log("Connected to SQLite database.");
-        createTables();
+        rejectReady(err);
+        return;
     }
+
+    console.log("Connected to SQLite database.");
+    initializeDatabase().then(resolveReady).catch(rejectReady);
 });
 
-function addColumnIfMissing(table, columnDef) {
-    const columnName = columnDef.split(" ")[0];
-    db.run(`ALTER TABLE ${table} ADD COLUMN ${columnDef}`, (err) => {
-        if (err && !/duplicate column name/i.test(err.message)) {
-            console.error(`Failed to add column ${columnName} to ${table}:`, err.message);
-        }
+function dbRun(sql, params = []) {
+    return new Promise((resolve, reject) => {
+        db.run(sql, params, function (err) {
+            if (err) reject(err);
+            else resolve(this);
+        });
     });
 }
 
-function createTables() {
+function dbAll(sql, params = []) {
+    return new Promise((resolve, reject) => {
+        db.all(sql, params, (err, rows) => {
+            if (err) reject(err);
+            else resolve(rows);
+        });
+    });
+}
 
-    db.run(`
+async function addColumnIfMissing(table, columnDef) {
+    const columnName = columnDef.split(" ")[0];
+    const columns = await dbAll(`PRAGMA table_info(${table})`);
+    if (columns.some(column => column.name === columnName)) return;
+    await dbRun(`ALTER TABLE ${table} ADD COLUMN ${columnDef}`);
+}
+
+async function initializeDatabase() {
+    await dbRun(`
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
@@ -32,19 +55,24 @@ function createTables() {
             role TEXT NOT NULL,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )
-    `, () => {
-        addColumnIfMissing("users", "location TEXT");
-        addColumnIfMissing("users", "farm_size TEXT");
-        addColumnIfMissing("users", "main_crop TEXT");
-        addColumnIfMissing("users", "soil_type TEXT");
-        addColumnIfMissing("users", "irrigation TEXT");
-        addColumnIfMissing("users", "experience TEXT");
-        addColumnIfMissing("users", "phone TEXT");
-        addColumnIfMissing("users", "gemini_api_key_enc TEXT");
-        addColumnIfMissing("users", "gemini_model TEXT");
-    });
+    `);
 
-    db.run(`
+    const userColumns = [
+        "location TEXT",
+        "farm_size TEXT",
+        "main_crop TEXT",
+        "soil_type TEXT",
+        "irrigation TEXT",
+        "experience TEXT",
+        "phone TEXT",
+        "gemini_api_key_enc TEXT",
+        "gemini_model TEXT"
+    ];
+    for (const columnDef of userColumns) {
+        await addColumnIfMissing("users", columnDef);
+    }
+
+    await dbRun(`
         CREATE TABLE IF NOT EXISTS scans (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
@@ -56,7 +84,7 @@ function createTables() {
         )
     `);
 
-    db.run(`
+    await dbRun(`
         CREATE TABLE IF NOT EXISTS chat_messages (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
@@ -67,7 +95,7 @@ function createTables() {
         )
     `);
 
-    db.run(`
+    await dbRun(`
         CREATE TABLE IF NOT EXISTS farm_simulations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER UNIQUE NOT NULL,
@@ -87,7 +115,7 @@ function createTables() {
         )
     `);
 
-    db.run(`
+    await dbRun(`
         CREATE TABLE IF NOT EXISTS farm_logs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL,
@@ -101,4 +129,5 @@ function createTables() {
     console.log("Tables checked/created.");
 }
 
+db.ready = ready;
 module.exports = db;
