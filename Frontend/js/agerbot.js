@@ -24,7 +24,8 @@ if(abDropzone&&abFileInput){
         reader.readAsDataURL(file);
     });
 }
-const SEVERITY_LABELS={none:"✅ Healthy",low:"🟡 Low Severity",medium:"🟠 Medium Severity",high:"🔴 High Severity"};\nfunction aiLabel(key,fallback){return window.AgerCultI18n?.translate(key)||fallback;}
+const SEVERITY_LABELS={none:"✅ Healthy",low:"🟡 Low Severity",medium:"🟠 Medium Severity",high:"🔴 High Severity"};
+function aiLabel(key,fallback){return window.AgerCultI18n?.translate(key)||fallback;}
 function safeText(v,fallback=""){return typeof v==="string"?v:fallback;}
 function safeList(v){return Array.isArray(v)?v.filter(x=>typeof x==="string").slice(0,20):[];}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt;return n;}
