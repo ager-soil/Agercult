@@ -955,3 +955,26 @@ body{
     color:white;
     cursor:pointer;
 }
+
+/* LANGUAGE SELECTORS AND VOICE INPUT */
+.language-select{
+    padding:9px 12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    background:#fff;
+    color:#1f2937;
+    max-width:100%;
+}
+#cropAskMic{
+    min-width:48px;
+    padding:10px 14px;
+}
+#speechButton.listening,
+#cropAskMic[aria-pressed="true"]{
+    background:#b91c1c;
+    color:#fff;
+}
+@media(max-width:600px){
+    .language-select{width:100%;}
+    .nav-links .language-select{min-width:180px;}
+}
