@@ -129,7 +129,8 @@ if (!SpeechRecognition) {
       recognition.stop();
     } else {
       try {
-        recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";\n        recognition.start();
+        recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
+        recognition.start();
       } catch (error) {
         console.error("Could not start speech recognition:", error);
       }
