@@ -606,5 +606,7 @@ db.ready.then(() => {
     });
 }).catch((err) => {
     console.error("Database initialization failed; server was not started:", err);
-    process.exitCode = 1;
+    db.close(() => {
+        process.exitCode = 1;
+    });
 });
