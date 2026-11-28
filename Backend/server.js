@@ -442,7 +442,8 @@ app.post("/api/agerbot/scan", authenticateToken, rateLimit({ windowMs:60000, max
         return res.status(400).json({ success: false, message: "An image file is required" });
     }
 
-    const crop = typeof req.body.crop === "string" ? req.body.crop.trim().slice(0,80) : "";\n    const responseLanguage = getResponseLanguage(req.body.language);
+    const crop = typeof req.body.crop === "string" ? req.body.crop.trim().slice(0,80) : "";
+    const responseLanguage = getResponseLanguage(req.body.language);
 
     try {
         const { apiKey, model } = await getGeminiCredentials(req.user.id);
@@ -454,7 +455,9 @@ app.post("/api/agerbot/scan", authenticateToken, rateLimit({ windowMs:60000, max
         const rawText = await gemini.generateVision({
             apiKey,
             model,
-            systemInstruction: AGERBOT_SYSTEM_PROMPT + `\\n\\nWrite all farmer-facing text in ${responseLanguage}. Preserve the exact JSON structure and English severity enum values.`,
+            systemInstruction: AGERBOT_SYSTEM_PROMPT + `\
+\
+Write all farmer-facing text in ${responseLanguage}. Preserve the exact JSON structure and English severity enum values.`,
             prompt,
             imageBase64: req.file.buffer.toString("base64"),
             mimeType: req.file.mimetype
@@ -517,7 +520,8 @@ to agriculture, politely steer the conversation back to farming topics.`;
 
 app.post("/api/expert/chat", authenticateToken, rateLimit({ windowMs:60000, max:20, message:"Too many messages. Please wait a minute." }), async (req, res) => {
 
-    const { message } = req.body || {};\n    const responseLanguage = getResponseLanguage(req.body && req.body.language);
+    const { message } = req.body || {};
+    const responseLanguage = getResponseLanguage(req.body && req.body.language);
 
     if (typeof message !== "string" || !message.trim() || message.length > 4000) {
         return res.status(400).json({ success: false, message: "Message cannot be empty" });
@@ -541,7 +545,9 @@ app.post("/api/expert/chat", authenticateToken, rateLimit({ windowMs:60000, max:
         const reply = await gemini.generateText({
             apiKey,
             model,
-            systemInstruction: EXPERT_SYSTEM_PROMPT + `\\n\\nRespond in ${responseLanguage}. Use clear, locally understandable agricultural language. Keep crop names, measurements and chemical names unambiguous.`,
+            systemInstruction: EXPERT_SYSTEM_PROMPT + `\
+\
+Respond in ${responseLanguage}. Use clear, locally understandable agricultural language. Keep crop names, measurements and chemical names unambiguous.`,
             messages: [...history, { role: "user", content: message }]
         });
 
