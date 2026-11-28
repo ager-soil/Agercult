@@ -47,7 +47,7 @@ async function sendExpertMessage() {
 
         const { ok, data } = await apiJson("/api/expert/chat", {
             method: "POST",
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message, language: window.AgerCultI18n?.getLanguage() || "en-IN" })
         });
 
         if (!ok) {
@@ -83,7 +83,7 @@ if (!SpeechRecognition) {
 
   const recognition = new SpeechRecognition();
 
-  recognition.lang = "en-IN";
+  recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
   recognition.continuous = false;
   recognition.interimResults = true;
 
@@ -94,6 +94,7 @@ if (!SpeechRecognition) {
     speechButton.textContent = "⏹️";
     speechButton.title = "Stop speaking";
     speechButton.classList.add("listening");
+    speechButton.setAttribute("aria-pressed", "true");
   };
 
   recognition.onresult = (event) => {
@@ -120,6 +121,7 @@ if (!SpeechRecognition) {
     speechButton.textContent = "🎙️";
     speechButton.title = "Speak";
     speechButton.classList.remove("listening");
+    speechButton.setAttribute("aria-pressed", "false");
   };
 
   speechButton.addEventListener("click", () => {
@@ -129,6 +131,7 @@ if (!SpeechRecognition) {
       recognition.stop();
     } else {
       try {
+        recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
         recognition.start();
       } catch (error) {
         console.error("Could not start speech recognition:", error);

@@ -15,10 +15,12 @@
 
         <h1>🌱 AgerCult</h1>
 
-        <p>
+        <p data-i18n="tagline">
             Smart Agriculture Platform for Farmers,
             Experts and Cooperatives
         </p>
+        <label for="landingLanguage" data-i18n="language">Language</label>
+        <select id="landingLanguage" class="language-select" aria-label="Choose language"></select>
 
     </div>
 
@@ -30,22 +32,22 @@
 
         <div class="auth-card">
 
-            <h2>Create Account</h2>
+            <h2 data-i18n="createAccount">Create Account</h2>
 
             <form id="registerForm">
 
-                <input type="text" id="registerName" placeholder="Full Name" required>
-                <input type="email" id="registerEmail" placeholder="Email" required>
-                <input type="password" id="registerPassword" placeholder="Password (at least 12 characters)" minlength="12" maxlength="72" required>
+                <input type="text" id="registerName" placeholder="Full Name" data-i18n-placeholder="fullName" required>
+                <input type="email" id="registerEmail" placeholder="Email" data-i18n-placeholder="email" required>
+                <input type="password" id="registerPassword" placeholder="Password (at least 12 characters)" data-i18n-placeholder="passwordHint" minlength="12" maxlength="72" required>
 
                 <select id="registerRole" required>
-                    <option value="">Select Role</option>
-                    <option value="farmer">Farmer</option>
-                    <option value="expert">Expert</option>
-                    <option value="cooperative">Cooperative</option>
+                    <option value="" data-i18n="selectRole">Select Role</option>
+                    <option value="farmer" data-i18n="farmer">Farmer</option>
+                    <option value="expert" data-i18n="expert">Expert</option>
+                    <option value="cooperative" data-i18n="cooperative">Cooperative</option>
                 </select>
 
-                <button type="submit">Register</button>
+                <button type="submit" data-i18n="register">Register</button>
 
             </form>
 
@@ -55,7 +57,7 @@
 
         <div class="auth-card">
 
-            <h2>Login</h2>
+            <h2 data-i18n="login">Login</h2>
 
             <form id="loginForm">
 
@@ -81,10 +83,12 @@
             <div class="logo">🌱 AgerCult</div>
 
             <div class="nav-links">
-                <button class="nav-btn active" data-page="homePage">🏠 Home</button>
+                <label for="dashboardLanguage" data-i18n="language">Language</label>
+                <select id="dashboardLanguage" class="language-select" aria-label="Choose language"></select>
+                <button class="nav-btn active" data-page="homePage" data-i18n="home">🏠 Home</button>
                 <button class="nav-btn" data-page="virtufarmPage">📊 PlotCrop</button>
-                <button class="nav-btn" data-page="agerbotPage">🤖 AgerBot AI</button>
-                <button class="nav-btn" data-page="expertsPage">👨‍🌾 Experts</button>
+                <button class="nav-btn" data-page="agerbotPage" data-i18n="agerbot">🤖 AgerBot AI</button>
+                <button class="nav-btn" data-page="expertsPage" data-i18n="experts">👨‍🌾 Experts</button>
             </div>
 
         </nav>
@@ -110,8 +114,8 @@
                             <p class="profile-email" id="profileEmail">you@example.com</p>
 
                             <div class="profile-actions">
-                                <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
-                                <button id="logoutBtn" class="logout-btn">🚪 Logout</button>
+                                <button id="settingsBtn" class="settings-btn" data-i18n="settings">⚙️ Settings</button>
+                                <button id="logoutBtn" class="logout-btn" data-i18n="logout">🚪 Logout</button>
                             </div>
 
                         </div>
@@ -119,7 +123,7 @@
                         <div class="profile-right">
 
                             <div class="profile-section">
-                                <h3>📍 Farm Information</h3>
+                                <h3 data-i18n="farmInformation">📍 Farm Information</h3>
                                 <p><strong>Location:</strong> <span id="profileLocation">Not added</span></p>
                                 <p><strong>Farm Size:</strong> <span id="profileFarmSize">Not added</span></p>
                                 <p><strong>Main Crop:</strong> <span id="profileMainCrop">Not added</span></p>
@@ -128,7 +132,7 @@
                             </div>
 
                             <div class="profile-section">
-                                <h3>👨‍🌾 Farmer Information</h3>
+                                <h3 data-i18n="farmerInformation">👨‍🌾 Farmer Information</h3>
                                 <p><strong>Experience:</strong> <span id="profileExperience">Not added</span></p>
                                 <p><strong>Phone:</strong> <span id="profilePhone">Not added</span></p>
                                 <p><strong>Member Since:</strong> <span id="profileMemberSince">—</span></p>
@@ -143,15 +147,15 @@
 
                 <div class="crop-playbook">
 
-                    <h2>🌾 Crop Playbook</h2>
+                    <h2 data-i18n="cropPlaybook">🌾 Crop Playbook</h2>
 
-                    <p>
+                    <p data-i18n="cropPlaybookHelp">
                         Select a crop to view basic guidance for soil, climate,
                         nutrition and management.
                     </p>
 
                     <select id="cropSelect">
-                        <option value="">Select Crop</option>
+                        <option value="" data-i18n="selectCrop">Select Crop</option>
                         <option value="rice">Rice</option>
                         <option value="wheat">Wheat</option>
                         <option value="tomato">Tomato</option>
@@ -160,14 +164,15 @@
                     </select>
 
                     <div id="cropInfo" class="crop-info">
-                        Please select a crop to view guidance.
+                        <span data-i18n="selectCropGuidance">Please select a crop to view guidance.</span>
                     </div>
 
                     <div id="cropAskAi" class="crop-ask-ai" style="display:none;">
-                        <h4>Ask AgerBot AI about this crop</h4>
+                        <h4 data-i18n="askAgerbot">Ask AgerBot AI about this crop</h4>
                         <div class="ask-ai-row">
-                            <input type="text" id="cropAskInput" placeholder="e.g. When should I harvest?">
-                            <button id="cropAskBtn">Ask</button>
+                            <input type="text" id="cropAskInput" placeholder="e.g. When should I harvest?" data-i18n-placeholder="typeQuestion">
+                            <button type="button" id="cropAskMic" title="Voice input" aria-label="Voice input">🎙️</button>
+                            <button id="cropAskBtn" data-i18n="ask">Ask</button>
                         </div>
                         <div id="cropAskAnswer" class="crop-ask-answer"></div>
                     </div>
@@ -251,11 +256,11 @@
 
         <div id="agerbotPage" class="page-section" style="display:none;">
 
-            <h1>🤖 AgerBot AI — Pest &amp; Disease Detection</h1>
+            <h1 data-i18n="pestDisease">🤖 AgerBot AI — Pest &amp; Disease Detection</h1>
 
             <div class="ab-card">
 
-                <p>Upload or capture a photo of a leaf, stem or fruit. AgerBot AI will analyze
+                <p data-i18n="uploadPhoto">Upload or capture a photo of a leaf, stem or fruit. AgerBot AI will analyze
                    it for pests and disease and suggest treatment.</p>
 
                 <div id="abGeminiWarning" class="ai-warning" style="display:none;">
@@ -278,14 +283,14 @@
                     </div>
                 </div>
 
-                <button id="abAnalyzeBtn" disabled>Analyze Photo</button>
+                <button id="abAnalyzeBtn" disabled data-i18n="analyzePhoto">Analyze Photo</button>
 
             </div>
 
             <div id="abResultCard" class="ab-result-card" style="display:none;"></div>
 
             <div class="ab-history">
-                <h3>Scan History</h3>
+                <h3 data-i18n="scanHistory">Scan History</h3>
                 <div id="abHistoryList" class="ab-history-list"></div>
             </div>
 
@@ -295,7 +300,7 @@
 
         <div id="expertsPage" class="page-section" style="display:none;">
 
-            <h1>👨‍🌾 Expert Consultation</h1>
+            <h1 data-i18n="experts">👨‍🌾 Expert Consultation</h1>
 
             <div class="exp-card">
 
@@ -311,9 +316,9 @@
                 </div>
 
                 <div class="exp-input-row">
-                    <input type="text" id="expInput" placeholder="Type your question...">
-                    <button type="button" id="speechButton" title="Speak" aria-label="Start voice input">🎙️</button>
-                    <button id="expSendBtn">Send</button>
+                    <input type="text" id="expInput" placeholder="Type your question..." data-i18n-placeholder="typeQuestion">
+                    <button type="button" id="speechButton" title="Speak" aria-label="Start voice input" data-i18n-title="voiceInput">🎙️</button>
+                    <button id="expSendBtn" data-i18n="send">Send</button>
                 </div>
 
             </div>
@@ -324,11 +329,11 @@
 
         <div id="settingsPage" class="page-section" style="display:none;">
 
-            <h1>⚙️ Settings</h1>
+            <h1 data-i18n="settings">⚙️ Settings</h1>
 
             <div class="settings-card">
 
-                <h3>Profile Settings</h3>
+                <h3 data-i18n="profileSettings">Profile Settings</h3>
 
                 <input type="text" id="settingsName" placeholder="Full Name">
                 <input type="email" id="settingsEmail" placeholder="Email" disabled>
@@ -340,14 +345,14 @@
                 <input type="text" id="settingsExperience" placeholder="Experience (e.g. 10 Years)">
                 <input type="text" id="settingsPhone" placeholder="Phone">
 
-                <button id="saveSettingsBtn">Save Changes</button>
+                <button id="saveSettingsBtn" data-i18n="saveChanges">Save Changes</button>
                 <button id="deleteAccountBtn">Delete Account</button>
 
             </div>
 
             <div class="settings-card ai-config-card">
 
-                <h3>🔑 AI Configuration (Gemini API)</h3>
+                <h3 data-i18n="aiConfiguration">🔑 AI Configuration (Gemini API)</h3>
 
                 <p class="ai-config-hint">
                     Your Gemini API key powers AgerBot AI and Expert Consultation. It is encrypted
@@ -372,6 +377,7 @@
     </div>
 
     <script src="js/api.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script src="js/auth.js" defer></script>
     <script src="js/nav.js" defer></script>
     <script src="js/profile.js" defer></script>

@@ -25,12 +25,13 @@ if(abDropzone&&abFileInput){
     });
 }
 const SEVERITY_LABELS={none:"✅ Healthy",low:"🟡 Low Severity",medium:"🟠 Medium Severity",high:"🔴 High Severity"};
+function aiLabel(key,fallback){return window.AgerCultI18n?.translate(key)||fallback;}
 function safeText(v,fallback=""){return typeof v==="string"?v:fallback;}
 function safeList(v){return Array.isArray(v)?v.filter(x=>typeof x==="string").slice(0,20):[];}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=txt;return n;}
 function appendList(parent,values){
     const items=safeList(values);
-    if(!items.length){parent.appendChild(el("p","ab-empty","None noted."));return;}
+    if(!items.length){parent.appendChild(el("p","ab-empty",aiLabel("noneNoted","None noted.")));return;}
     const ul=document.createElement("ul");items.forEach(x=>ul.appendChild(el("li","",x)));parent.appendChild(ul);
 }
 function normalizeDiagnosis(input){
@@ -50,9 +51,9 @@ function renderDiagnosisCard(raw,thumbnail){
         const img=document.createElement("img");img.src=thumbnail;img.alt="Scanned crop photo";header.appendChild(img);
     }
     const summary=document.createElement("div");
-    summary.append(el("h3","",d.diagnosis),el("span","ab-severity",SEVERITY_LABELS[d.severity]),el("span","ab-confidence",`Confidence: ${d.confidence}%`));
+    summary.append(el("h3","",d.diagnosis),el("span","ab-severity",(d.severity==="none"?"✅ ":"🟡 ")+aiLabel(({none:"healthy",low:"lowSeverity",medium:"mediumSeverity",high:"highSeverity"})[d.severity],SEVERITY_LABELS[d.severity])),el("span","ab-confidence",`Confidence: ${d.confidence}%`));
     header.appendChild(summary);abResultCard.appendChild(header);
-    [["Symptoms",d.symptoms],["Organic Treatment",d.organicTreatment],["Chemical Treatment",d.chemicalTreatment],["Prevention",d.prevention]].forEach(([heading,items])=>{
+    [[aiLabel("symptoms","Symptoms"),d.symptoms],[aiLabel("organicTreatment","Organic Treatment"),d.organicTreatment],[aiLabel("chemicalTreatment","Chemical Treatment"),d.chemicalTreatment],[aiLabel("prevention","Prevention"),d.prevention]].forEach(([heading,items])=>{
         abResultCard.appendChild(el("h4","",heading));appendList(abResultCard,items);
     });
     if(d.notes)abResultCard.appendChild(el("p","ab-notes",d.notes));
@@ -60,8 +61,8 @@ function renderDiagnosisCard(raw,thumbnail){
 if(abAnalyzeBtn){
     abAnalyzeBtn.addEventListener("click",async()=>{
         if(!abSelectedFile)return;
-        abAnalyzeBtn.disabled=true;abAnalyzeBtn.textContent="Analyzing...";
-        const formData=new FormData();formData.append("image",abSelectedFile);formData.append("crop",abCropSelect?abCropSelect.value:"");
+        abAnalyzeBtn.disabled=true;abAnalyzeBtn.textContent=aiLabel("analyzing","Analyzing...");
+        const formData=new FormData();formData.append("image",abSelectedFile);formData.append("crop",abCropSelect?abCropSelect.value:"");formData.append("language",window.AgerCultI18n?.getLanguage()||"en-IN");
         try{
             const response=await apiFetch("/api/agerbot/scan",{method:"POST",body:formData});
             const data=await response.json().catch(()=>({}));
