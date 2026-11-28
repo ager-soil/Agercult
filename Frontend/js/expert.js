@@ -87,7 +87,10 @@ if (!SpeechRecognition) {
   recognition.continuous = false;
   recognition.interimResults = true;
 
+  let isListening = false;
+
   recognition.onstart = () => {
+    isListening = true;
     speechButton.textContent = "⏹️";
     speechButton.title = "Stop speaking";
     speechButton.classList.add("listening");
@@ -112,47 +115,24 @@ if (!SpeechRecognition) {
     console.error("Speech recognition error:", event.error);
   };
 
-  recognition.onend = function () {
-
-    console.log("Speech recognition session ended");
-
-    // If the user has NOT pressed stop,
-    // automatically start a new recognition session.
-    if (isListening) {
-
-        setTimeout(() => {
-
-            try {
-                recognition.start();
-
-                console.log(
-                    "Agerbot AI Expert: microphone restarted"
-                );
-
-            } catch (error) {
-
-                console.log(
-                    "Could not restart speech recognition:",
-                    error
-                );
-            }
-
-        }, 300);
-
-    } else {
-
-        speechButton.textContent = "🎙️";
-        speechButton.title = "Speak";
-        speechButton.classList.remove("listening");
-    }
-};
+  recognition.onend = () => {
+    isListening = false;
+    speechButton.textContent = "🎙️";
+    speechButton.title = "Speak";
+    speechButton.classList.remove("listening");
+  };
 
   speechButton.addEventListener("click", () => {
 
-    if (speechButton.classList.contains("listening")) {
+    if (isListening) {
+      isListening = false;
       recognition.stop();
     } else {
-      recognition.start();
+      try {
+        recognition.start();
+      } catch (error) {
+        console.error("Could not start speech recognition:", error);
+      }
     }
 
   });
