@@ -35,110 +35,114 @@ async function loadExpertHistory() {
 async function sendExpertMessage() {
 
     const message = expInput.value.trim();
-    if (!message) return;
+    if (!message || expSendBtn.disabled) return;
 
     appendChatBubble("user", message);
     expInput.value = "";
     expSendBtn.disabled = true;
 
-    const thinkingBubble = appendChatBubble("assistant", "AgerBot Expert is typing...");
+    const thinkingBubble = appendChatBubble("assistant", "AgerBot Expert is thinking…");
+    const controller = new AbortController();
+    const requestTimeout = window.setTimeout(() => controller.abort(), 55000);
 
     try {
-
         const { ok, data } = await apiJson("/api/expert/chat", {
             method: "POST",
-            body: JSON.stringify({ message, language: window.AgerCultI18n?.getLanguage() || "en-IN" })
+            signal: controller.signal,
+            body: JSON.stringify({
+                message,
+                language: window.AgerCultI18n?.getLanguage() || "en-IN"
+            })
         });
 
         if (!ok) {
             if (data.code === "NO_GEMINI_KEY") {
                 thinkingBubble.innerHTML = `⚠️ Add your Gemini API key in <a href="#" id="expInlineSettingsLink">Settings</a> first.`;
-                document.getElementById("expGeminiWarning").style.display = "block";
+                const warning = document.getElementById("expGeminiWarning");
+                if (warning) warning.style.display = "block";
             } else {
-                thinkingBubble.textContent = data.message || "Something went wrong.";
+                thinkingBubble.textContent = data.message || "AgerBot could not complete that request.";
             }
             return;
         }
 
-        thinkingBubble.textContent = data.reply;
-
+        thinkingBubble.textContent = data.reply || "AgerBot returned an empty reply.";
     } catch (err) {
-        console.error(err);
-        thinkingBubble.textContent = "Something went wrong.";
+        console.error("Expert Chat request failed:", err);
+        thinkingBubble.textContent = err.name === "AbortError"
+            ? "This request took too long. Please try again. If it keeps happening, check the server log and Gemini API status."
+            : "Could not reach the AgerCult server. Check your connection and try again.";
     } finally {
+        window.clearTimeout(requestTimeout);
         expSendBtn.disabled = false;
     }
 }
 
 const speechButton = document.getElementById("speechButton");
 const expertMessage = document.getElementById("expInput");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
+function setMicrophoneState(listening) {
+    if (!speechButton) return;
+    speechButton.classList.toggle("listening", listening);
+    speechButton.setAttribute("aria-pressed", String(listening));
+    speechButton.setAttribute("aria-label", listening ? "Stop voice input" : "Start voice input");
+    speechButton.title = listening ? "Stop voice input" : "Start voice input";
+}
 
-if (!SpeechRecognition) {
-  speechButton.disabled = true;
-  speechButton.title = "Speech recognition is not supported in this browser";
-} else {
+if (speechButton && !SpeechRecognition) {
+    speechButton.disabled = true;
+    speechButton.title = "Speech recognition is not supported in this browser";
+    speechButton.setAttribute("aria-label", "Speech recognition is not supported in this browser");
+} else if (speechButton && SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    let isListening = false;
 
-  const recognition = new SpeechRecognition();
+    recognition.onstart = () => {
+        isListening = true;
+        setMicrophoneState(true);
+    };
 
-  recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
-  recognition.continuous = false;
-  recognition.interimResults = true;
+    recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+        expertMessage.value = transcript;
+    };
 
-  let isListening = false;
+    recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        isListening = false;
+        setMicrophoneState(false);
+        if (event.error !== "aborted" && event.error !== "no-speech") {
+            speechButton.title = `Voice input error: ${event.error}`;
+        }
+    };
 
-  recognition.onstart = () => {
-    isListening = true;
-    speechButton.textContent = "⏹️";
-    speechButton.title = "Stop speaking";
-    speechButton.classList.add("listening");
-    speechButton.setAttribute("aria-pressed", "true");
-  };
+    recognition.onend = () => {
+        isListening = false;
+        setMicrophoneState(false);
+    };
 
-  recognition.onresult = (event) => {
+    speechButton.addEventListener("click", () => {
+        if (isListening) {
+            recognition.stop();
+            return;
+        }
 
-    let transcript = "";
-
-    for (
-      let i = event.resultIndex;
-      i < event.results.length;
-      i++
-    ) {
-      transcript += event.results[i][0].transcript;
-    }
-
-    expertMessage.value = transcript;
-  };
-
-  recognition.onerror = (event) => {
-    console.error("Speech recognition error:", event.error);
-  };
-
-  recognition.onend = () => {
-    isListening = false;
-    speechButton.textContent = "🎙️";
-    speechButton.title = "Speak";
-    speechButton.classList.remove("listening");
-    speechButton.setAttribute("aria-pressed", "false");
-  };
-
-  speechButton.addEventListener("click", () => {
-
-    if (isListening) {
-      isListening = false;
-      recognition.stop();
-    } else {
-      try {
-        recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
-        recognition.start();
-      } catch (error) {
-        console.error("Could not start speech recognition:", error);
-      }
-    }
-
-  });
+        try {
+            recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
+            recognition.start();
+            speechButton.title = "Starting voice input…";
+        } catch (error) {
+            console.error("Could not start speech recognition:", error);
+            isListening = false;
+            setMicrophoneState(false);
+        }
+    });
 }
 
 if (expSendBtn) {
