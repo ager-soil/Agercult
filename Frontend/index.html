@@ -15,10 +15,12 @@
 
         <h1>🌱 AgerCult</h1>
 
-        <p>
+        <p data-i18n="tagline">
             Smart Agriculture Platform for Farmers,
             Experts and Cooperatives
         </p>
+        <label for="landingLanguage" data-i18n="language">Language</label>
+        <select id="landingLanguage" class="language-select" aria-label="Choose language"></select>
 
     </div>
 
@@ -80,7 +82,9 @@
 
             <div class="logo">🌱 AgerCult</div>
 
-            <div class="nav-links">\n                <label for="dashboardLanguage" data-i18n="language">Language</label>\n                <select id="dashboardLanguage" class="language-select" aria-label="Choose language"></select>
+            <div class="nav-links">
+                <label for="dashboardLanguage" data-i18n="language">Language</label>
+                <select id="dashboardLanguage" class="language-select" aria-label="Choose language"></select>
                 <button class="nav-btn active" data-page="homePage" data-i18n="home">🏠 Home</button>
                 <button class="nav-btn" data-page="virtufarmPage">📊 PlotCrop</button>
                 <button class="nav-btn" data-page="agerbotPage" data-i18n="agerbot">🤖 AgerBot AI</button>
@@ -145,7 +149,7 @@
 
                     <h2 data-i18n="cropPlaybook">🌾 Crop Playbook</h2>
 
-                    <p>
+                    <p data-i18n="cropPlaybookHelp">
                         Select a crop to view basic guidance for soil, climate,
                         nutrition and management.
                     </p>
@@ -166,7 +170,8 @@
                     <div id="cropAskAi" class="crop-ask-ai" style="display:none;">
                         <h4 data-i18n="askAgerbot">Ask AgerBot AI about this crop</h4>
                         <div class="ask-ai-row">
-                            <input type="text" id="cropAskInput" placeholder="e.g. When should I harvest?" data-i18n-placeholder="typeQuestion">\n                            <button type="button" id="cropAskMic" title="Voice input" aria-label="Voice input">🎙️</button>
+                            <input type="text" id="cropAskInput" placeholder="e.g. When should I harvest?" data-i18n-placeholder="typeQuestion">
+                            <button type="button" id="cropAskMic" title="Voice input" aria-label="Voice input">🎙️</button>
                             <button id="cropAskBtn" data-i18n="ask">Ask</button>
                         </div>
                         <div id="cropAskAnswer" class="crop-ask-answer"></div>
@@ -371,7 +376,8 @@
 
     </div>
 
-    <script src="js/api.js" defer></script>\n    <script src="js/i18n.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/i18n.js" defer></script>
     <script src="js/auth.js" defer></script>
     <script src="js/nav.js" defer></script>
     <script src="js/profile.js" defer></script>
