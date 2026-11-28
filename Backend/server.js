@@ -161,8 +161,10 @@ function handleAiError(res, err) {
     }
 
     if (err instanceof gemini.GeminiError) {
-        return res.status(502).json({
+        const status = err.code === "GEMINI_TIMEOUT" ? 504 : 502;
+        return res.status(status).json({
             success: false,
+            code: err.code,
             message: err.message
         });
     }
