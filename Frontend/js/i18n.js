@@ -65,7 +65,7 @@
   }
   function recognitionLanguage(){
     const map={"brx-IN":"hi-IN","doi-IN":"hi-IN","ks-IN":"ks-IN","kok-IN":"kok-IN","mai-IN":"mai-IN","mni-IN":"mni-IN","sa-IN":"hi-IN","sat-IN":"sat-IN","sd-IN":"sd-IN"};
-    return map[getLanguage()]||getLanguage();
+    return getLanguage();
   }
   function attachVoice(input,button){
     const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
