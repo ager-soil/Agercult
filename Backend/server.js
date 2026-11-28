@@ -455,9 +455,7 @@ app.post("/api/agerbot/scan", authenticateToken, rateLimit({ windowMs:60000, max
         const rawText = await gemini.generateVision({
             apiKey,
             model,
-            systemInstruction: AGERBOT_SYSTEM_PROMPT + `\
-\
-Write all farmer-facing text in ${responseLanguage}. Preserve the exact JSON structure and English severity enum values.`,
+            systemInstruction: AGERBOT_SYSTEM_PROMPT + `Write all farmer-facing text in ${responseLanguage}. Preserve the exact JSON structure and English severity enum values.`,
             prompt,
             imageBase64: req.file.buffer.toString("base64"),
             mimeType: req.file.mimetype
@@ -545,9 +543,7 @@ app.post("/api/expert/chat", authenticateToken, rateLimit({ windowMs:60000, max:
         const reply = await gemini.generateText({
             apiKey,
             model,
-            systemInstruction: EXPERT_SYSTEM_PROMPT + `\
-\
-Respond in ${responseLanguage}. Use clear, locally understandable agricultural language. Keep crop names, measurements and chemical names unambiguous.`,
+            systemInstruction: EXPERT_SYSTEM_PROMPT + `Respond in ${responseLanguage}. Use clear, locally understandable agricultural language. Keep crop names, measurements and chemical names unambiguous.`,
             messages: [...history, { role: "user", content: message }]
         });
 
