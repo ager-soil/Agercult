@@ -41,7 +41,7 @@ async function sendExpertMessage() {
     expInput.value = "";
     expSendBtn.disabled = true;
 
-    const thinkingBubble = appendChatBubble("assistant", window.AgerCultI18n?.translate("thinking") || "AgerBot Expert is typing...");
+    const thinkingBubble = appendChatBubble("assistant", "AgerBot Expert is typing...");
 
     try {
 
@@ -93,7 +93,7 @@ if (!SpeechRecognition) {
     isListening = true;
     speechButton.textContent = "⏹️";
     speechButton.title = "Stop speaking";
-    speechButton.classList.add("listening");
+    speechButton.classList.add("listening");\n    speechButton.setAttribute("aria-pressed", "true");
   };
 
   recognition.onresult = (event) => {
@@ -119,7 +119,7 @@ if (!SpeechRecognition) {
     isListening = false;
     speechButton.textContent = "🎙️";
     speechButton.title = "Speak";
-    speechButton.classList.remove("listening");
+    speechButton.classList.remove("listening");\n    speechButton.setAttribute("aria-pressed", "false");
   };
 
   speechButton.addEventListener("click", () => {
