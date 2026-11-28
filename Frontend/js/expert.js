@@ -93,7 +93,8 @@ if (!SpeechRecognition) {
     isListening = true;
     speechButton.textContent = "⏹️";
     speechButton.title = "Stop speaking";
-    speechButton.classList.add("listening");\n    speechButton.setAttribute("aria-pressed", "true");
+    speechButton.classList.add("listening");
+    speechButton.setAttribute("aria-pressed", "true");
   };
 
   recognition.onresult = (event) => {
@@ -119,7 +120,8 @@ if (!SpeechRecognition) {
     isListening = false;
     speechButton.textContent = "🎙️";
     speechButton.title = "Speak";
-    speechButton.classList.remove("listening");\n    speechButton.setAttribute("aria-pressed", "false");
+    speechButton.classList.remove("listening");
+    speechButton.setAttribute("aria-pressed", "false");
   };
 
   speechButton.addEventListener("click", () => {
