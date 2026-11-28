@@ -48,17 +48,28 @@ app.use((req, res, next) => {
     });
     next();
 });
-app.use(cors({
-    origin(origin, callback) {
-        if (!origin) return callback(null, false);
-        try { if (new URL(origin).host === req.get("host") || allowedOrigins.has(origin)) return callback(null, true); } catch {}
-        return callback(new Error("Origin is not allowed by CORS"));
-    },
-    methods: ["GET", "POST", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: false,
-    maxAge: 600
-}));
+app.use((req, res, next) => {
+    const origin = req.get("Origin");
+    if (!origin) return next();
+
+    try {
+        if (new URL(origin).host === req.get("host")) return next();
+    } catch {
+        return res.status(403).json({ success: false, message: "Origin not allowed." });
+    }
+
+    if (!allowedOrigins.has(origin)) {
+        return res.status(403).json({ success: false, message: "Origin not allowed." });
+    }
+
+    return cors({
+        origin,
+        methods: ["GET", "POST", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+        credentials: false,
+        maxAge: 600
+    })(req, res, next);
+});
 app.use(express.json({ limit: "1mb" }));
 
 const upload = multer({
@@ -505,7 +516,14 @@ app.post("/api/expert/chat", authenticateToken, rateLimit({ windowMs:60000, max:
         const { apiKey, model } = await getGeminiCredentials(req.user.id);
 
         const history = await dbAll(
-            "SELECT role, content FROM chat_messages WHERE user_id = ? ORDER BY created_at ASC LIMIT 20",
+            `SELECT role, content FROM (
+                SELECT id, role, content
+                FROM chat_messages
+                WHERE user_id = ?
+                ORDER BY id DESC
+                LIMIT 20
+             ) AS recent_messages
+             ORDER BY id ASC`,
             [req.user.id]
         );
 
@@ -537,7 +555,14 @@ app.get("/api/expert/history", authenticateToken, async (req, res) => {
 
     try {
         const rows = await dbAll(
-            "SELECT role, content, created_at FROM chat_messages WHERE user_id = ? ORDER BY created_at ASC LIMIT 100",
+            `SELECT role, content, created_at FROM (
+                SELECT id, role, content, created_at
+                FROM chat_messages
+                WHERE user_id = ?
+                ORDER BY id DESC
+                LIMIT 100
+             ) AS recent_messages
+             ORDER BY id ASC`,
             [req.user.id]
         );
 
@@ -575,6 +600,11 @@ app.use((err,req,res,next)=>{
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+db.ready.then(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}).catch((err) => {
+    console.error("Database initialization failed; server was not started:", err);
+    process.exitCode = 1;
 });
