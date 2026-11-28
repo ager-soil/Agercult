@@ -86,7 +86,8 @@ if (cropAskBtn) {
             const { ok, data } = await apiJson("/api/expert/chat", {
                 method: "POST",
                 body: JSON.stringify({
-                    message: `Regarding my ${crop.name} crop: ${question}`,\n                    language: window.AgerCultI18n?.getLanguage() || "en-IN"
+                    message: `Regarding my ${crop.name} crop: ${question}`,
+                    language: window.AgerCultI18n?.getLanguage() || "en-IN"
                 })
             });
 
