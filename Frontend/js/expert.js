@@ -41,13 +41,13 @@ async function sendExpertMessage() {
     expInput.value = "";
     expSendBtn.disabled = true;
 
-    const thinkingBubble = appendChatBubble("assistant", "AgerBot Expert is typing...");
+    const thinkingBubble = appendChatBubble("assistant", window.AgerCultI18n?.translate("thinking") || "AgerBot Expert is typing...");
 
     try {
 
         const { ok, data } = await apiJson("/api/expert/chat", {
             method: "POST",
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message, language: window.AgerCultI18n?.getLanguage() || "en-IN" })
         });
 
         if (!ok) {
@@ -83,7 +83,7 @@ if (!SpeechRecognition) {
 
   const recognition = new SpeechRecognition();
 
-  recognition.lang = "en-IN";
+  recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
   recognition.continuous = false;
   recognition.interimResults = true;
 
@@ -129,7 +129,7 @@ if (!SpeechRecognition) {
       recognition.stop();
     } else {
       try {
-        recognition.start();
+        recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";\n        recognition.start();
       } catch (error) {
         console.error("Could not start speech recognition:", error);
       }
