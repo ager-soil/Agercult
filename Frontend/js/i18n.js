@@ -59,7 +59,10 @@
   }
   window.AgerCultI18n={languages,names,getLanguage,translate,setLanguage,recognitionLanguage,attachVoice,apply};
   document.addEventListener("DOMContentLoaded",()=>{
-    document.querySelectorAll(".language-select").forEach(select=>{\n      select.innerHTML=languages.map(([code,native,english])=>`<option value="${code}">${native} — ${english}</option>`).join("");\n      select.addEventListener("change",()=>setLanguage(select.value));\n    });
+    document.querySelectorAll(".language-select").forEach(select=>{
+      select.innerHTML=languages.map(([code,native,english])=>`<option value="${code}">${native} — ${english}</option>`).join("");
+      select.addEventListener("change",()=>setLanguage(select.value));
+    });
     apply();
     const cropInput=document.getElementById("cropAskInput"),cropMic=document.getElementById("cropAskMic");
     if(cropInput&&cropMic)attachVoice(cropInput,cropMic);
