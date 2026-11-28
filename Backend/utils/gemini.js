@@ -1,7 +1,7 @@
 const DEFAULT_MODEL = "gemini-3.5-flash";
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
-class GeminiError extends Error {}
+class GeminiError extends Error {\n    constructor(message, code = "GEMINI_ERROR") {\n        super(message);\n        this.name = "GeminiError";\n        this.code = code;\n    }\n}\n\nconst GEMINI_TIMEOUT_MS = 45000;
 
 async function callGemini(apiKey, model, contents, systemInstruction) {
 
