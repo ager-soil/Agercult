@@ -978,3 +978,40 @@ body{
     .language-select{width:100%;}
     .nav-links .language-select{min-width:180px;}
 }
+
+
+/* EXPERT CHAT VOICE CONTROL */
+.exp-input-row #speechButton.voice-input-btn{
+    width:52px;
+    min-width:52px;
+    height:46px;
+    padding:0;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 52px;
+    border:1px solid #15803d;
+    border-radius:10px;
+    background:#16a34a;
+    color:#fff;
+}
+.exp-input-row #speechButton .voice-icon{
+    width:22px;
+    height:22px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.exp-input-row #speechButton .voice-icon-stop{display:none;fill:currentColor;stroke:none;}
+.exp-input-row #speechButton.listening{background:#b91c1c;border-color:#991b1b;}
+.exp-input-row #speechButton.listening .voice-icon-mic{display:none;}
+.exp-input-row #speechButton.listening .voice-icon-stop{display:block;}
+.exp-input-row #speechButton:disabled{opacity:.55;cursor:not-allowed;}
+.exp-input-row #expSendBtn{white-space:nowrap;min-width:88px;}
+@media(max-width:520px){
+    .exp-input-row{gap:8px;}
+    .exp-input-row #speechButton.voice-input-btn{width:46px;min-width:46px;flex-basis:46px;}
+    .exp-input-row #expSendBtn{min-width:70px;padding-left:14px;padding-right:14px;}
+}
