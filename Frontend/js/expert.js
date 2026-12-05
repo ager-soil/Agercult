@@ -96,12 +96,11 @@ if (speechButton && !SpeechRecognition) {
     speechButton.setAttribute("aria-label", "Speech recognition is not supported in this browser");
 } else if (speechButton && SpeechRecognition) {
     const recognition = new SpeechRecognition();
-    recognition.continuous = false;
+    recognition.continuous = true;
     recognition.interimResults = true;
     let isListening = false;
 
     recognition.onstart = () => {
-        isListening = true;
         setMicrophoneState(true);
     };
 
@@ -115,28 +114,46 @@ if (speechButton && !SpeechRecognition) {
 
     recognition.onerror = (event) => {
         console.error("Speech recognition error:", event.error);
-        isListening = false;
-        setMicrophoneState(false);
-        if (event.error !== "aborted" && event.error !== "no-speech") {
+        if (event.error !== "no-speech" && event.error !== "aborted") {
+            isListening = false;
+            setMicrophoneState(false);
             speechButton.title = `Voice input error: ${event.error}`;
         }
     };
 
     recognition.onend = () => {
-        isListening = false;
-        setMicrophoneState(false);
+        if (!isListening) {
+            setMicrophoneState(false);
+            return;
+        }
+
+        // Some browsers end a recognition session after a pause even in
+        // continuous mode. Keep the session active until the user presses Stop.
+        window.setTimeout(() => {
+            if (!isListening) return;
+            try {
+                recognition.start();
+            } catch (error) {
+                console.error("Could not resume speech recognition:", error);
+                isListening = false;
+                setMicrophoneState(false);
+            }
+        }, 150);
     };
 
     speechButton.addEventListener("click", () => {
         if (isListening) {
+            isListening = false;
             recognition.stop();
+            setMicrophoneState(false);
             return;
         }
 
         try {
             recognition.lang = window.AgerCultI18n?.recognitionLanguage() || "en-IN";
+            isListening = true;
             recognition.start();
-            speechButton.title = "Starting voice input…";
+            speechButton.title = "Listening… Click to stop";
         } catch (error) {
             console.error("Could not start speech recognition:", error);
             isListening = false;
