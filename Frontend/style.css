@@ -1015,3 +1015,21 @@ body{
     .exp-input-row #speechButton.voice-input-btn{width:46px;min-width:46px;flex-basis:46px;}
     .exp-input-row #expSendBtn{min-width:70px;padding-left:14px;padding-right:14px;}
 }
+
+
+/* Authenticated profile language preference */
+.profile-language{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin:0 0 18px;
+    text-align:left;
+}
+.profile-language label{
+    color:#374151;
+    font-size:14px;
+    font-weight:600;
+}
+.profile-language .language-select{
+    width:100%;
+}
