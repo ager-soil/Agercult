@@ -1,4 +1,4 @@
-# 🌱 AgerCult
+# AgerCult
 
 Smart agriculture platform for farmers, experts and cooperatives — profiles, crop
 guidance, and Gemini-powered AI tools for pest/disease detection and instant expert advice.
@@ -97,8 +97,3 @@ dependency, requires Node 18+).
 - Uploads are size-limited and checked against JPEG, PNG and WebP file signatures.
 - AI-generated diagnosis text is rendered as text, not interpreted as HTML.
 - Account deletion removes the account and its associated scans, chat history and farm simulation records.
-
-## Future features additions
-
-1. **PlotCrop** — A graphical dashboard for farm management
-2. **Subscription (PlotCrop and Expert)**
