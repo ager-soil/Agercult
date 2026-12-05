@@ -173,6 +173,356 @@ const cropData = {
         climate: "Warm, humid conditions with adequate rainfall or irrigation.",
         nutrition: "Requires organic matter and balanced nutrients; adjust fertiliser to soil testing and local guidance.",
         management: "Use healthy rhizomes, mulch where suitable, maintain drainage and monitor rhizome rot and leaf spot."
+    },
+    sorghum: {
+        name: "Sorghum (Jowar)",
+        soil: "Well-drained loam to clay-loam soils; suited to semi-arid regions.",
+        climate: "Warm conditions; many varieties tolerate drought and heat.",
+        nutrition: "Soil-test-based NPK; split nitrogen as locally recommended.",
+        management: "Sow adapted varieties with suitable seasonal moisture, weed early and monitor shoot fly and grain mould."
+    },
+    pearlMillet: {
+        name: "Pearl Millet (Bajra)",
+        soil: "Light to medium, well-drained soils; tolerates low fertility.",
+        climate: "Hot, dry climate with low to moderate rainfall; highly drought tolerant.",
+        nutrition: "Balanced, modest fertiliser based on soil testing; nitrogen and phosphorus support establishment.",
+        management: "Use adapted varieties, maintain spacing and monitor downy mildew and ergot."
+    },
+    fingerMillet: {
+        name: "Finger Millet (Ragi)",
+        soil: "Well-drained red, lateritic or loamy soils; tolerates relatively poor soils.",
+        climate: "Warm conditions with moderate rainfall; suitable for rainfed uplands.",
+        nutrition: "Balanced NPK and organic matter according to soil tests.",
+        management: "Use healthy seedlings or recommended direct sowing, weed early and harvest mature earheads."
+    },
+    foxtailMillet: {
+        name: "Foxtail Millet",
+        soil: "Well-drained sandy-loam to loam soils, including uplands.",
+        climate: "Warm, relatively dry conditions; suited to short rainfed seasons.",
+        nutrition: "Soil-test-based nutrition, with early nitrogen and phosphorus as needed.",
+        management: "Sow at the local window, maintain a uniform stand and control weeds early."
+    },
+    littleMillet: {
+        name: "Little Millet",
+        soil: "Well-drained upland soils, including shallow red and gravelly soils.",
+        climate: "Warm conditions; performs in rainfed areas and tolerates dry spells.",
+        nutrition: "Organic matter and balanced nutrients guided by soil testing.",
+        management: "Use clean seed, sow on time, weed early and harvest mature panicles promptly."
+    },
+    kodoMillet: {
+        name: "Kodo Millet",
+        soil: "Well-drained light to medium upland soils.",
+        climate: "Warm climate with seasonal rainfall; suited to rainfed production.",
+        nutrition: "Modest soil-test-based NPK and organic matter where available.",
+        management: "Prepare a fine seedbed, establish an even stand and monitor grain smut."
+    },
+    barnyardMillet: {
+        name: "Barnyard Millet",
+        soil: "Well-drained loam to sandy-loam soils; grown in upland and hill regions.",
+        climate: "Warm to mild conditions; short duration and suitable for rainfed seasons.",
+        nutrition: "Balanced nutrients based on soil testing and local recommendations.",
+        management: "Sow at recommended depth and spacing, weed early and harvest at maturity."
+    },
+    prosoMillet: {
+        name: "Proso Millet",
+        soil: "Well-drained sandy-loam or loam soils; avoid prolonged waterlogging.",
+        climate: "Warm conditions and short growing seasons; tolerates limited moisture.",
+        nutrition: "Modest nitrogen and adequate phosphorus guided by soil tests.",
+        management: "Use locally adapted varieties, control weeds early and harvest before grain shattering."
+    },
+    blackGram: {
+        name: "Black Gram (Urad)",
+        soil: "Well-drained loam to clay-loam soils; avoid standing water.",
+        climate: "Warm, humid conditions; suitable for kharif and selected rice-fallow seasons.",
+        nutrition: "Phosphorus and other nutrients based on soil testing; avoid excess nitrogen.",
+        management: "Ensure drainage, use clean seed and monitor yellow mosaic virus, whiteflies and pod borers."
+    },
+    cowpea: {
+        name: "Cowpea (Lobia)",
+        soil: "Well-drained sandy-loam to loam soils; tolerates moderately poor soils.",
+        climate: "Warm tropical conditions; tolerates heat and some drought.",
+        nutrition: "Balanced nutrients based on soil tests; avoid excessive nitrogen.",
+        management: "Choose grain, vegetable or fodder types, weed early and monitor aphids and pod borers."
+    },
+    horseGram: {
+        name: "Horse Gram (Kulthi)",
+        soil: "Well-drained light to medium soils, including red and gravelly uplands.",
+        climate: "Warm, dry conditions; suited to rainfed and drought-prone areas.",
+        nutrition: "Modest fertiliser; apply phosphorus and other nutrients according to soil tests.",
+        management: "Sow with suitable seasonal moisture, maintain drainage and harvest mature dry pods."
+    },
+    mothBean: {
+        name: "Moth Bean (Matki)",
+        soil: "Sandy and sandy-loam soils of arid and semi-arid regions.",
+        climate: "Hot, dry climate; highly adapted to low rainfall.",
+        nutrition: "Modest soil-test-based nutrients; avoid excess nitrogen.",
+        management: "Use locally adapted seed, establish an even stand and monitor weeds and pod pests."
+    },
+    fieldPea: {
+        name: "Field Pea",
+        soil: "Well-drained loam to clay-loam soils with adequate moisture.",
+        climate: "Cool, dry rabi-season conditions are generally suitable.",
+        nutrition: "Phosphorus and other nutrients based on soil testing; avoid unnecessary nitrogen.",
+        management: "Sow in the local rabi window and monitor powdery mildew and pod borers."
+    },
+    sesame: {
+        name: "Sesame (Til)",
+        soil: "Well-drained sandy-loam to loam soils; sensitive to waterlogging.",
+        climate: "Warm conditions with moderate rainfall and dry weather at maturity.",
+        nutrition: "Balanced fertiliser based on soil testing; sulphur where deficient.",
+        management: "Sow on time, avoid excess irrigation, thin to spacing and monitor phyllody and leaf webber."
+    },
+    sunflower: {
+        name: "Sunflower",
+        soil: "Well-drained loam to clay-loam soils; avoid prolonged waterlogging.",
+        climate: "Warm, sunny conditions; suitable varieties allow several Indian seasons.",
+        nutrition: "Balanced NPK and boron only where deficiency is confirmed.",
+        management: "Maintain spacing, protect pollinators and monitor head rot and capitulum pests."
+    },
+    safflower: {
+        name: "Safflower (Kusum)",
+        soil: "Deep, well-drained black or medium-textured soils.",
+        climate: "Cool rabi conditions; relatively drought tolerant after establishment.",
+        nutrition: "Phosphorus and balanced nutrients based on soil tests.",
+        management: "Sow on time, maintain plant stand and monitor aphids and Alternaria leaf spot."
+    },
+    castor: {
+        name: "Castor",
+        soil: "Well-drained sandy-loam to black soils; avoid waterlogging.",
+        climate: "Warm, frost-free season; tolerates dry spells after establishment.",
+        nutrition: "Balanced nutrients based on soil testing, with split nitrogen where recommended.",
+        management: "Use suitable varieties, maintain spacing and monitor capsule borer, semilooper and wilt."
+    },
+    linseed: {
+        name: "Linseed (Flaxseed)",
+        soil: "Well-drained loam to clay-loam soils with good tilth.",
+        climate: "Cool, dry rabi weather suits flowering and seed development.",
+        nutrition: "Balanced fertiliser based on soil testing; consider phosphorus and sulphur if deficient.",
+        management: "Sow at the recommended time, avoid excess irrigation and monitor powdery mildew and wilt."
+    },
+    niger: {
+        name: "Niger (Ramtil)",
+        soil: "Well-drained light soils, including red and gravelly uplands.",
+        climate: "Warm rainfed conditions; suited to marginal and hilly areas.",
+        nutrition: "Modest soil-test-based fertiliser and organic matter where available.",
+        management: "Sow with suitable rains, control weeds early and harvest mature seed heads."
+    },
+    garlic: {
+        name: "Garlic",
+        soil: "Loose, fertile, well-drained loam or sandy-loam soil rich in organic matter.",
+        climate: "Mild, cool conditions during vegetative growth; avoid excessive heat during bulb development.",
+        nutrition: "Balanced nutrition; split nitrogen and apply sulphur according to soil-test guidance.",
+        management: "Plant healthy cloves, maintain even moisture, avoid waterlogging and cure bulbs after harvest."
+    },
+    gardenPea: {
+        name: "Garden Pea",
+        soil: "Well-drained fertile loam rich in organic matter.",
+        climate: "Cool weather; heat during flowering can reduce pod set.",
+        nutrition: "Balanced nutrition with phosphorus and potassium; avoid excess nitrogen.",
+        management: "Support climbing varieties, harvest pods regularly and monitor powdery mildew and pod borers."
+    },
+    radish: {
+        name: "Radish",
+        soil: "Loose, stone-free, well-drained sandy-loam soil.",
+        climate: "Cool to mild conditions; heat can cause pithiness and bolting.",
+        nutrition: "Mature compost and balanced nutrients; avoid excessive nitrogen.",
+        management: "Sow directly, thin seedlings, keep moisture even and harvest at suitable size."
+    },
+    carrot: {
+        name: "Carrot",
+        soil: "Deep, loose, stone-free sandy-loam soil with good drainage.",
+        climate: "Cool conditions favour colour and root quality; choose locally suited varieties.",
+        nutrition: "Mature compost and balanced nutrients; avoid fresh manure and excess nitrogen.",
+        management: "Direct sow, thin carefully, maintain even moisture and weed without damaging roots."
+    },
+    bottleGourd: {
+        name: "Bottle Gourd (Lauki)",
+        soil: "Fertile, well-drained sandy-loam to loam soil with organic matter.",
+        climate: "Warm, frost-free conditions with adequate moisture.",
+        nutrition: "Balanced NPK and organic matter; potassium supports fruiting.",
+        management: "Use a sturdy trellis where suitable, irrigate evenly and harvest tender fruits frequently."
+    },
+    bitterGourd: {
+        name: "Bitter Gourd (Karela)",
+        soil: "Well-drained fertile loam or sandy-loam soil rich in organic matter.",
+        climate: "Warm, humid conditions; sensitive to frost.",
+        nutrition: "Balanced nutrients with adequate potassium during fruiting.",
+        management: "Train vines on a trellis, harvest tender fruits and monitor fruit fly and mildews."
+    },
+    ridgeGourd: {
+        name: "Ridge Gourd (Turai)",
+        soil: "Well-drained fertile loam or sandy-loam soil with organic matter.",
+        climate: "Warm conditions with adequate sunlight and moisture.",
+        nutrition: "Balanced nutrition and well-decomposed organic matter; adjust potassium to soil needs.",
+        management: "Provide trellising, maintain regular moisture and harvest young fruits."
+    },
+    spongeGourd: {
+        name: "Sponge Gourd (Gilki)",
+        soil: "Fertile, well-drained loam or sandy-loam soil.",
+        climate: "Warm, frost-free weather with adequate water during fruiting.",
+        nutrition: "Balanced NPK and organic matter according to soil testing.",
+        management: "Train vines on support, maintain drainage and harvest tender fruits regularly."
+    },
+    pumpkin: {
+        name: "Pumpkin",
+        soil: "Well-drained fertile loam to sandy-loam soil with organic matter.",
+        climate: "Warm growing season with adequate moisture; protect from frost.",
+        nutrition: "Balanced nutrition with adequate potassium; avoid excessive nitrogen.",
+        management: "Allow vine space, support pollinators, monitor fruit fly and powdery mildew and harvest mature fruits."
+    },
+    drumstick: {
+        name: "Drumstick (Moringa)",
+        soil: "Well-drained sandy-loam to loam soil; tolerates relatively poor soils.",
+        climate: "Tropical and subtropical warmth; established trees tolerate dry periods.",
+        nutrition: "Apply farmyard manure and balanced nutrients according to tree age and soil condition.",
+        management: "Prune for accessible branching, maintain drainage and harvest pods while tender."
+    },
+    sweetPotato: {
+        name: "Sweet Potato",
+        soil: "Loose, well-drained sandy-loam soil that allows root enlargement.",
+        climate: "Warm, frost-free conditions with moderate moisture.",
+        nutrition: "Balanced nutrition; avoid excess nitrogen that favours vines over storage roots.",
+        management: "Plant healthy vine cuttings, earth up where appropriate, control weevils and harvest carefully."
+    },
+    colocasia: {
+        name: "Colocasia (Arbi)",
+        soil: "Moisture-retentive fertile loam with good drainage.",
+        climate: "Warm, humid climate with reliable moisture.",
+        nutrition: "Organic matter and balanced nutrients based on soil testing.",
+        management: "Maintain moisture without stagnant water, earth up as needed and harvest mature corms."
+    },
+    yam: {
+        name: "Yam (Dioscorea)",
+        soil: "Deep, fertile, well-drained loam rich in organic matter.",
+        climate: "Warm, humid tropical conditions with a long growing season.",
+        nutrition: "Incorporate compost or farmyard manure and apply balanced nutrients based on soil tests.",
+        management: "Provide strong staking or trellising, mulch where suitable and harvest tubers carefully."
+    },
+    papaya: {
+        name: "Papaya",
+        soil: "Deep, fertile, well-drained sandy-loam soil; sensitive to waterlogging.",
+        climate: "Warm tropical and subtropical climate without frost.",
+        nutrition: "Regular balanced nutrition, particularly potassium, based on soil and plant age.",
+        management: "Use healthy seedlings, ensure drainage and monitor ringspot virus and mealybugs."
+    },
+    guava: {
+        name: "Guava",
+        soil: "Well-drained loam to clay-loam soils; tolerates varied conditions.",
+        climate: "Tropical and subtropical climate; established trees tolerate some drought.",
+        nutrition: "Organic manure and balanced fertiliser according to tree age and soil tests.",
+        management: "Prune for canopy management, maintain orchard sanitation and monitor fruit fly and wilt."
+    },
+    pomegranate: {
+        name: "Pomegranate",
+        soil: "Well-drained sandy-loam to loam soil; avoid prolonged waterlogging.",
+        climate: "Semi-arid and subtropical conditions; dry weather can support fruit quality.",
+        nutrition: "Organic matter and balanced nutrients based on soil testing and tree age.",
+        management: "Manage irrigation carefully, prune for an open canopy and monitor bacterial blight and fruit cracking."
+    },
+    grapes: {
+        name: "Grapes",
+        soil: "Deep, well-drained loam to sandy-loam soils; avoid saline or waterlogged sites.",
+        climate: "Sunny, relatively dry conditions during ripening; choose region-appropriate varieties.",
+        nutrition: "Balanced nutrition based on soil tests; adjust potassium and micronutrients to vine stage.",
+        management: "Train and prune vines, maintain canopy airflow and monitor mildews and berry cracking."
+    },
+    litchi: {
+        name: "Litchi",
+        soil: "Deep, fertile, well-drained loam with adequate moisture retention.",
+        climate: "Warm humid subtropical conditions; protect fruit from hot dry winds.",
+        nutrition: "Organic manure and balanced nutrients according to tree age and soil testing.",
+        management: "Maintain moisture during fruit development, protect young trees from wind and monitor litchi mite."
+    },
+    jackfruit: {
+        name: "Jackfruit",
+        soil: "Deep, well-drained loam or lateritic soil; established trees tolerate varied soils.",
+        climate: "Humid tropical conditions with good rainfall.",
+        nutrition: "Apply compost or farmyard manure and balanced nutrients according to tree age.",
+        management: "Allow canopy space, maintain orchard sanitation and harvest at correct maturity."
+    },
+    pineapple: {
+        name: "Pineapple",
+        soil: "Well-drained acidic sandy-loam soil rich in organic matter.",
+        climate: "Warm humid tropical conditions; tolerates short dry periods once established.",
+        nutrition: "Balanced nutrition with potassium and micronutrients guided by soil testing.",
+        management: "Use healthy planting material, mulch where appropriate and monitor mealybugs and heart rot."
+    },
+    watermelon: {
+        name: "Watermelon",
+        soil: "Loose, well-drained sandy-loam soil with organic matter.",
+        climate: "Warm, sunny and relatively dry conditions during fruit maturation.",
+        nutrition: "Balanced nutrition with adequate potassium; avoid excess nitrogen during fruiting.",
+        management: "Allow vine space, maintain even moisture and monitor fruit fly and wilt."
+    },
+    muskmelon: {
+        name: "Muskmelon",
+        soil: "Well-drained sandy-loam soil with good tilth and organic matter.",
+        climate: "Warm, dry weather with low humidity during ripening.",
+        nutrition: "Balanced nutrients, with potassium important for fruit quality.",
+        management: "Use adapted varieties, avoid waterlogging and monitor fruit fly and powdery mildew."
+    },
+    ginger: {
+        name: "Ginger",
+        soil: "Loose, fertile, well-drained loam rich in organic matter.",
+        climate: "Warm, humid conditions with partial shade and well-distributed rainfall.",
+        nutrition: "Well-rotted organic manure and balanced nutrients based on soil testing.",
+        management: "Plant healthy rhizomes, mulch, ensure drainage and monitor soft rot and rhizome scale."
+    },
+    coriander: {
+        name: "Coriander (Dhania)",
+        soil: "Well-drained loam to sandy-loam soil with good tilth.",
+        climate: "Cool, dry rabi conditions; excessive heat can cause early bolting.",
+        nutrition: "Balanced nutrition based on soil tests; avoid excessive nitrogen for seed production.",
+        management: "Sow at recommended depth, maintain establishment moisture and monitor aphids and powdery mildew."
+    },
+    cumin: {
+        name: "Cumin (Jeera)",
+        soil: "Well-drained sandy-loam to loam soil; sensitive to waterlogging.",
+        climate: "Cool, dry winter conditions with low humidity are preferred.",
+        nutrition: "Apply nutrients according to soil tests; avoid excess nitrogen and irrigation.",
+        management: "Use clean seed, ensure drainage and monitor wilt, blight and aphids."
+    },
+    fenugreek: {
+        name: "Fenugreek (Methi)",
+        soil: "Well-drained loam or sandy-loam soil with moderate fertility.",
+        climate: "Cool, dry rabi weather; leafy types suit mild seasons.",
+        nutrition: "Modest balanced nutrition and organic matter; avoid excessive nitrogen.",
+        management: "Sow densely for leafy harvest or wider for seed, irrigate lightly and harvest at the right stage."
+    },
+    blackPepper: {
+        name: "Black Pepper",
+        soil: "Deep, fertile, well-drained soil rich in organic matter, often on humid tropical slopes.",
+        climate: "Hot, humid tropical climate with high rainfall and partial shade.",
+        nutrition: "Organic manures and balanced nutrients according to vine age and soil tests.",
+        management: "Train vines on suitable standards, mulch, ensure drainage and monitor quick wilt and pollu beetle."
+    },
+    cardamom: {
+        name: "Small Cardamom",
+        soil: "Deep, humus-rich, well-drained forest loam with good moisture retention.",
+        climate: "Cool, humid high-rainfall conditions under filtered shade in suitable hill regions.",
+        nutrition: "Organic matter and balanced fertiliser according to soil tests and local guidance.",
+        management: "Maintain shade and mulch, provide drainage, remove diseased clumps and monitor thrips and capsule rot."
+    },
+    coconut: {
+        name: "Coconut",
+        soil: "Deep, well-drained sandy-loam to lateritic soils with adequate moisture.",
+        climate: "Humid tropical coastal and inland climates with warm temperatures.",
+        nutrition: "Regular balanced nutrition, especially potassium, plus organic matter guided by soil tests.",
+        management: "Mulch basins, ensure drainage, manage weeds and monitor rhinoceros beetle and red palm weevil."
+    },
+    tea: {
+        name: "Tea",
+        soil: "Deep, acidic, well-drained soil rich in organic matter, often on sloping terrain.",
+        climate: "Humid climate with well-distributed rainfall and suitable cool-to-warm temperatures.",
+        nutrition: "Carefully managed regular nutrition; monitor nitrogen, soil pH and other nutrients.",
+        management: "Maintain shade and drainage, prune to a plucking table and monitor blister blight and tea mosquito bug."
+    },
+    coffee: {
+        name: "Coffee",
+        soil: "Deep, well-drained, slightly acidic loam rich in organic matter.",
+        climate: "Moderate tropical conditions with shade and well-distributed rainfall; Arabica and Robusta suit different sites.",
+        nutrition: "Balanced nutrients and organic matter based on soil tests, coffee type and bearing stage.",
+        management: "Maintain suitable shade, prune stems, conserve soil moisture and monitor berry borer and leaf rust."
     }
 };
 
