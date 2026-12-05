@@ -183,6 +183,25 @@ const cropAskBtn = document.getElementById("cropAskBtn");
 const cropAskAnswer = document.getElementById("cropAskAnswer");
 
 if (cropSelect) {
+    // Build the Playbook dropdown from cropData so new crops appear automatically.
+    const placeholderOption = cropSelect.querySelector('option[value=""]');
+    cropSelect.replaceChildren();
+
+    if (placeholderOption) {
+        cropSelect.appendChild(placeholderOption);
+    } else {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select Crop";
+        cropSelect.appendChild(placeholder);
+    }
+
+    Object.entries(cropData).forEach(([cropKey, crop]) => {
+        const option = document.createElement("option");
+        option.value = cropKey;
+        option.textContent = crop.name;
+        cropSelect.appendChild(option);
+    });
 
     cropSelect.addEventListener("change", () => {
 
