@@ -1017,19 +1017,18 @@ body{
 }
 
 
-/* Authenticated profile language preference */
-.profile-language{
+/* Language preference inside Profile Settings */
+.settings-language{
     display:flex;
     flex-direction:column;
-    gap:7px;
-    margin:0 0 18px;
-    text-align:left;
+    gap:8px;
+    margin:4px 0 20px;
 }
-.profile-language label{
+.settings-language label{
     color:#374151;
     font-size:14px;
     font-weight:600;
 }
-.profile-language .language-select{
+.settings-language .language-select{
     width:100%;
 }
