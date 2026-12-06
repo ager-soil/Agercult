@@ -1034,28 +1034,51 @@ body{
 }
 
 
-/* EXPERT CHAT HEADER AND MESSAGE TIMESTAMPS */
-.exp-card-toolbar{
-    display:flex;
-    justify-content:flex-end;
-    margin-bottom:14px;
-}
-.exp-card-toolbar #expClearChatBtn{
-    border:1px solid #fecaca;
-    border-radius:9px;
-    padding:9px 13px;
-    background:#fff7f7;
-    color:#b91c1c;
-    font-size:13px;
+/* EXPERT CHAT CONVERSATION TIME AND CLEAR CONTROL */
+.exp-conversation-time{
+    display:block;
+    width:100%;
+    margin:0 auto 18px;
+    color:#6b7280;
+    font-size:12px;
     font-weight:600;
+    line-height:1.4;
+    text-align:center;
+}
+.exp-conversation-time[hidden]{display:none;}
+.exp-input-row #expClearChatBtn.exp-clear-chat-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 44px;
+    width:44px;
+    min-width:44px;
+    height:44px;
+    padding:10px;
+    border:1px solid #bbf7d0;
+    border-radius:10px;
+    background:#f0fdf4;
+    color:#16a34a;
     cursor:pointer;
+    transition:background .2s ease,border-color .2s ease;
 }
-.exp-card-toolbar #expClearChatBtn:hover{
-    background:#fee2e2;
+.exp-input-row #expClearChatBtn.exp-clear-chat-btn:hover{
+    background:#dcfce7;
+    border-color:#86efac;
 }
-.exp-card-toolbar #expClearChatBtn:disabled{
-    opacity:.6;
+.exp-input-row #expClearChatBtn.exp-clear-chat-btn:disabled{
+    opacity:.55;
     cursor:not-allowed;
+}
+.exp-input-row #expClearChatBtn.exp-clear-chat-btn svg{
+    display:block;
+    width:21px;
+    height:21px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 .exp-message-row{
     display:flex;
@@ -1066,9 +1089,3 @@ body{
 .exp-message-bot{align-self:flex-start;align-items:flex-start;}
 .exp-message-user{align-self:flex-end;align-items:flex-end;}
 .exp-message-row .exp-bubble{max-width:min(80%, 560px);}
-.exp-message-time{
-    padding:0 4px;
-    color:#9ca3af;
-    font-size:11px;
-    line-height:1.3;
-}
