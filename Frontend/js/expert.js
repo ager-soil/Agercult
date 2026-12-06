@@ -1,7 +1,6 @@
 const expChatWindow = document.getElementById("expChatWindow");
 const expInput = document.getElementById("expInput");
 const expSendBtn = document.getElementById("expSendBtn");
-const expConversationTimestamp = document.getElementById("expConversationTimestamp");
 
 function scrollExpertChatToLatest() {
     if (!expChatWindow) return;
@@ -12,41 +11,7 @@ function scrollExpertChatToLatest() {
     });
 }
 
-function parseExpertTimestamp(value) {
-    if (!value) return new Date();
-
-    // SQLite CURRENT_TIMESTAMP values are UTC but do not include a timezone suffix.
-    const normalized = typeof value === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
-        ? value.replace(" ", "T") + "Z"
-        : value;
-    const parsed = new Date(normalized);
-    return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
-}
-
-function formatExpertTimestamp(value) {
-    return new Intl.DateTimeFormat(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short"
-    }).format(parseExpertTimestamp(value));
-}
-
-function setExpertConversationTimestamp(value) {
-    if (!expConversationTimestamp) return;
-
-    if (!value) {
-        expConversationTimestamp.hidden = true;
-        expConversationTimestamp.textContent = "";
-        expConversationTimestamp.removeAttribute("datetime");
-        return;
-    }
-
-    const date = parseExpertTimestamp(value);
-    expConversationTimestamp.dateTime = date.toISOString();
-    expConversationTimestamp.textContent = `Conversation · ${formatExpertTimestamp(date)}`;
-    expConversationTimestamp.hidden = false;
-}
-
-function appendChatBubble(role, text, sentAt = new Date()) {
+function appendChatBubble(role, text) {
     const row = document.createElement("div");
     row.className = `exp-message-row ${role === "user" ? "exp-message-user" : "exp-message-bot"}`;
 
@@ -81,9 +46,9 @@ async function loadExpertHistory() {
         expChatWindow.innerHTML = "";
         if (Array.isArray(data.messages) && data.messages.length) {
             data.messages.forEach(m => appendChatBubble(m.role, m.content));
-            setExpertConversationTimestamp(data.messages[data.messages.length - 1].created_at);
+
         } else {
-            setExpertConversationTimestamp(null);
+
             showExpertWelcomeMessage();
         }
         // Keep the newest saved exchange in view after the complete history renders.
@@ -100,7 +65,7 @@ async function sendExpertMessage() {
     if (!message || expSendBtn.disabled) return;
 
     appendChatBubble("user", message);
-    setExpertConversationTimestamp(new Date());
+
     expInput.value = "";
     expSendBtn.disabled = true;
     if (expClearChatBtn) expClearChatBtn.disabled = true;
@@ -132,14 +97,14 @@ async function sendExpertMessage() {
         }
 
         thinkingBubble.textContent = data.reply || "AgerBot returned an empty reply.";
-        setExpertConversationTimestamp(new Date());
+
         scrollExpertChatToLatest();
     } catch (err) {
         console.error("Expert Chat request failed:", err);
         thinkingBubble.textContent = err.name === "AbortError"
             ? "This request took too long. Please try again. If it keeps happening, check the server log and Gemini API status."
             : "Could not reach the AgerCult server. Check your connection and try again.";
-        setExpertConversationTimestamp(new Date());
+
         scrollExpertChatToLatest();
     } finally {
         window.clearTimeout(requestTimeout);
@@ -248,7 +213,7 @@ if (expClearChatBtn) {
             }
 
             expChatWindow.innerHTML = "";
-            setExpertConversationTimestamp(null);
+
             showExpertWelcomeMessage();
             scrollExpertChatToLatest();
         } catch (error) {
