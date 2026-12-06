@@ -1125,16 +1125,16 @@ body{
     min-width:42px;
     height:42px;
     padding:9px;
-    border:1px solid #dcfce7;
+    border:1px solid #fecaca;
     border-radius:12px;
-    background:#f0fdf4;
-    color:#15803d;
+    background:#fef2f2;
+    color:#dc2626;
     cursor:pointer;
     transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
 .exp-input-row #expClearChatBtn.exp-clear-chat-btn:hover{
-    background:#dcfce7;
-    border-color:#86efac;
+    background:#fee2e2;
+    border-color:#fca5a5;
     transform:translateY(-1px);
 }
 .exp-input-row #expClearChatBtn.exp-clear-chat-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
