@@ -300,16 +300,15 @@
 
             <div class="exp-card">
 
+                <div class="exp-card-toolbar">
+                    <button type="button" id="expClearChatBtn" aria-label="Clear chat">🗑️ Clear Chat</button>
+                </div>
+
                 <div id="expGeminiWarning" class="ai-warning" style="display:none;">
                     ⚠️ Add your Gemini API key in <a href="#" id="expSettingsLink">Settings</a> to chat with the AI expert.
                 </div>
 
-                <div id="expChatWindow" class="exp-chat-window">
-                    <div class="exp-bubble exp-bot">
-                        👋 Hi, I'm your AgerBot Expert Advisor. Ask me anything about crops, soil,
-                        pests, irrigation or farm planning.
-                    </div>
-                </div>
+                <div id="expChatWindow" class="exp-chat-window" aria-live="polite"></div>
 
                 <div class="exp-input-row">
                     <input type="text" id="expInput" placeholder="Type your question..." data-i18n-placeholder="typeQuestion">
