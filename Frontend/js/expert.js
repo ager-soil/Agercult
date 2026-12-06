@@ -2,6 +2,15 @@ const expChatWindow = document.getElementById("expChatWindow");
 const expInput = document.getElementById("expInput");
 const expSendBtn = document.getElementById("expSendBtn");
 
+function scrollExpertChatToLatest() {
+    if (!expChatWindow) return;
+
+    // Wait until the browser has laid out newly added or updated bubbles.
+    window.requestAnimationFrame(() => {
+        expChatWindow.scrollTop = expChatWindow.scrollHeight;
+    });
+}
+
 function appendChatBubble(role, text) {
 
     const bubble = document.createElement("div");
@@ -9,7 +18,7 @@ function appendChatBubble(role, text) {
     bubble.textContent = text;
 
     expChatWindow.appendChild(bubble);
-    expChatWindow.scrollTop = expChatWindow.scrollHeight;
+    scrollExpertChatToLatest();
 
     return bubble;
 }
@@ -26,6 +35,8 @@ async function loadExpertHistory() {
 
         expChatWindow.innerHTML = "";
         data.messages.forEach(m => appendChatBubble(m.role, m.content));
+        // Keep the newest saved exchange in view after the complete history renders.
+        scrollExpertChatToLatest();
 
     } catch (err) {
         console.error(err);
@@ -62,16 +73,19 @@ async function sendExpertMessage() {
                 if (warning) warning.style.display = "block";
             } else {
                 thinkingBubble.textContent = data.message || "AgerBot could not complete that request.";
+                scrollExpertChatToLatest();
             }
             return;
         }
 
         thinkingBubble.textContent = data.reply || "AgerBot returned an empty reply.";
+        scrollExpertChatToLatest();
     } catch (err) {
         console.error("Expert Chat request failed:", err);
         thinkingBubble.textContent = err.name === "AbortError"
             ? "This request took too long. Please try again. If it keeps happening, check the server log and Gemini API status."
             : "Could not reach the AgerCult server. Check your connection and try again.";
+        scrollExpertChatToLatest();
     } finally {
         window.clearTimeout(requestTimeout);
         expSendBtn.disabled = false;
@@ -176,6 +190,12 @@ document.addEventListener("click", (e) => {
         e.preventDefault();
         goToPage("settingsPage");
         if (typeof loadSettingsForm === "function") loadSettingsForm();
+    }
+});
+
+document.addEventListener("agercult:pagechange", (event) => {
+    if (event.detail?.pageId === "expertsPage") {
+        scrollExpertChatToLatest();
     }
 });
 
