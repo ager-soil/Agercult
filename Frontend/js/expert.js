@@ -11,16 +11,56 @@ function scrollExpertChatToLatest() {
     });
 }
 
-function appendChatBubble(role, text) {
+function parseExpertTimestamp(value) {
+    if (!value) return new Date();
+
+    // SQLite CURRENT_TIMESTAMP values are UTC but do not include a timezone suffix.
+    const normalized = typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/.test(value)
+        ? value.replace(" ", "T") + "Z"
+        : value;
+    const parsed = new Date(normalized);
+    return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
+
+function formatExpertTimestamp(value) {
+    return new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+    }).format(parseExpertTimestamp(value));
+}
+
+function setExpertBubbleTimestamp(bubble, value) {
+    if (!bubble || !bubble._timestampElement) return;
+    const date = parseExpertTimestamp(value);
+    bubble._timestampElement.dateTime = date.toISOString();
+    bubble._timestampElement.textContent = formatExpertTimestamp(date);
+}
+
+function appendChatBubble(role, text, sentAt = new Date()) {
+    const row = document.createElement("div");
+    row.className = `exp-message-row ${role === "user" ? "exp-message-user" : "exp-message-bot"}`;
 
     const bubble = document.createElement("div");
     bubble.className = `exp-bubble ${role === "user" ? "exp-user" : "exp-bot"}`;
     bubble.textContent = text;
 
-    expChatWindow.appendChild(bubble);
+    const timestamp = document.createElement("time");
+    timestamp.className = "exp-message-time";
+    bubble._timestampElement = timestamp;
+    setExpertBubbleTimestamp(bubble, sentAt);
+
+    row.append(bubble, timestamp);
+    expChatWindow.appendChild(row);
     scrollExpertChatToLatest();
 
     return bubble;
+}
+
+function showExpertWelcomeMessage() {
+    appendChatBubble(
+        "assistant",
+        "👋 Hi, I'm your AgerBot Expert Advisor. Ask me anything about crops, soil, pests, irrigation or farm planning."
+    );
 }
 
 async function loadExpertHistory() {
@@ -31,10 +71,14 @@ async function loadExpertHistory() {
 
         const { ok, data } = await apiJson("/api/expert/history");
 
-        if (!ok || !data.messages.length) return;
+        if (!ok) return;
 
         expChatWindow.innerHTML = "";
-        data.messages.forEach(m => appendChatBubble(m.role, m.content));
+        if (Array.isArray(data.messages) && data.messages.length) {
+            data.messages.forEach(m => appendChatBubble(m.role, m.content, m.created_at));
+        } else {
+            showExpertWelcomeMessage();
+        }
         // Keep the newest saved exchange in view after the complete history renders.
         scrollExpertChatToLatest();
 
@@ -79,12 +123,14 @@ async function sendExpertMessage() {
         }
 
         thinkingBubble.textContent = data.reply || "AgerBot returned an empty reply.";
+        setExpertBubbleTimestamp(thinkingBubble, new Date());
         scrollExpertChatToLatest();
     } catch (err) {
         console.error("Expert Chat request failed:", err);
         thinkingBubble.textContent = err.name === "AbortError"
             ? "This request took too long. Please try again. If it keeps happening, check the server log and Gemini API status."
             : "Could not reach the AgerCult server. Check your connection and try again.";
+        setExpertBubbleTimestamp(thinkingBubble, new Date());
         scrollExpertChatToLatest();
     } finally {
         window.clearTimeout(requestTimeout);
@@ -172,6 +218,33 @@ if (speechButton && !SpeechRecognition) {
             console.error("Could not start speech recognition:", error);
             isListening = false;
             setMicrophoneState(false);
+        }
+    });
+}
+
+const expClearChatBtn = document.getElementById("expClearChatBtn");
+
+if (expClearChatBtn) {
+    expClearChatBtn.addEventListener("click", async () => {
+        if (expClearChatBtn.disabled) return;
+        if (!window.confirm("Clear your entire Expert Chat history? This cannot be undone.")) return;
+
+        expClearChatBtn.disabled = true;
+        try {
+            const { ok, data } = await apiJson("/api/expert/history", { method: "DELETE" });
+            if (!ok) {
+                window.alert(data.message || "Could not clear chat history. Please try again.");
+                return;
+            }
+
+            expChatWindow.innerHTML = "";
+            showExpertWelcomeMessage();
+            scrollExpertChatToLatest();
+        } catch (error) {
+            console.error("Could not clear Expert Chat history:", error);
+            window.alert("Could not reach the AgerCult server. Your chat history was not cleared.");
+        } finally {
+            expClearChatBtn.disabled = false;
         }
     });
 }
