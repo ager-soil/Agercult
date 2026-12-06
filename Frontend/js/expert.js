@@ -1,6 +1,7 @@
 const expChatWindow = document.getElementById("expChatWindow");
 const expInput = document.getElementById("expInput");
 const expSendBtn = document.getElementById("expSendBtn");
+const expConversationTimestamp = document.getElementById("expConversationTimestamp");
 
 function scrollExpertChatToLatest() {
     if (!expChatWindow) return;
@@ -29,11 +30,20 @@ function formatExpertTimestamp(value) {
     }).format(parseExpertTimestamp(value));
 }
 
-function setExpertBubbleTimestamp(bubble, value) {
-    if (!bubble || !bubble._timestampElement) return;
+function setExpertConversationTimestamp(value) {
+    if (!expConversationTimestamp) return;
+
+    if (!value) {
+        expConversationTimestamp.hidden = true;
+        expConversationTimestamp.textContent = "";
+        expConversationTimestamp.removeAttribute("datetime");
+        return;
+    }
+
     const date = parseExpertTimestamp(value);
-    bubble._timestampElement.dateTime = date.toISOString();
-    bubble._timestampElement.textContent = formatExpertTimestamp(date);
+    expConversationTimestamp.dateTime = date.toISOString();
+    expConversationTimestamp.textContent = `Conversation · ${formatExpertTimestamp(date)}`;
+    expConversationTimestamp.hidden = false;
 }
 
 function appendChatBubble(role, text, sentAt = new Date()) {
@@ -44,12 +54,7 @@ function appendChatBubble(role, text, sentAt = new Date()) {
     bubble.className = `exp-bubble ${role === "user" ? "exp-user" : "exp-bot"}`;
     bubble.textContent = text;
 
-    const timestamp = document.createElement("time");
-    timestamp.className = "exp-message-time";
-    bubble._timestampElement = timestamp;
-    setExpertBubbleTimestamp(bubble, sentAt);
-
-    row.append(bubble, timestamp);
+    row.append(bubble);
     expChatWindow.appendChild(row);
     scrollExpertChatToLatest();
 
@@ -75,8 +80,10 @@ async function loadExpertHistory() {
 
         expChatWindow.innerHTML = "";
         if (Array.isArray(data.messages) && data.messages.length) {
-            data.messages.forEach(m => appendChatBubble(m.role, m.content, m.created_at));
+            data.messages.forEach(m => appendChatBubble(m.role, m.content));
+            setExpertConversationTimestamp(data.messages[data.messages.length - 1].created_at);
         } else {
+            setExpertConversationTimestamp(null);
             showExpertWelcomeMessage();
         }
         // Keep the newest saved exchange in view after the complete history renders.
@@ -93,6 +100,7 @@ async function sendExpertMessage() {
     if (!message || expSendBtn.disabled) return;
 
     appendChatBubble("user", message);
+    setExpertConversationTimestamp(new Date());
     expInput.value = "";
     expSendBtn.disabled = true;
     if (expClearChatBtn) expClearChatBtn.disabled = true;
@@ -240,6 +248,7 @@ if (expClearChatBtn) {
             }
 
             expChatWindow.innerHTML = "";
+            setExpertConversationTimestamp(null);
             showExpertWelcomeMessage();
             scrollExpertChatToLatest();
         } catch (error) {
