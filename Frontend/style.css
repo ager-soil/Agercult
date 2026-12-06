@@ -1032,3 +1032,43 @@ body{
 .settings-language .language-select{
     width:100%;
 }
+
+
+/* EXPERT CHAT HEADER AND MESSAGE TIMESTAMPS */
+.exp-card-toolbar{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:14px;
+}
+.exp-card-toolbar #expClearChatBtn{
+    border:1px solid #fecaca;
+    border-radius:9px;
+    padding:9px 13px;
+    background:#fff7f7;
+    color:#b91c1c;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+}
+.exp-card-toolbar #expClearChatBtn:hover{
+    background:#fee2e2;
+}
+.exp-card-toolbar #expClearChatBtn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+.exp-message-row{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    max-width:100%;
+}
+.exp-message-bot{align-self:flex-start;align-items:flex-start;}
+.exp-message-user{align-self:flex-end;align-items:flex-end;}
+.exp-message-row .exp-bubble{max-width:min(80%, 560px);}
+.exp-message-time{
+    padding:0 4px;
+    color:#9ca3af;
+    font-size:11px;
+    line-height:1.3;
+}
