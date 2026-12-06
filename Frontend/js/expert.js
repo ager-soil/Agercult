@@ -132,12 +132,14 @@ async function sendExpertMessage() {
         }
 
         thinkingBubble.textContent = data.reply || "AgerBot returned an empty reply.";
+        setExpertConversationTimestamp(new Date());
         scrollExpertChatToLatest();
     } catch (err) {
         console.error("Expert Chat request failed:", err);
         thinkingBubble.textContent = err.name === "AbortError"
             ? "This request took too long. Please try again. If it keeps happening, check the server log and Gemini API status."
             : "Could not reach the AgerCult server. Check your connection and try again.";
+        setExpertConversationTimestamp(new Date());
         scrollExpertChatToLatest();
     } finally {
         window.clearTimeout(requestTimeout);
