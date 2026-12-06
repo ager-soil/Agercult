@@ -15,7 +15,7 @@ function parseExpertTimestamp(value) {
     if (!value) return new Date();
 
     // SQLite CURRENT_TIMESTAMP values are UTC but do not include a timezone suffix.
-    const normalized = typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/.test(value)
+    const normalized = typeof value === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
         ? value.replace(" ", "T") + "Z"
         : value;
     const parsed = new Date(normalized);
@@ -95,6 +95,7 @@ async function sendExpertMessage() {
     appendChatBubble("user", message);
     expInput.value = "";
     expSendBtn.disabled = true;
+    if (expClearChatBtn) expClearChatBtn.disabled = true;
 
     const thinkingBubble = appendChatBubble("assistant", "AgerBot Expert is thinking…");
     const controller = new AbortController();
@@ -135,6 +136,7 @@ async function sendExpertMessage() {
     } finally {
         window.clearTimeout(requestTimeout);
         expSendBtn.disabled = false;
+        if (expClearChatBtn) expClearChatBtn.disabled = false;
     }
 }
 
