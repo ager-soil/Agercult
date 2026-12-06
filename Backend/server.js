@@ -589,6 +589,16 @@ app.get("/api/expert/history", authenticateToken, async (req, res) => {
     }
 });
 
+app.delete("/api/expert/history", authenticateToken, async (req, res) => {
+    try {
+        await dbRun("DELETE FROM chat_messages WHERE user_id = ?", [req.user.id]);
+        res.json({ success: true, message: "Expert chat history cleared." });
+    } catch (err) {
+        console.error("Failed to clear Expert Chat history:", err);
+        res.status(500).json({ success: false, message: "Failed to clear chat history." });
+    }
+});
+
 app.delete("/api/account", authenticateToken, rateLimit({windowMs:3600000,max:3,message:"Too many deletion attempts. Try again later."}), async (req,res) => {
     if (req.user.email === "demo@agriconnect.com") {
         return res.status(403).json({success:false,message:"The shared demo account cannot be deleted."});
