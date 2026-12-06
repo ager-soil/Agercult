@@ -11,6 +11,8 @@ function goToPage(pageId) {
     const target = document.getElementById(pageId);
     if (target) target.style.display = "block";
 
+    document.dispatchEvent(new CustomEvent("agercult:pagechange", { detail: { pageId } }));
+
     const navBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
     if (navBtn) navBtn.classList.add("active");
 }
