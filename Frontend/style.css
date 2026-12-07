@@ -1178,3 +1178,43 @@ body{
     .exp-input-row #expSendBtn{min-width:62px;padding:0 12px;height:42px;}
     .exp-input-row input{height:42px;padding:0 9px;}
 }
+
+
+/* UNIFIED LOGIN / CREATE ACCOUNT CARD */
+#authSection {
+    display::flex;
+    justify-content:center;
+    grid-template-columns:1fr;
+    max-width:520px;
+}
+
+#authSection .unified-auth-card {
+    width:100%;
+}
+
+.auth-card [hidden] {
+    display:none !important;
+}
+
+.auth-switch {
+    margin-top:18px;
+    text-align:center;
+    color:#6b7280;
+    font-size:14px;
+}
+
+.auth-switch button {
+    display:inline;
+    padding:0;
+    margin-left:4px;
+    border:0;
+    background:transparent;
+    color:#15803d;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.auth-switch button:hover {
+    text-decoration:underline;
+    opacity:1;
+}
