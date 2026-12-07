@@ -8,7 +8,7 @@ const cropAskBtn = document.getElementById("cropAskBtn");
 const cropAskAnswer = document.getElementById("cropAskAnswer");
 
 if (cropSelect) {
-    // Build the Playbook dropdown from cropData so new crops appear automatically.
+    // Keep the initial dropdown concise; expand the list in a later update.
     const placeholderOption = cropSelect.querySelector('option[value=""]');
     cropSelect.replaceChildren();
 
@@ -21,7 +21,7 @@ if (cropSelect) {
         cropSelect.appendChild(placeholder);
     }
 
-    Object.entries(cropData).forEach(([cropKey, crop]) => {
+    Object.entries(cropData).slice(0, 12).forEach(([cropKey, crop]) => {
         const option = document.createElement("option");
         option.value = cropKey;
         option.textContent = crop.name;
