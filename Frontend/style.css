@@ -1182,7 +1182,7 @@ body{
 
 /* UNIFIED LOGIN / CREATE ACCOUNT CARD */
 #authSection {
-    display::flex;
+    display:flex;
     justify-content:center;
     grid-template-columns:1fr;
     max-width:520px;
