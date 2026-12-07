@@ -8,7 +8,6 @@ const cropAskBtn = document.getElementById("cropAskBtn");
 const cropAskAnswer = document.getElementById("cropAskAnswer");
 
 if (cropSelect) {
-    // Keep the initial dropdown concise; expand the list in a later update.
     const placeholderOption = cropSelect.querySelector('option[value=""]');
     cropSelect.replaceChildren();
 
@@ -21,7 +20,8 @@ if (cropSelect) {
         cropSelect.appendChild(placeholder);
     }
 
-    Object.entries(cropData).slice(0, 12).forEach(([cropKey, crop]) => {
+    // Add every available crop; the native dropdown scrolls when the list exceeds the visible area.
+    Object.entries(cropData).forEach(([cropKey, crop]) => {
         const option = document.createElement("option");
         option.value = cropKey;
         option.textContent = crop.name;
