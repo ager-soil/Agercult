@@ -1284,7 +1284,7 @@ body:has(.auth-shell){
     background:#d7edb7;
     font-size:25px;
 }
-.brand-name{font-size:21px;font-weight:800;letter-spacing:-.7px;}
+.brand-name{font-size:24px;font-weight:800;letter-spacing:-.7px;}
 .brand-tag{
     margin-left:9px;padding:6px 9px;
     border:1px solid rgba(230,244,215,.24);
