@@ -1522,3 +1522,33 @@ body:has(.auth-shell){
 @media(prefers-reduced-motion:reduce){
   .auth-frame>.auth-hero,.auth-frame>#authSection{transition:none;}
 }
+
+
+/* AGERCULT AUTH HERO — cleaner branding and a more dynamic gradient */
+.auth-hero{
+  background:
+    radial-gradient(ellipse at 78% 72%,rgba(159,211,105,.30),transparent 34%),
+    radial-gradient(ellipse at 12% 12%,rgba(89,161,105,.24),transparent 38%),
+    linear-gradient(128deg,#0c2b20 0%,#145036 34%,#1f6940 68%,#123b2b 100%);
+  background-size:180% 180%;
+  animation:agercult-gradient-flow 18s ease-in-out infinite;
+}
+.auth-hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:360px;
+  height:360px;
+  left:-180px;
+  bottom:-210px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(177,220,128,.16),transparent 68%);
+  pointer-events:none;
+}
+@keyframes agercult-gradient-flow{
+  0%,100%{background-position:0% 45%;}
+  50%{background-position:100% 55%;}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-hero{animation:none;background-position:50% 50%;}
+}
