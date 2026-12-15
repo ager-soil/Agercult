@@ -28,8 +28,11 @@ if (authCards.length >= 2) {
 
     registerCard.append(registerSwitch, loginSwitch);
 
+    const authFrame = document.querySelector(".auth-frame");
+
     function setAuthMode(mode) {
         const isLogin = mode === "login";
+        authFrame?.classList.toggle("register-mode", !isLogin);
         registerHeading.hidden = isLogin;
         registerFormElement.hidden = isLogin;
         registerSwitch.hidden = isLogin;
