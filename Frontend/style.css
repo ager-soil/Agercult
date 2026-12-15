@@ -1232,7 +1232,7 @@ body{
     --ager-cream:#f7f8ef;
     --ager-ink:#1c3025;
 }
-body:has(.auth-shell){
+body:has(.auth-shell:not([style*="display: none"])) {
     min-height:100vh;
     background:#eef2e8;
     color:var(--ager-ink);
@@ -1499,7 +1499,7 @@ body:has(.auth-shell){
 .auth-frame .hero-copy{margin-top:28px;}
 .auth-frame .field-art{height:clamp(180px,22vw,270px);}
 @media(max-width:900px){
-  body:has(.auth-shell){padding:16px;}
+  body:has(.auth-shell:not([style*="display: none"])) {padding:16px;}
   .auth-shell{height:auto;min-height:0;}
   .auth-frame{min-height:760px;height:auto;display:flex;flex-direction:column;}
   .auth-frame>.auth-hero,.auth-frame>#authSection{
