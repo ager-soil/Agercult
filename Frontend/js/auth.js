@@ -116,6 +116,7 @@ if (loginForm) {
 ========================= */
 
 function showDashboard(user) {
+    document.querySelector(".auth-shell").style.display = "none";
     document.querySelector(".hero").style.display = "none";
     document.getElementById("authSection").style.display = "none";
     document.getElementById("dashboard").style.display = "block";
