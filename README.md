@@ -1,99 +1,89 @@
-# AgerCult
+# AgerCult — PlotCrop
 
-Smart agriculture platform for farmers, experts and cooperatives — profiles, crop
-guidance, and Gemini-powered AI tools for pest/disease detection and instant expert advice.
+A smart-farming web app for farmers, experts and cooperatives. It runs entirely in the browser: no server and no account. It works offline once loaded, can be installed on a phone, and is available in 23 Indian languages. It is hosted on GitHub Pages.
 
-## Features
+## What's in this release
 
-1. **Profile (Home)** — farmer profile and farm details (location, size, soil,
-   irrigation, experience), editable from Settings.
-2. **Crop Playbooks** — soil/climate/nutrition/management guidance for Rice,
-   Wheat, Tomato, Potato and Maize, plus an "Ask AgerBot AI" box for follow-up
-   questions.
-4. **AgerBot AI (Pest & Disease Detection)** — upload or capture a photo of a
-   leaf/stem/fruit; Gemini Vision returns a diagnosis, severity, symptoms, and
-   organic/chemical treatment recommendations. Scan history is saved per user.
-5. **Expert Consultation** — instant AI chat with a Gemini-powered "AgerBot
-   Expert Advisor" persona, similar to an on-demand expert consultation
-   service. Conversation history is saved per user.
+### 1. PlotCrop (replaces VirtuFarm)
 
-Each user brings their own **Gemini API key**, entered from **Settings → AI
-Configuration** after logging in. The key is AES-256-GCM encrypted before
-being stored and is never shown again after saving. Keep `ENCRYPTION_SECRET`
-backed up securely: changing it makes previously stored keys unreadable.
+| Feature | How it works |
+|---|---|
+| **Multiple farms, each with its own profile** | Farms have their own area, soil, irrigation, ownership, plots, crops and records. A farm switcher sits in the top bar. |
+| **Location-aware farm setup** | A consent dialog appears first. After that, the farm can be placed from the device GPS, a place search, or a tap on the map, and the address is filled in automatically. Soil texture, pH and organic carbon are estimated from ISRIC SoilGrids. Plot boundaries can be drawn on satellite imagery, and their area is calculated. |
+| **Crop records and growth stage** | Each crop record holds the crop (100 crops), variety, season, method, sowing or nursery date and transplanting date. **The growth stage is estimated automatically** from growing degree days, using real temperatures since sowing from Open-Meteo history and forecast. The app also predicts the next stage and the harvest date, and the stage can be set manually instead. |
+| **Crop calendars and scheduled activities** | Tasks are generated for the crop type and timed to its growth stages. The calendar has month, week and list views, and tasks can be dragged to new dates. Tasks can be marked done or skipped, exported to the phone calendar (`.ics`), and trigger reminders. |
+| **Activity logs and field-operation history** | Each record holds inputs, quantities, input and labour cost, notes (voice input available) and a photo (compressed in the browser). Records can be filtered and exported to CSV. |
+| **Weather-aware advice and alerts** | A rules engine reads the forecast and each crop's stage and produces advice on: heavy rain (IMD thresholds), spray windows, irrigation need (ET₀ × crop coefficient for the stage, minus rain), heat, cold and frost, fungal-disease risk, wind and lodging, and harvest timing. Alerts are stored, shown as a badge, and can be pushed as notifications. The **Explain with AgerBot** button produces an AI explanation in the user's language. |
+| **Yield tracking and farm performance** | Harvests feed yield per acre, cost, revenue, profit and return on cost. Charts compare seasons, show the cost breakdown and set rainfall against yield. A printable season report can be saved as a PDF, and Indic scripts print correctly. |
 
-## Quick Start
+### 2. Multi-language support
 
-```bash
-npm run setup   # installs dependencies + creates .env with generated secrets
-npm start       # starts the server on http://localhost:3000
+- **23 languages**: English plus Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu and Urdu. Every string is translated, including crop names, growth stages, activities, advice and units.
+- Right-to-left layout for Urdu, Sindhi and Kashmiri.
+- Bundled Noto fonts for each script (including Ol Chiki and Nastaliq), loaded only when needed.
+- Dates, numbers and money are formatted with `Intl` for the chosen language.
+- Voice input and the AI replies use the chosen language.
+- `npm run check:i18n` makes the CI build fail if any language is missing a string or changes a `{{placeholder}}`.
+- If a string is ever missing, **Settings → Translate with AI** fills it and caches the result on the device.
+
+### Existing features, now running in the browser
+
+- **AgerBot AI** diagnoses pests and diseases from a photo using Gemini Vision.
+- **Expert chat** streams its replies and knows the farm, its crops and the current weather.
+- **Crop playbook** covers 100 crops, with AI translation of the guidance and AI questions and answers.
+
+## Architecture
+
+```
+index.html, src/main.js       app shell, hash router (GitHub Pages has no SPA fallback)
+src/engine/                   pure, unit-tested logic: crops (GDD phenology, Kc), stages, calendar, advisory, yield, soil
+src/services/                 Open-Meteo, Nominatim, SoilGrids, Gemini (browser), notifications, backup, PIN crypto
+src/pages/, src/components/   UI (vanilla JS + a tiny XSS-safe DOM builder)
+src/locales/*.json            23 language files (lazy-loaded)
+src/db.js                     IndexedDB via Dexie (replaces SQLite)
 ```
 
-Then open **http://localhost:3000** and create a new account. New passwords must be at least 12 characters long. The application no longer creates or advertises a shared demo account.
+**Data and privacy.** Everything is stored in the browser's IndexedDB. The old Express, SQLite and JWT backend has been removed. Moving to another device works through **Settings → Export or restore backup**. The backup is a JSON file that includes photos and never includes the Gemini key.
 
-To use AgerBot AI or Expert Consultation, log in, go to **Settings → AI
-Configuration**, and paste a Gemini API key from
-[Google AI Studio](https://aistudio.google.com/apikey).
+**Gemini key.** Each user pastes their own key under **Settings → AI configuration**. The key is kept on the device and can be locked with a PIN (PBKDF2 + AES-GCM). It is sent only to `generativelanguage.googleapis.com`.
 
-### Manual setup (if you don't want to use `npm run setup`)
+**Security.**
+- The production build ships a strict Content-Security-Policy that allows only `'self'` scripts and the API hosts listed below.
+- AI output is rendered as Markdown sanitised by DOMPurify. Every other value is inserted as text.
+
+### Free APIs and libraries (no API keys)
+
+| Purpose | Source |
+|---|---|
+| Forecast, history, soil moisture, ET₀ | [Open-Meteo](https://open-meteo.com) (CC BY 4.0) |
+| Place search / reverse geocoding | Open-Meteo Geocoding, [Nominatim](https://nominatim.org) (≤1 request/second, cached) |
+| Soil properties | [ISRIC SoilGrids v2](https://soilgrids.org) |
+| Maps and satellite imagery | Leaflet + Geoman, OpenStreetMap, Esri World Imagery |
+| Area, charts, calendar | Turf.js, Apache ECharts, FullCalendar |
+| Storage, i18n, PWA | Dexie, i18next, vite-plugin-pwa (Workbox) |
+
+## Develop
 
 ```bash
 npm install
-cp .env.example .env
-# edit .env and set BOTH secrets to separate random values of at least 32 bytes
-npm start
+npm run dev          # http://localhost:5173/Agercult/
+npm test             # engine unit tests (Vitest)
+npm run check:i18n   # translation completeness
+npm run build && npm run preview
+npm run e2e          # Playwright smoke test against the preview build (npx playwright install chromium first)
+LIVE=1 npx playwright test live --project=desktop   # optional: hit the real Open-Meteo / Nominatim / SoilGrids APIs
 ```
 
-## Project Structure
+## Deploy to GitHub Pages
 
-```
-Backend/
-  server.js            Express app + all API routes
-  db.js                SQLite connection + schema/migrations
-  middleware/auth.js    JWT auth middleware
-  utils/crypto.js       AES-256-GCM encrypt/decrypt for stored Gemini keys
-  utils/gemini.js        Gemini REST API wrapper (text + vision)
-  utils/farmEngine.js    VirtuFarm crop parameters + simulation logic
-Frontend/
-  index.html            App shell (auth screens + dashboard pages)
-  style.css              Styling
-  js/                    One file per feature (api, auth, nav, profile,
-                          settings, cropPlaybook, agerbot, expert, virtufarm)
-```
+`.github/workflows/deploy.yml` runs the tests, checks the translations, builds, and deploys every push to `main`.
 
-No build step — the frontend is plain HTML/CSS/JS served statically by
-Express.
+**One-time setup (repository admin):** go to **Settings → Pages → Build and deployment → Source: GitHub Actions**. For a **private** repository, Pages requires a paid GitHub plan (Pro, Team or Enterprise).
 
-## Environment Variables (`.env`)
+The site is served at `https://<owner>.github.io/<repo>/`. The workflow sets the base path from the repository name automatically. For a custom domain, build with `BASE_PATH=/`.
 
-| Variable            | Required | Description                                              |
-|----------------------|----------|------------------------------------------------------------|
-| `PORT`               | no       | Server port (default `3000`)                               |
-| `CORS_ORIGINS`       | no       | Comma-separated allowlist for additional frontend origins   |
-| `JWT_SECRET`         | yes      | Signs short-lived login session tokens                       |
-| `ENCRYPTION_SECRET`  | yes      | Separate key used to encrypt stored Gemini API keys           |
+## Notes
 
-Gemini API keys are **not** set via `.env` — each user adds their own from the
-Settings page.
-
-## Tech Stack
-
-Express, SQLite (`sqlite3`), JWT auth, `multer` for image uploads, and the
-Gemini REST API called directly via Node's built-in `fetch` (no SDK
-dependency, requires Node 18+).
-
-## Troubleshooting
-
-- **"Add your Gemini API key" warning** — go to Settings → AI Configuration
-  and save a key; AgerBot AI, Expert Consultation and "Ask AI" all need it.
-- **Login/scan/chat suddenly logs you out** — session tokens expire after one hour; log in again.
-- **Database resets** — `Backend/database.sqlite` is a local SQLite file (gitignored); deleting it resets local user and application data.
-
-## Security notes
-
-- Registration roles are allowlisted and passwords require at least 12 characters.
-- Login, registration and AI endpoints have request rate limits.
-- CORS allows same-origin requests and explicitly configured additional origins only.
-- Uploads are size-limited and checked against JPEG, PNG and WebP file signatures.
-- AI-generated diagnosis text is rendered as text, not interpreted as HTML.
-- Account deletion removes the account and its associated scans, chat history and farm simulation records.
+- Growth-stage, irrigation and alert thresholds are planning approximations, not variety-specific recommendations. Always follow local agriculture-department advice and product labels.
+- The translations were produced with AI assistance. A native-speaker review is recommended before launch, especially for Bodo, Dogri, Manipuri, Santali, Kashmiri and Sanskrit.
+- Bigha and katha use the West Bengal / Assam sizes.

@@ -1,0 +1,15 @@
+@media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #f5f5f5; --text: #000; --text-muted: #444; --line: #ccc; }
+    body { background: #fff !important; font-size: 11pt; }
+    .topbar, .sidenav, .bottomnav, #toasts, .no-print, .drawer-scrim, .skip-link { display: none !important; }
+    .layout { display: block; }
+    .view { padding: 0 !important; }
+    .page { animation: none; max-width: none; }
+    .report { border: 0; padding: 0; }
+    .card, .kpi { box-shadow: none !important; break-inside: avoid; }
+    .table { font-size: 9.5pt; }
+    .table tr { break-inside: avoid; }
+    a { text-decoration: none; color: #000; }
+    .brand-logo { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 14mm; }
+}
