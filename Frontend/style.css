@@ -1444,7 +1444,7 @@ body:has(.auth-shell:not([style*="display: none"])) {
 /* =========================================================
    AUTH FRAME — single-card sliding login/register experience
 ========================================================= */
-body:has(.auth-shell){
+body:has(.auth-shell:not([style*="display: none"])) {
   min-height:100vh;
   display:grid;
   place-items:center;
