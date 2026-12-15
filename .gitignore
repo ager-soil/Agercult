@@ -1,9 +1,9 @@
 node_modules/
+dist/
+dev-dist/
 .env
 .env.*
-!.env.example
-Backend/database.sqlite
-*.sqlite
-*.sqlite3
-*.db
 *.log
+.DS_Store
+test-results/
+playwright-report/
