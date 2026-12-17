@@ -122,7 +122,20 @@
     "profile": "நில விவரம்",
     "saved": "நிலம் சேமிக்கப்பட்டது",
     "deleted": "நிலம் நீக்கப்பட்டது",
-    "deleteConfirm": "“{{name}}” நிலத்தையும் அதன் எல்லா மனைகள், பயிர்கள், வேலைகள், பதிவுகளையும் நீக்கவா? இதைத் திரும்பப் பெற முடியாது."
+    "deleteConfirm": "“{{name}}” நிலத்தையும் அதன் எல்லா மனைகள், பயிர்கள், வேலைகள், பதிவுகளையும் நீக்கவா? இதைத் திரும்பப் பெற முடியாது.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "சுருக்கம்",
