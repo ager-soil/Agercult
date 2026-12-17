@@ -122,7 +122,20 @@
     "profile": "शेताचो तपशील",
     "saved": "शेत सांबाळ्ळें",
     "deleted": "शेत काडून उडयलें",
-    "deleteConfirm": "“{{name}}” आनी ताचे सगळे प्लॉट, पिकां, कामां आनी नोंदी काडून उडोवंक जाय? हें परत हाडूंक जावचें ना."
+    "deleteConfirm": "“{{name}}” आनी ताचे सगळे प्लॉट, पिकां, कामां आनी नोंदी काडून उडोवंक जाय? हें परत हाडूंक जावचें ना.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "सारांश",
