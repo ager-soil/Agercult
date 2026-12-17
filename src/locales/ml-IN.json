@@ -122,7 +122,20 @@
     "profile": "കൃഷിയിട വിവരം",
     "saved": "കൃഷിയിടം സേവ് ചെയ്തു",
     "deleted": "കൃഷിയിടം ഡിലീറ്റ് ചെയ്തു",
-    "deleteConfirm": "“{{name}}” എന്ന കൃഷിയിടവും അതിലെ എല്ലാ പ്ലോട്ടുകളും വിളകളും പണികളും രേഖകളും ഡിലീറ്റ് ചെയ്യണോ? ഇത് തിരികെ എടുക്കാൻ പറ്റില്ല."
+    "deleteConfirm": "“{{name}}” എന്ന കൃഷിയിടവും അതിലെ എല്ലാ പ്ലോട്ടുകളും വിളകളും പണികളും രേഖകളും ഡിലീറ്റ് ചെയ്യണോ? ഇത് തിരികെ എടുക്കാൻ പറ്റില്ല.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "ചുരുക്കം",
