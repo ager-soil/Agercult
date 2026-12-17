@@ -236,7 +236,9 @@
     "bulb": "پیاز اور لہسن",
     "rhizome": "ہلدی اور ادرک",
     "fruitTree": "پھل",
-    "plantation": "باغانی فصلیں"
+    "plantation": "باغانی فصلیں",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "فصل جوڑیں",
@@ -850,6 +852,13 @@
     "cashew": "کاجو",
     "rubber": "ربڑ",
     "cocoa": "کوکو",
-    "arecanut": "سپاری"
+    "arecanut": "سپاری",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
