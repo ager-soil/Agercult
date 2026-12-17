@@ -122,7 +122,20 @@
     "profile": "शेताचा तपशील",
     "saved": "शेत जतन केले",
     "deleted": "शेत हटवले",
-    "deleteConfirm": "“{{name}}” आणि त्यातील सर्व प्लॉट, पिके, कामे व नोंदी हटवायच्या? हे परत आणता येणार नाही."
+    "deleteConfirm": "“{{name}}” आणि त्यातील सर्व प्लॉट, पिके, कामे व नोंदी हटवायच्या? हे परत आणता येणार नाही.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "सारांश",
