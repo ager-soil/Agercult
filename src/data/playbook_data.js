@@ -1,7 +1,7 @@
 // AgerCult crop playbook data
 // Crop records are kept separate from playbook UI logic for easier
 // migration to database-backed records after the initial release.
-// Initial release target: 100 crops.
+// Current crop playbook: 112 crops.
 
 export const PLAYBOOK = {
     rice: {
