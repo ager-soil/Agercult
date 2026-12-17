@@ -122,7 +122,20 @@
     "profile": "ଜମି ବିବରଣୀ",
     "saved": "ଜମି ସେଭ୍ ହେଲା",
     "deleted": "ଜମି ହଟାଗଲା",
-    "deleteConfirm": "“{{name}}” ଓ ଏହାର ସବୁ ପ୍ଲଟ୍, ଫସଲ, କାମ ଓ ହିସାବ ହଟାଇବେ? ଏହା ଆଉ ଫେରିବ ନାହିଁ।"
+    "deleteConfirm": "“{{name}}” ଓ ଏହାର ସବୁ ପ୍ଲଟ୍, ଫସଲ, କାମ ଓ ହିସାବ ହଟାଇବେ? ଏହା ଆଉ ଫେରିବ ନାହିଁ।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "ସାରାଂଶ",
