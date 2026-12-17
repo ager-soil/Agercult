@@ -122,7 +122,20 @@
     "profile": "ٻنيءَ جو تفصيل",
     "saved": "ٻني محفوظ ٿي وئي",
     "deleted": "ٻني ميٽجي وئي",
-    "deleteConfirm": "“{{name}}” کي ان جي سڀني ٽڪرن، فصلن، ڪمن ۽ رڪارڊ سميت ميٽيو؟ اهو واپس نه ٿي سگهندو."
+    "deleteConfirm": "“{{name}}” کي ان جي سڀني ٽڪرن، فصلن، ڪمن ۽ رڪارڊ سميت ميٽيو؟ اهو واپس نه ٿي سگهندو.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "خلاصو",
