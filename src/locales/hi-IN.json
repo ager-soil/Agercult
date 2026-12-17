@@ -236,7 +236,9 @@
     "bulb": "प्याज़ और लहसुन",
     "rhizome": "हल्दी और अदरक",
     "fruitTree": "फल",
-    "plantation": "बागान फ़सलें"
+    "plantation": "बागान फ़सलें",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "फ़सल जोड़ें",
@@ -850,6 +852,13 @@
     "cashew": "काजू",
     "rubber": "रबड़",
     "cocoa": "कोको",
-    "arecanut": "सुपारी"
+    "arecanut": "सुपारी",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
