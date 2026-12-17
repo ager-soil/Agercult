@@ -236,7 +236,9 @@
     "bulb": "ఉల్లి & వెల్లుల్లి",
     "rhizome": "పసుపు & అల్లం",
     "fruitTree": "పండ్లు",
-    "plantation": "తోట పంటలు"
+    "plantation": "తోట పంటలు",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "పంట చేర్చు",
@@ -850,6 +852,13 @@
     "cashew": "జీడిమామిడి",
     "rubber": "రబ్బరు",
     "cocoa": "కోకో",
-    "arecanut": "వక్క"
+    "arecanut": "వక్క",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
