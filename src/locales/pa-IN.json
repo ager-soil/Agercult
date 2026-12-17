@@ -236,7 +236,9 @@
     "bulb": "ਪਿਆਜ਼ ਅਤੇ ਲਸਣ",
     "rhizome": "ਹਲਦੀ ਅਤੇ ਅਦਰਕ",
     "fruitTree": "ਫਲ",
-    "plantation": "ਬਾਗ਼ਬਾਨੀ ਫ਼ਸਲਾਂ"
+    "plantation": "ਬਾਗ਼ਬਾਨੀ ਫ਼ਸਲਾਂ",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "ਫ਼ਸਲ ਜੋੜੋ",
@@ -850,6 +852,13 @@
     "cashew": "ਕਾਜੂ",
     "rubber": "ਰਬੜ",
     "cocoa": "ਕੋਕੋ",
-    "arecanut": "ਸੁਪਾਰੀ"
+    "arecanut": "ਸੁਪਾਰੀ",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
