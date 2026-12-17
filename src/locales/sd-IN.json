@@ -236,7 +236,9 @@
     "bulb": "بصر ۽ ٿوم",
     "rhizome": "هيڊ ۽ ادرڪ",
     "fruitTree": "ميوا",
-    "plantation": "باغاتي فصل"
+    "plantation": "باغاتي فصل",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "فصل شامل ڪريو",
@@ -850,6 +852,13 @@
     "cashew": "ڪاجو",
     "rubber": "رٻڙ",
     "cocoa": "ڪوڪو",
-    "arecanut": "سپاري"
+    "arecanut": "سپاري",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
