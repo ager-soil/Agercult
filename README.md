@@ -10,7 +10,7 @@ A smart-farming web app for farmers, experts and cooperatives. It runs entirely 
 |---|---|
 | **Multiple farms, each with its own profile** | Farms have their own area, soil, irrigation, ownership, plots, crops and records. A farm switcher sits in the top bar. |
 | **Location-aware farm setup** | A consent dialog appears first. After that, the farm can be placed from the device GPS, a place search, or a tap on the map, and the address is filled in automatically. Soil texture, pH and organic carbon are estimated from ISRIC SoilGrids. Plot boundaries can be drawn on satellite imagery, and their area is calculated. |
-| **Crop records and growth stage** | Each crop record holds the crop (100 crops), variety, season, method, sowing or nursery date and transplanting date. **The growth stage is estimated automatically** from growing degree days, using real temperatures since sowing from Open-Meteo history and forecast. The app also predicts the next stage and the harvest date, and the stage can be set manually instead. |
+| **Crop records and growth stage** | Each crop record holds the crop (112 crops), variety, season, method, sowing or nursery date and transplanting date. **The growth stage is estimated automatically** from growing degree days, using real temperatures since sowing from Open-Meteo history and forecast. The app also predicts the next stage and the harvest date, and the stage can be set manually instead. |
 | **Crop calendars and scheduled activities** | Tasks are generated for the crop type and timed to its growth stages. The calendar has month, week and list views, and tasks can be dragged to new dates. Tasks can be marked done or skipped, exported to the phone calendar (`.ics`), and trigger reminders. |
 | **Activity logs and field-operation history** | Each record holds inputs, quantities, input and labour cost, notes (voice input available) and a photo (compressed in the browser). Records can be filtered and exported to CSV. |
 | **Weather-aware advice and alerts** | A rules engine reads the forecast and each crop's stage and produces advice on: heavy rain (IMD thresholds), spray windows, irrigation need (ET₀ × crop coefficient for the stage, minus rain), heat, cold and frost, fungal-disease risk, wind and lodging, and harvest timing. Alerts are stored, shown as a badge, and can be pushed as notifications. The **Explain with AgerBot** button produces an AI explanation in the user's language. |
@@ -30,7 +30,7 @@ A smart-farming web app for farmers, experts and cooperatives. It runs entirely 
 
 - **AgerBot AI** diagnoses pests and diseases from a photo using Gemini Vision.
 - **Expert chat** streams its replies and knows the farm, its crops and the current weather.
-- **Crop playbook** covers 100 crops, with AI translation of the guidance and AI questions and answers.
+- **Crop playbook** covers 112 crops, with AI translation of the guidance and AI questions and answers.
 
 ## Architecture
 
@@ -43,13 +43,15 @@ src/locales/*.json            23 language files (lazy-loaded)
 src/db.js                     IndexedDB via Dexie (replaces SQLite)
 ```
 
-**Data and privacy.** Everything is stored in the browser's IndexedDB. The old Express, SQLite and JWT backend has been removed. Moving to another device works through **Settings → Export or restore backup**. The backup is a JSON file that includes photos and never includes the Gemini key.
+**Data and privacy.** Farm records are stored in the browser's IndexedDB; Agercult does not currently require an application account or its own application server. Some optional features contact third-party services. For example, AgerBot can send a selected crop photo to Google's Gemini API, and Expert Chat can send farm context (such as farm name, location, coordinates, soil, crops and crop dates) when the context option is enabled. Review the relevant feature notices before sharing farm information. Moving to another device works through **Settings → Export or restore backup**. Backups are JSON files that may contain farm records and photos; they are not encrypted by the app and should be stored securely. The Gemini key is excluded from exported backups.
 
-**Gemini key.** Each user pastes their own key under **Settings → AI configuration**. The key is kept on the device and can be locked with a PIN (PBKDF2 + AES-GCM). It is sent only to `generativelanguage.googleapis.com`.
+**Gemini key.** Each user supplies their own key under **Settings → AI configuration**. The key is kept in the browser's local storage (IndexedDB). PIN protection uses PBKDF2 and AES-GCM; without PIN protection, the key is not encrypted by this feature. The key is sent to `generativelanguage.googleapis.com` when Gemini features are used.
 
 **Security.**
-- The production build ships a strict Content-Security-Policy that allows only `'self'` scripts and the API hosts listed below.
-- AI output is rendered as Markdown sanitised by DOMPurify. Every other value is inserted as text.
+- The production build includes a Content Security Policy that restricts script sources and API connections.
+- AI-generated Markdown is sanitised with DOMPurify; ordinary application values are inserted as text.
+- Security is a shared responsibility: keep the browser and device updated, protect device access, use PIN protection for the Gemini key, and keep exported backups private.
+- See [SECURITY.md](SECURITY.md) for vulnerability reporting and security guidance.
 
 ### Free APIs and libraries (no API keys)
 
