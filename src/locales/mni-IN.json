@@ -236,7 +236,9 @@
     "bulb": "তিলহৌ অমসুং চনম",
     "rhizome": "য়াইংগং অমসুং শিং",
     "fruitTree": "উমহৈ",
-    "plantation": "বাগানগী লৌথাবা"
+    "plantation": "বাগানগী লৌথাবা",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "লৌথাবা হাপ্পা",
@@ -850,6 +852,13 @@
     "cashew": "কাজু",
     "rubber": "রবর",
     "cocoa": "কোকো",
-    "arecanut": "কৱা"
+    "arecanut": "কৱা",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
