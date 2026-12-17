@@ -122,7 +122,20 @@
     "profile": "खेत की जानकारी",
     "saved": "खेत सेव हो गया",
     "deleted": "खेत हटा दिया गया",
-    "deleteConfirm": "“{{name}}” को उसके सारे प्लॉट, फ़सलें, काम और रिकॉर्ड के साथ हटाएँ? यह वापस नहीं होगा।"
+    "deleteConfirm": "“{{name}}” को उसके सारे प्लॉट, फ़सलें, काम और रिकॉर्ड के साथ हटाएँ? यह वापस नहीं होगा।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "झलक",
