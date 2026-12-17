@@ -122,7 +122,20 @@
     "profile": "ਖੇਤ ਦੀ ਜਾਣਕਾਰੀ",
     "saved": "ਖੇਤ ਸੰਭਾਲਿਆ ਗਿਆ",
     "deleted": "ਖੇਤ ਮਿਟਾਇਆ ਗਿਆ",
-    "deleteConfirm": "“{{name}}” ਨੂੰ ਇਸ ਦੇ ਸਾਰੇ ਪਲਾਟਾਂ, ਫ਼ਸਲਾਂ, ਕੰਮਾਂ ਅਤੇ ਰਿਕਾਰਡ ਸਮੇਤ ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਆਵੇਗਾ।"
+    "deleteConfirm": "“{{name}}” ਨੂੰ ਇਸ ਦੇ ਸਾਰੇ ਪਲਾਟਾਂ, ਫ਼ਸਲਾਂ, ਕੰਮਾਂ ਅਤੇ ਰਿਕਾਰਡ ਸਮੇਤ ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਆਵੇਗਾ।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "ਸਾਰ",
