@@ -122,7 +122,20 @@
     "profile": "ખેતરની માહિતી",
     "saved": "ખેતર સાચવ્યું",
     "deleted": "ખેતર કાઢી નાખ્યું",
-    "deleteConfirm": "“{{name}}” અને તેના બધા પ્લોટ, પાક, કામ અને નોંધો કાઢી નાખવા છે? આ પાછું નહીં આવે."
+    "deleteConfirm": "“{{name}}” અને તેના બધા પ્લોટ, પાક, કામ અને નોંધો કાઢી નાખવા છે? આ પાછું નહીં આવે.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "સારાંશ",
