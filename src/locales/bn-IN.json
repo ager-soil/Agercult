@@ -236,7 +236,9 @@
     "bulb": "পেঁয়াজ ও রসুন",
     "rhizome": "হলুদ ও আদা",
     "fruitTree": "ফল",
-    "plantation": "বাগিচা ফসল"
+    "plantation": "বাগিচা ফসল",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "ফসল যোগ করুন",
@@ -850,6 +852,13 @@
     "cashew": "কাজুবাদাম",
     "rubber": "রবার",
     "cocoa": "কোকো",
-    "arecanut": "সুপারি"
+    "arecanut": "সুপারি",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
