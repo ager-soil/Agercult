@@ -122,7 +122,20 @@
     "profile": "ᱠᱷᱮᱛ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
     "saved": "ᱠᱷᱮᱛ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ",
     "deleted": "ᱠᱷᱮᱛ ᱢᱮᱴᱟᱣ ᱮᱱᱟ",
-    "deleteConfirm": "“{{name}}” ᱟᱨ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱯᱞᱚᱴ, ᱯᱷᱚᱥᱚᱞ, ᱠᱟᱹᱢᱤ ᱟᱨ ᱞᱮᱠᱷᱟ ᱢᱮᱴᱟᱣ ᱢᱮ? ᱱᱚᱶᱟ ᱫᱚ ᱫᱚᱦᱲᱟ ᱵᱟᱝ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾"
+    "deleteConfirm": "“{{name}}” ᱟᱨ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱯᱞᱚᱴ, ᱯᱷᱚᱥᱚᱞ, ᱠᱟᱹᱢᱤ ᱟᱨ ᱞᱮᱠᱷᱟ ᱢᱮᱴᱟᱣ ᱢᱮ? ᱱᱚᱶᱟ ᱫᱚ ᱫᱚᱦᱲᱟ ᱵᱟᱝ ᱨᱩᱣᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "ᱢᱩᱴ ᱧᱮᱞ",
