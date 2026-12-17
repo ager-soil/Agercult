@@ -236,7 +236,9 @@
     "bulb": "ಈರುಳ್ಳಿ & ಬೆಳ್ಳುಳ್ಳಿ",
     "rhizome": "ಅರಿಶಿನ & ಶುಂಠಿ",
     "fruitTree": "ಹಣ್ಣುಗಳು",
-    "plantation": "ತೋಟದ ಬೆಳೆಗಳು"
+    "plantation": "ತೋಟದ ಬೆಳೆಗಳು",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "ಬೆಳೆ ಸೇರಿಸಿ",
@@ -850,6 +852,13 @@
     "cashew": "ಗೋಡಂಬಿ",
     "rubber": "ರಬ್ಬರ್",
     "cocoa": "ಕೋಕೋ",
-    "arecanut": "ಅಡಿಕೆ"
+    "arecanut": "ಅಡಿಕೆ",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
