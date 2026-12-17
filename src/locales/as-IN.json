@@ -236,7 +236,9 @@
     "bulb": "পিঁয়াজ আৰু নহৰু",
     "rhizome": "হালধি আৰু আদা",
     "fruitTree": "ফল",
-    "plantation": "বাগিচা শস্য"
+    "plantation": "বাগিচা শস্য",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "শস্য যোগ কৰক",
@@ -850,6 +852,13 @@
     "cashew": "কাজু বাদাম",
     "rubber": "ৰবৰ",
     "cocoa": "ক'কো",
-    "arecanut": "তামোল"
+    "arecanut": "তামোল",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
