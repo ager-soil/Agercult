@@ -704,8 +704,7 @@ export const PLAYBOOK = {
         climate: "Warm, humid tropical climate with regular rainfall or irrigation.",
         nutrition: "Apply organic manure and balanced nutrients according to soil testing and palm age.",
         management: "Maintain drainage and suitable shade for young palms, mulch where appropriate and monitor fruit rot and spindle bug."
-    }
-
+    },
     lily: {
         name: "Lily",
         soil: "For soilless production, use a clean, well-aerated substrate and a container suited to the bulb and root system.",
