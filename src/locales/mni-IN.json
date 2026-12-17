@@ -122,7 +122,20 @@
     "profile": "লৌবুকগী প্রোফাইল",
     "saved": "লৌবুক থম্লে",
     "deleted": "লৌবুক মুত্থৎলে",
-    "deleteConfirm": "“{{name}}” অমসুং মগী প্লট, লৌথাবা, থবক অমসুং রেকর্দ পুম্নমক মুত্থৎকদ্রা? মসি অমুক হন্না হন্দোকপা ঙম্লোই।"
+    "deleteConfirm": "“{{name}}” অমসুং মগী প্লট, লৌথাবা, থবক অমসুং রেকর্দ পুম্নমক মুত্থৎকদ্রা? মসি অমুক হন্না হন্দোকপা ঙম্লোই।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "পুম্নমক য়েংবা",
