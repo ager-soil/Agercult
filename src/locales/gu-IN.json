@@ -236,7 +236,9 @@
     "bulb": "ડુંગળી અને લસણ",
     "rhizome": "હળદર અને આદુ",
     "fruitTree": "ફળ",
-    "plantation": "બાગાયતી પાક"
+    "plantation": "બાગાયતી પાક",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "પાક ઉમેરો",
@@ -850,6 +852,13 @@
     "cashew": "કાજુ",
     "rubber": "રબર",
     "cocoa": "કોકો",
-    "arecanut": "સોપારી"
+    "arecanut": "સોપારી",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
