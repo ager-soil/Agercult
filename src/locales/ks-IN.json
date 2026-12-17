@@ -122,7 +122,20 @@
     "profile": "فارمٕچ پروفائل",
     "saved": "فارم گۄو محفوظ",
     "deleted": "فارم گۄو ختم",
-    "deleteConfirm": "“{{name}}” پننؠن سٲرۍ پلاٹن، فصلن، کٲمن تہٕ ریکارڈن سٟتؠ ختم کرُن؟ یہِ ہیٚکہِ نہٕ واپس سپدِتھ۔"
+    "deleteConfirm": "“{{name}}” پننؠن سٲرۍ پلاٹن، فصلن، کٲمن تہٕ ریکارڈن سٟتؠ ختم کرُن؟ یہِ ہیٚکہِ نہٕ واپس سپدِتھ۔",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "خلاصہٕ",
