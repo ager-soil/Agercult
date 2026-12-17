@@ -122,7 +122,20 @@
     "profile": "ಹೊಲದ ವಿವರ",
     "saved": "ಹೊಲ ಉಳಿಸಲಾಗಿದೆ",
     "deleted": "ಹೊಲ ಅಳಿಸಲಾಗಿದೆ",
-    "deleteConfirm": "“{{name}}” ಅನ್ನು ಅದರ ಎಲ್ಲಾ ತಾಕು, ಬೆಳೆ, ಕೆಲಸ ಮತ್ತು ದಾಖಲೆಗಳ ಜೊತೆ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮತ್ತೆ ತರಲು ಆಗುವುದಿಲ್ಲ."
+    "deleteConfirm": "“{{name}}” ಅನ್ನು ಅದರ ಎಲ್ಲಾ ತಾಕು, ಬೆಳೆ, ಕೆಲಸ ಮತ್ತು ದಾಖಲೆಗಳ ಜೊತೆ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮತ್ತೆ ತರಲು ಆಗುವುದಿಲ್ಲ.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "ಸಾರಾಂಶ",
