@@ -236,7 +236,9 @@
     "bulb": "गंढे ते थोम",
     "rhizome": "हल्दी ते अदरक",
     "fruitTree": "फल",
-    "plantation": "बागानी फसलां"
+    "plantation": "बागानी फसलां",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "फसल जोड़ो",
@@ -850,6 +852,13 @@
     "cashew": "काजू",
     "rubber": "रबड़",
     "cocoa": "कोको",
-    "arecanut": "सुपारी"
+    "arecanut": "सुपारी",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
