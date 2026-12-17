@@ -35,12 +35,12 @@ export async function render(ctx) {
         crop: h("select", { class: "input input-lg", required: true }, cropOptions(initialCrop, { placeholder: t("cycle.chooseCrop") })),
         variety: h("input", { class: "input", maxlength: 80, value: editing?.variety || "", placeholder: t("cycle.varietyHint") }),
         growingMethod: h("select", { class: "input" }, options([
-            ["soil", "Soil-based"], ["hydroponics", "Hydroponics"], ["aeroponics", "Aeroponics"],
-            ["substrate", "Substrate-based soilless"], ["mixed", "Mixed cultivation"]
+            ["soil", t("farm.soilBased")], ["hydroponics", t("farm.hydroponics")], ["aeroponics", t("farm.aeroponics")],
+            ["substrate", t("farm.substrate")], ["mixed", t("farm.mixed")]
         ], editing?.growingMethod || farm.growingMethod || "soil")),
         hydroponicSystem: h("select", { class: "input" }, options([
-            ["dwc", "DWC"], ["nft", "NFT"], ["ebbFlow", "Ebb and flow"], ["drip", "Drip"],
-            ["wick", "Wick"], ["other", "Other"]
+            ["dwc", t("farm.dwc")], ["nft", t("farm.nft")], ["ebbFlow", t("farm.ebbFlow")], ["drip", t("farm.drip")],
+            ["wick", t("farm.wick")], ["other", t("farm.other")]
         ], editing?.hydroponicSystem || farm.hydroponicSystem || "dwc")),
         plot: h("select", { class: "input" }, options(fields.map(x => [x.id, x.name]), editing?.fieldId ?? (Number(ctx.query.field) || fields[0]?.id))),
         method: h("select", { class: "input" }, options(["sown", "transplanted", "perennial"].map(k => [k, t(`method.${k}`)]), editing?.method || "sown")),
@@ -52,7 +52,7 @@ export async function render(ctx) {
         generate: h("input", { type: "checkbox", checked: !editing })
     };
     const transplantField = field(t("cycle.transplantDate"), f.transplant);
-    const hydroponicSystemField = field("Hydroponic system type", f.hydroponicSystem);
+    const hydroponicSystemField = field(t("farm.hydroponicSystem"), f.hydroponicSystem);
     hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
     f.growingMethod.addEventListener("change", () => {
         hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
@@ -130,7 +130,7 @@ export async function render(ctx) {
             field(t("cycle.crop"), f.crop),
             playbookHint,
             h("div", { class: "row-2" }, field(t("cycle.variety"), f.variety), field(t("cycle.plot"), f.plot)),
-            h("div", { class: "row-2" }, field("Growing method", f.growingMethod), hydroponicSystemField),
+            h("div", { class: "row-2" }, field(t("farm.growingMethod"), f.growingMethod), hydroponicSystemField),
             h("div", { class: "row-2" }, field(t("cycle.method"), f.method), field(t("cycle.season"), f.season)),
             h("div", { class: "row-2" }, h("label", { class: "field" }, h("span", { class: "field-label" }, sowingLabel), f.sowing), transplantField),
             field(t("cycle.areaAcres"), f.area, t("cycle.areaHint")),
