@@ -122,7 +122,20 @@
     "profile": "फोथारनि प्रफाइल",
     "saved": "फोथार थिना दोनबाय",
     "deleted": "फोथार गोमोरबाय",
-    "deleteConfirm": "“{{name}}”खौ बेनि गासै प्लट, आबाद, हाबा आरो रेकर्डजों लोगोसे गोमोरनो ना? बेखौ फिन फैफिननो हाया।"
+    "deleteConfirm": "“{{name}}”खौ बेनि गासै प्लट, आबाद, हाबा आरो रेकर्डजों लोगोसे गोमोरनो ना? बेखौ फिन फैफिननो हाया।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "गासै नायनाय",
