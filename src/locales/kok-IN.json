@@ -236,7 +236,9 @@
     "bulb": "कांदो आनी लसूण",
     "rhizome": "हळद आनी आलें",
     "fruitTree": "फळां",
-    "plantation": "बागायती पिकां"
+    "plantation": "बागायती पिकां",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "पीक जोडात",
@@ -850,6 +852,13 @@
     "cashew": "काजू",
     "rubber": "रबर",
     "cocoa": "कोको",
-    "arecanut": "पोफळ"
+    "arecanut": "पोफळ",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
