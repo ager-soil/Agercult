@@ -122,7 +122,20 @@
     "profile": "खेत दा ब्यौरा",
     "saved": "खेत सांभेआ गेआ",
     "deleted": "खेत मटाई दित्ता गेआ",
-    "deleteConfirm": "“{{name}}” गी इसदे सारे प्लाटें, फसलें, कम्में ते रिकार्ड समेत मटाना ऐ? एह् वापस नेईं होई सकदा."
+    "deleteConfirm": "“{{name}}” गी इसदे सारे प्लाटें, फसलें, कम्में ते रिकार्ड समेत मटाना ऐ? एह् वापस नेईं होई सकदा.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "सार",
