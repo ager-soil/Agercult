@@ -18,8 +18,8 @@ describe("dates", () => {
 });
 
 describe("crop catalog", () => {
-    it("covers all 100 playbook crops with monotonic stages", () => {
-        expect(CROP_KEYS.length).toBe(100);
+    it("covers all 112 playbook crops with monotonic stages", () => {
+        expect(CROP_KEYS.length).toBe(112);
         for (const c of Object.values(CROPS)) {
             expect(c.stages[0].gdd).toBe(0);
             for (let i = 1; i < c.stages.length; i++) expect(c.stages[i].gdd).toBeGreaterThan(c.stages[i - 1].gdd);
