@@ -122,7 +122,20 @@
     "profile": "खेतको विवरण",
     "saved": "खेत सेभ भयो",
     "deleted": "खेत मेटियो",
-    "deleteConfirm": "“{{name}}” र यसका सबै कित्ता, बाली, काम र हिसाब मेटाउने? यो फेरि फर्काउन सकिँदैन।"
+    "deleteConfirm": "“{{name}}” र यसका सबै कित्ता, बाली, काम र हिसाब मेटाउने? यो फेरि फर्काउन सकिँदैन।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "सारांश",
