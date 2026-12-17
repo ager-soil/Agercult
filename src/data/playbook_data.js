@@ -705,4 +705,54 @@ export const PLAYBOOK = {
         nutrition: "Apply organic manure and balanced nutrients according to soil testing and palm age.",
         management: "Maintain drainage and suitable shade for young palms, mulch where appropriate and monitor fruit rot and spindle bug."
     }
+
+    lily: {
+        name: "Lily",
+        soil: "For soilless production, use a clean, well-aerated substrate and a container suited to the bulb and root system.",
+        climate: "Cool to mild conditions are generally preferred; select cultivars suited to the local season.",
+        nutrition: "Use a complete, crop-appropriate nutrient programme and monitor pH and electrical conductivity in soilless systems.",
+        management: "Use healthy bulbs, provide support when needed, maintain airflow and avoid waterlogging around bulbs."
+    },
+    marigold: {
+        name: "Marigold",
+        soil: "Well-drained growing media; can be grown in soil or clean substrate-based soilless systems.",
+        climate: "Warm conditions and good light support compact growth and flowering.",
+        nutrition: "Use balanced nutrition; avoid excess nitrogen that can favour foliage over flowers.",
+        management: "Pinch young plants where suitable, remove spent flowers and monitor aphids and leaf spots."
+    },
+    gerbera: {
+        name: "Gerbera",
+        soil: "A clean, porous, well-aerated substrate with excellent drainage is important for healthy roots.",
+        climate: "Mild conditions, good light and airflow support flowering; protect plants from heat extremes.",
+        nutrition: "Use a complete nutrient programme and monitor pH and EC when grown soilless.",
+        management: "Keep the crown above the wet substrate surface, remove old leaves and maintain good hygiene."
+    },
+    rose: {
+        name: "Rose",
+        soil: "Can be grown in soil or in a well-aerated substrate with reliable drainage.",
+        climate: "Good light and airflow support flowering; choose varieties suited to local heat and humidity.",
+        nutrition: "Provide balanced nutrition and adjust feeding to vegetative growth and flowering.",
+        management: "Prune appropriately, remove diseased material and scout regularly for mites, aphids and black spot."
+    },
+    pothos: {
+        name: "Pothos",
+        soil: "Adaptable ornamental foliage plant; grows in a suitable potting mix or supported water-based culture.",
+        climate: "Warm indoor or shaded conditions with indirect light are generally suitable.",
+        nutrition: "Use light, balanced feeding during active growth; avoid overfeeding.",
+        management: "Allow the growing medium to drain, prune long vines and monitor mealybugs and scale."
+    },
+    snakePlant: {
+        name: "Snake Plant",
+        soil: "Use a very free-draining substrate; avoid media that remain wet for long periods.",
+        climate: "Warm conditions and indirect light are suitable; protect from cold.",
+        nutrition: "Feed sparingly with a balanced nutrient solution during active growth.",
+        management: "Avoid overwatering, divide crowded clumps when needed and inspect for root rot."
+    },
+    monstera: {
+        name: "Monstera",
+        soil: "Use a chunky, aerated substrate that supports roots while retaining moderate moisture.",
+        climate: "Warm, humid conditions with bright indirect light support foliage growth.",
+        nutrition: "Apply balanced nutrition during active growth and reduce feeding in cooler periods.",
+        management: "Provide climbing support, maintain airflow and monitor thrips, mites and scale."
+    },
 };
