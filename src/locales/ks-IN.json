@@ -236,7 +236,9 @@
     "bulb": "گنٛڈٕ تہٕ رۄہُن",
     "rhizome": "لَدُر تہٕ اَدرک",
     "fruitTree": "میوٕ",
-    "plantation": "باغانی فصلہٕ"
+    "plantation": "باغانی فصلہٕ",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "فصل شٲمِل کٔرِو",
@@ -850,6 +852,13 @@
     "cashew": "کاجو",
     "rubber": "ربڑ",
     "cocoa": "کوکو",
-    "arecanut": "سپٲری"
+    "arecanut": "سپٲری",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
