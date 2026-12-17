@@ -236,7 +236,9 @@
     "bulb": "ഉള്ളിയും വെളുത്തുള്ളിയും",
     "rhizome": "മഞ്ഞളും ഇഞ്ചിയും",
     "fruitTree": "പഴങ്ങൾ",
-    "plantation": "തോട്ടവിളകൾ"
+    "plantation": "തോട്ടവിളകൾ",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "വിള ചേർക്കുക",
@@ -850,6 +852,13 @@
     "cashew": "കശുമാവ്",
     "rubber": "റബ്ബർ",
     "cocoa": "കൊക്കോ",
-    "arecanut": "കമുക് (അടയ്ക്ക)"
+    "arecanut": "കമുക് (അടയ്ക്ക)",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
