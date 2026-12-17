@@ -125,6 +125,34 @@
 .fc .ev-done .ev-title { text-decoration: line-through; }
 .ev-title { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; display: block; }
 .fc-list .ev-title { color: var(--text); }
+
+/* Mobile calendar: keep long activity names inside the viewport and let events grow. */
+@media (max-width: 720px) {
+    .calendar-host,
+    .calendar-host .fc,
+    .calendar-host .fc-view-harness,
+    .calendar-host .fc-scroller {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .calendar-host .fc-daygrid-event,
+    .calendar-host .fc-daygrid-event .fc-event-main,
+    .calendar-host .fc-list-event-title,
+    .calendar-host .fc-list-event-title a,
+    .calendar-host .ev-title {
+        min-width: 0;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .calendar-host .fc-list-event-title a {
+        display: block;
+    }
+}
 .ev-detail { display: flex; gap: 16px; align-items: flex-start; }
 
 /* ---------- Logs ---------- */

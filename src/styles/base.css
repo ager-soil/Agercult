@@ -109,7 +109,19 @@ body.onboarding .view { padding: 0; }
     .view { padding: 16px 14px calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom)); }
     .topbar { gap: 6px; padding: 0 8px; }
     .topbar .brand-text { display: none; }
-    .farm-select { max-width: 140px; }
+    .farm-switch {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .farm-select {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        max-width: 140px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
     .hide-sm { display: none !important; }
     .bottomnav {
         display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset-inline: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
