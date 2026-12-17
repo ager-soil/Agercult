@@ -122,7 +122,20 @@
     "profile": "పొలం వివరాలు",
     "saved": "పొలం సేవ్ అయింది",
     "deleted": "పొలం తొలగించబడింది",
-    "deleteConfirm": "“{{name}}” ను దాని మడులు, పంటలు, పనులు, రికార్డులతో సహా తొలగించాలా? ఇది మళ్ళీ తిరిగి రాదు."
+    "deleteConfirm": "“{{name}}” ను దాని మడులు, పంటలు, పనులు, రికార్డులతో సహా తొలగించాలా? ఇది మళ్ళీ తిరిగి రాదు.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "సారాంశం",
