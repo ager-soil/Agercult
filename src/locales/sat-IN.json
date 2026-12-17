@@ -236,7 +236,9 @@
     "bulb": "ᱯᱮᱭᱟᱡᱽ ᱟᱨ ᱨᱚᱥᱩᱱ",
     "rhizome": "ᱥᱟᱥᱟᱝ ᱟᱨ ᱟᱫᱟ",
     "fruitTree": "ᱡᱚ",
-    "plantation": "ᱵᱟᱜᱟᱱ ᱯᱷᱚᱥᱚᱞ"
+    "plantation": "ᱵᱟᱜᱟᱱ ᱯᱷᱚᱥᱚᱞ",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "ᱯᱷᱚᱥᱚᱞ ᱥᱮᱞᱮᱫ",
@@ -850,6 +852,13 @@
     "cashew": "ᱠᱟᱡᱩ",
     "rubber": "ᱨᱟᱵᱟᱨ",
     "cocoa": "ᱠᱚᱠᱚ",
-    "arecanut": "ᱜᱩᱣᱟ"
+    "arecanut": "ᱜᱩᱣᱟ",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
