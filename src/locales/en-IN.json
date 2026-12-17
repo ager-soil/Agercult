@@ -236,7 +236,9 @@
     "bulb": "Onion & garlic",
     "rhizome": "Turmeric & ginger",
     "fruitTree": "Fruits",
-    "plantation": "Plantation crops"
+    "plantation": "Plantation crops",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "Add crop",
@@ -850,6 +852,13 @@
     "cashew": "Cashew",
     "rubber": "Natural Rubber",
     "cocoa": "Cocoa",
-    "arecanut": "Arecanut"
+    "arecanut": "Arecanut",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
