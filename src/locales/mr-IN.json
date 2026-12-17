@@ -236,7 +236,9 @@
     "bulb": "कांदा व लसूण",
     "rhizome": "हळद व आले",
     "fruitTree": "फळे",
-    "plantation": "मळ्याची पिके"
+    "plantation": "मळ्याची पिके",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "पीक जोडा",
@@ -850,6 +852,13 @@
     "cashew": "काजू",
     "rubber": "रबर",
     "cocoa": "कोको",
-    "arecanut": "सुपारी"
+    "arecanut": "सुपारी",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
