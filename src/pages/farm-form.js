@@ -47,12 +47,12 @@ export async function render(ctx) {
     const f = {
         name: h("input", { class: "input", required: true, maxlength: 80, value: farm.name || "", placeholder: t("farm.namePlaceholder") }),
         growingMethod: h("select", { class: "input" }, options([
-            ["soil", "Soil-based"], ["hydroponics", "Hydroponics"], ["aeroponics", "Aeroponics"],
-            ["substrate", "Substrate-based soilless"], ["mixed", "Mixed cultivation"]
+            ["soil", t("farm.soilBased")], ["hydroponics", t("farm.hydroponics")], ["aeroponics", t("farm.aeroponics")],
+            ["substrate", t("farm.substrate")], ["mixed", t("farm.mixed")]
         ], farm.growingMethod || "soil")),
         hydroponicSystem: h("select", { class: "input" }, options([
-            ["dwc", "DWC"], ["nft", "NFT"], ["ebbFlow", "Ebb and flow"], ["drip", "Drip"],
-            ["wick", "Wick"], ["other", "Other"]
+            ["dwc", t("farm.dwc")], ["nft", t("farm.nft")], ["ebbFlow", t("farm.ebbFlow")], ["drip", t("farm.drip")],
+            ["wick", t("farm.wick")], ["other", t("farm.other")]
         ], farm.hydroponicSystem || "dwc")),
         area: h("input", { class: "input", type: "number", min: 0, step: "any", value: farm.area ?? "" }),
         unit: h("select", { class: "input" }, options(Object.keys(AREA_UNITS).map(u => [u, t(`units.${u}`)]), farm.areaUnit || "acre")),
@@ -63,7 +63,7 @@ export async function render(ctx) {
         notes: h("textarea", { class: "input", rows: 2, maxlength: 1000 }, farm.notes || "")
     };
 
-    const hydroponicSystemField = field("Hydroponic system type", f.hydroponicSystem);
+    const hydroponicSystemField = field(t("farm.hydroponicSystem"), f.hydroponicSystem);
     hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
     f.growingMethod.addEventListener("change", () => {
         hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
@@ -187,7 +187,7 @@ export async function render(ctx) {
         h("section", { class: "card" },
             h("h2", {}, icon("Tractor", { size: 20 }), " ", t("farm.details")),
             field(t("farm.name"), f.name),
-            field("Growing method", f.growingMethod),
+            field(t("farm.growingMethod"), f.growingMethod),
             hydroponicSystemField,
             field(t("farm.address"), f.address),
             h("div", { class: "row-2" }, field(t("farm.area"), f.area), field(t("farm.areaUnit"), f.unit, f.unit.value === "bigha" || f.unit.value === "katha" ? t("units.bighaNote") : null)),
