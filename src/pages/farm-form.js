@@ -46,6 +46,14 @@ export async function render(ctx) {
 
     const f = {
         name: h("input", { class: "input", required: true, maxlength: 80, value: farm.name || "", placeholder: t("farm.namePlaceholder") }),
+        growingMethod: h("select", { class: "input" }, options([
+            ["soil", "Soil-based"], ["hydroponics", "Hydroponics"], ["aeroponics", "Aeroponics"],
+            ["substrate", "Substrate-based soilless"], ["mixed", "Mixed cultivation"]
+        ], farm.growingMethod || "soil")),
+        hydroponicSystem: h("select", { class: "input" }, options([
+            ["dwc", "DWC"], ["nft", "NFT"], ["ebbFlow", "Ebb and flow"], ["drip", "Drip"],
+            ["wick", "Wick"], ["other", "Other"]
+        ], farm.hydroponicSystem || "dwc")),
         area: h("input", { class: "input", type: "number", min: 0, step: "any", value: farm.area ?? "" }),
         unit: h("select", { class: "input" }, options(Object.keys(AREA_UNITS).map(u => [u, t(`units.${u}`)]), farm.areaUnit || "acre")),
         soilType: h("select", { class: "input" }, h("option", { value: "" }, t("common.notSure")), options(TEXTURE_KEYS.map(k => [k, t(`soil.${k}`)]), farm.soilType)),
@@ -54,6 +62,12 @@ export async function render(ctx) {
         address: h("input", { class: "input", maxlength: 200, value: farm.address || "", placeholder: t("farm.addressPlaceholder") }),
         notes: h("textarea", { class: "input", rows: 2, maxlength: 1000 }, farm.notes || "")
     };
+
+    const hydroponicSystemField = field("Hydroponic system type", f.hydroponicSystem);
+    hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
+    f.growingMethod.addEventListener("change", () => {
+        hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
+    });
 
     const status = h("div", { class: "loc-status" });
     const soilBox = h("div", { class: "soil-box" });
@@ -138,7 +152,9 @@ export async function render(ctx) {
             e.preventDefault();
             const area = f.area.value === "" ? null : Number(f.area.value);
             const record = {
-                name: f.name.value.trim(), area, areaUnit: f.unit.value,
+                name: f.name.value.trim(), growingMethod: f.growingMethod.value,
+                hydroponicSystem: f.growingMethod.value === "hydroponics" ? f.hydroponicSystem.value : null,
+                area, areaUnit: f.unit.value,
                 areaSqm: area ? Math.round(convertArea(area, f.unit.value, "sqm")) : 0,
                 soilType: f.soilType.value || null, irrigation: f.irrigation.value || null, ownership: f.ownership.value || null,
                 address: f.address.value.trim(), notes: f.notes.value.trim(),
@@ -171,6 +187,8 @@ export async function render(ctx) {
         h("section", { class: "card" },
             h("h2", {}, icon("Tractor", { size: 20 }), " ", t("farm.details")),
             field(t("farm.name"), f.name),
+            field("Growing method", f.growingMethod),
+            hydroponicSystemField,
             field(t("farm.address"), f.address),
             h("div", { class: "row-2" }, field(t("farm.area"), f.area), field(t("farm.areaUnit"), f.unit, f.unit.value === "bigha" || f.unit.value === "katha" ? t("units.bighaNote") : null)),
             h("div", { class: "row-2" }, field(t("farm.soilType"), f.soilType), field(t("farm.irrigation"), f.irrigation)),
