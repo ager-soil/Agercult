@@ -122,7 +122,20 @@
     "profile": "खेतक जानकारी",
     "saved": "खेत सेव भऽ गेल",
     "deleted": "खेत हटा देल गेल",
-    "deleteConfirm": "“{{name}}” केँ ओकर सभ प्लॉट, फसिल, काज आ रिकॉर्डक संग हटाबी? ई वापस नहि होयत।"
+    "deleteConfirm": "“{{name}}” केँ ओकर सभ प्लॉट, फसिल, काज आ रिकॉर्डक संग हटाबी? ई वापस नहि होयत।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "झलक",
