@@ -236,7 +236,9 @@
     "bulb": "पियाउज आ लहसुन",
     "rhizome": "हरदि आ आदी",
     "fruitTree": "फल",
-    "plantation": "बागान फसिल"
+    "plantation": "बागान फसिल",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "फसिल जोड़ू",
@@ -850,6 +852,13 @@
     "cashew": "काजू",
     "rubber": "रबर",
     "cocoa": "कोको",
-    "arecanut": "कसैली (सुपारी)"
+    "arecanut": "कसैली (सुपारी)",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
