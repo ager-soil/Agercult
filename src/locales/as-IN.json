@@ -122,7 +122,20 @@
     "profile": "পথাৰৰ পৰিচয়",
     "saved": "পথাৰ ছেভ হ'ল",
     "deleted": "পথাৰ মচি পেলোৱা হ'ল",
-    "deleteConfirm": "“{{name}}” আৰু ইয়াৰ সকলো ডৰা, শস্য, কাম আৰু হিচাপ মচিব নেকি? এইটো আৰু ঘূৰাই অনা নাযাব।"
+    "deleteConfirm": "“{{name}}” আৰু ইয়াৰ সকলো ডৰা, শস্য, কাম আৰু হিচাপ মচিব নেকি? এইটো আৰু ঘূৰাই অনা নাযাব।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "চমু বিৱৰণ",
