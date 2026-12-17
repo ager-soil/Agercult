@@ -236,7 +236,9 @@
     "bulb": "प्याज र लसुन",
     "rhizome": "बेसार र अदुवा",
     "fruitTree": "फलफूल",
-    "plantation": "बगान बाली"
+    "plantation": "बगान बाली",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "बाली थप्नुहोस्",
@@ -850,6 +852,13 @@
     "cashew": "काजु",
     "rubber": "रबर",
     "cocoa": "कोको",
-    "arecanut": "सुपारी"
+    "arecanut": "सुपारी",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
