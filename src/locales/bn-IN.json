@@ -122,7 +122,20 @@
     "profile": "খামারের পরিচয়",
     "saved": "খামার সেভ হয়েছে",
     "deleted": "খামার মুছে ফেলা হয়েছে",
-    "deleteConfirm": "“{{name}}” আর তার সব জমি, ফসল, কাজ ও হিসাব মুছে ফেলবেন? এটা আর ফেরানো যাবে না।"
+    "deleteConfirm": "“{{name}}” আর তার সব জমি, ফসল, কাজ ও হিসাব মুছে ফেলবেন? এটা আর ফেরানো যাবে না।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "সারাংশ",
