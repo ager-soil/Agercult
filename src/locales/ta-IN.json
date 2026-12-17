@@ -236,7 +236,9 @@
     "bulb": "வெங்காயம் & பூண்டு",
     "rhizome": "மஞ்சள் & இஞ்சி",
     "fruitTree": "பழங்கள்",
-    "plantation": "தோட்டப் பயிர்கள்"
+    "plantation": "தோட்டப் பயிர்கள்",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "பயிர் சேர்",
@@ -850,6 +852,13 @@
     "cashew": "முந்திரி",
     "rubber": "ரப்பர்",
     "cocoa": "கோகோ",
-    "arecanut": "பாக்கு"
+    "arecanut": "பாக்கு",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
