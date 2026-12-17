@@ -236,7 +236,9 @@
     "bulb": "ପିଆଜ ଓ ରସୁଣ",
     "rhizome": "ହଳଦୀ ଓ ଅଦା",
     "fruitTree": "ଫଳ",
-    "plantation": "ବଗିଚା ଫସଲ"
+    "plantation": "ବଗିଚା ଫସଲ",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "ଫସଲ ଯୋଡ଼ନ୍ତୁ",
@@ -850,6 +852,13 @@
     "cashew": "କାଜୁ",
     "rubber": "ରବର",
     "cocoa": "କୋକୋ",
-    "arecanut": "ଗୁଆ"
+    "arecanut": "ଗୁଆ",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
