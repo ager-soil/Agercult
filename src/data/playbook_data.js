@@ -705,12 +705,48 @@ export const PLAYBOOK = {
         nutrition: "Apply organic manure and balanced nutrients according to soil testing and palm age.",
         management: "Maintain drainage and suitable shade for young palms, mulch where appropriate and monitor fruit rot and spindle bug."
     },
+
+    dwarfPetunia: {
+        name: "Dwarf Petunia",
+        soil: "Use a light, well-drained potting mix or porous substrate in containers; avoid waterlogged roots.",
+        climate: "Best in mild to warm conditions with bright sunlight; protect from intense heat and prolonged heavy rain.",
+        nutrition: "Feed moderately with balanced flowering-plant nutrition; avoid excess nitrogen that favours foliage over blooms.",
+        management: "Choose compact dwarf cultivars, pinch young tips if needed, remove spent flowers and provide airflow."
+    },
+    aparajita: {
+        name: "Aparajita (Butterfly Pea)",
+        soil: "Grows in well-drained soil or an aerated container substrate; provide a trellis for its climbing stems.",
+        climate: "Warm tropical conditions and good sunlight are preferred; protect young plants from waterlogging and cold.",
+        nutrition: "Use modest balanced nutrition; avoid excessive nitrogen and maintain adequate phosphorus and potassium.",
+        management: "Train vines on a support, prune to manage growth and monitor aphids, caterpillars and leaf spots."
+    },
+    nightQueen: {
+        name: "Night Queen (Cestrum nocturnum)",
+        soil: "Use fertile, well-drained soil or a moisture-retentive but aerated container mix.",
+        climate: "Warm, frost-free conditions with bright light or partial sun; protect from cold and prolonged waterlogging.",
+        nutrition: "Apply moderate balanced nutrition during active growth; avoid excess nitrogen that can reduce flowering.",
+        management: "Grow as a shrub and prune after flowering. Its strong fragrance can be overwhelming; all plant parts are toxic if eaten."
+    },
+    tulip: {
+        name: "Tulip",
+        soil: "Use a loose, sharply drained growing medium; bulbs are highly susceptible to rot in waterlogged conditions.",
+        climate: "Tulips need a suitable cool period for bulb development and flowering; choose varieties and pre-cooled bulbs suited to the local climate.",
+        nutrition: "Use modest bulb-appropriate nutrition and avoid excessive nitrogen.",
+        management: "Plant healthy bulbs at the recommended depth, provide bright light and excellent drainage, and allow foliage to yellow naturally after flowering."
+    },
+    jasmine: {
+        name: "Jasmine (Jasminum spp.)",
+        soil: "Use fertile, well-drained soil or an aerated container substrate with reliable drainage.",
+        climate: "Most commonly grown jasmines prefer warm conditions and bright light; exact needs vary by species.",
+        nutrition: "Use balanced nutrition during active growth and avoid excess nitrogen when encouraging flowering.",
+        management: "Provide a trellis for climbing types, prune after flowering and monitor aphids, mites and scale insects."
+    },
     lily: {
-        name: "Lily",
-        soil: "For soilless production, use a clean, well-aerated substrate and a container suited to the bulb and root system.",
-        climate: "Cool to mild conditions are generally preferred; select cultivars suited to the local season.",
-        nutrition: "Use a complete, crop-appropriate nutrient programme and monitor pH and electrical conductivity in soilless systems.",
-        management: "Use healthy bulbs, provide support when needed, maintain airflow and avoid waterlogging around bulbs."
+        name: "True Lily (Lilium spp.)",
+        soil: "Use loose, well-drained soil or clean, aerated substrate; choose a deep container for the basal roots and bulb.",
+        climate: "Asiatic and Oriental lilies generally prefer cool to mild growing conditions; cultivar and bulb type determine the best planting season.",
+        nutrition: "Use balanced, crop-appropriate nutrition during active growth and monitor pH and electrical conductivity in soilless systems.",
+        management: "Plant healthy Lilium bulbs, keep the root zone cool and well drained, support tall stems when needed and distinguish true lilies from daylilies and other plants called lily."
     },
     marigold: {
         name: "Marigold",
