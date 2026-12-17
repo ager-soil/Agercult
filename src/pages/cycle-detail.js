@@ -155,7 +155,7 @@ export async function render(ctx) {
     const closed = cycle.status === "closed";
     const header = pageHeader(
         `${cropName(cycle.crop)}${cycle.variety ? ` · ${cycle.variety}` : ""}`,
-        [farm?.name, plot?.name, t(`season.${cycle.season || "kharif"}`), `${t(`method.${cycle.method || "sown"}`)} ${fmtDay(start)}`].filter(Boolean).join(" · "),
+        [farm?.name, plot?.name, t(`season.${cycle.season || "kharif"}`), `${t(`method.${cycle.method || "sown"}`)} ${fmtDay(start)}`, `Growing: ${{soil:"Soil-based",hydroponics:"Hydroponics",aeroponics:"Aeroponics",substrate:"Substrate-based",mixed:"Mixed"}[cycle.growingMethod || farm?.growingMethod || "soil"]}`, cycle.hydroponicSystem ? `System: ${cycle.hydroponicSystem.toUpperCase()}` : null].filter(Boolean).join(" · "),
         btn(t("log.add"), () => openLogForm({ farmId: cycle.farmId, cycleId: cycle.id }), { iconName: "ClipboardList", cls: "btn btn-primary" }),
         btn(t("harvest.add"), () => openHarvestForm({ cycle }).then(ok => ok && ctx.rerender()), { iconName: "Wheat", cls: "btn" }),
         linkBtn(`/cycles/${cycle.id}/edit`, t("common.edit"), "Pencil", "btn btn-ghost"),
