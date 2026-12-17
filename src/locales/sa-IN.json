@@ -236,7 +236,9 @@
     "bulb": "पलाण्डुः लशुनं च",
     "rhizome": "हरिद्रा आर्द्रकं च",
     "fruitTree": "फलानि",
-    "plantation": "रोपणसस्यानि"
+    "plantation": "रोपणसस्यानि",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "सस्यं योजयतु",
@@ -850,6 +852,13 @@
     "cashew": "काजुतकम्",
     "rubber": "रबर-वृक्षः",
     "cocoa": "कोको",
-    "arecanut": "पूगः"
+    "arecanut": "पूगः",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
