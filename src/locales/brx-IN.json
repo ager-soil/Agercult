@@ -236,7 +236,9 @@
     "bulb": "पियाज आरो रसुन",
     "rhizome": "हालदै आरो हाइजेंग",
     "fruitTree": "बिथाइ",
-    "plantation": "बागान आबाद"
+    "plantation": "बागान आबाद",
+    "flower": "Flowers",
+    "ornamental": "Ornamental plants"
   },
   "cycle": {
     "add": "आबाद दाजाब",
@@ -850,6 +852,13 @@
     "cashew": "काजु",
     "rubber": "रबर",
     "cocoa": "कोको",
-    "arecanut": "गोय"
+    "arecanut": "गोय",
+    "lily": "Lily",
+    "marigold": "Marigold",
+    "gerbera": "Gerbera",
+    "rose": "Rose",
+    "pothos": "Pothos",
+    "snakePlant": "Snake Plant",
+    "monstera": "Monstera"
   }
 }
