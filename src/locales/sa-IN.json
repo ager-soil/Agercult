@@ -122,7 +122,20 @@
     "profile": "क्षेत्रपरिचयः",
     "saved": "क्षेत्रं रक्षितम्",
     "deleted": "क्षेत्रं विलोपितम्",
-    "deleteConfirm": "“{{name}}” इति क्षेत्रं तस्य सर्वैः केदारैः, सस्यैः, कार्यैः, अभिलेखैः च सह विलोपयेत् किम्? इदं पुनः परावर्तयितुं न शक्यते।"
+    "deleteConfirm": "“{{name}}” इति क्षेत्रं तस्य सर्वैः केदारैः, सस्यैः, कार्यैः, अभिलेखैः च सह विलोपयेत् किम्? इदं पुनः परावर्तयितुं न शक्यते।",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "सारांशः",
