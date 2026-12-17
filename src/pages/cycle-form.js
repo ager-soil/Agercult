@@ -34,6 +34,14 @@ export async function render(ctx) {
     const f = {
         crop: h("select", { class: "input input-lg", required: true }, cropOptions(initialCrop, { placeholder: t("cycle.chooseCrop") })),
         variety: h("input", { class: "input", maxlength: 80, value: editing?.variety || "", placeholder: t("cycle.varietyHint") }),
+        growingMethod: h("select", { class: "input" }, options([
+            ["soil", "Soil-based"], ["hydroponics", "Hydroponics"], ["aeroponics", "Aeroponics"],
+            ["substrate", "Substrate-based soilless"], ["mixed", "Mixed cultivation"]
+        ], editing?.growingMethod || farm.growingMethod || "soil")),
+        hydroponicSystem: h("select", { class: "input" }, options([
+            ["dwc", "DWC"], ["nft", "NFT"], ["ebbFlow", "Ebb and flow"], ["drip", "Drip"],
+            ["wick", "Wick"], ["other", "Other"]
+        ], editing?.hydroponicSystem || farm.hydroponicSystem || "dwc")),
         plot: h("select", { class: "input" }, options(fields.map(x => [x.id, x.name]), editing?.fieldId ?? (Number(ctx.query.field) || fields[0]?.id))),
         method: h("select", { class: "input" }, options(["sown", "transplanted", "perennial"].map(k => [k, t(`method.${k}`)]), editing?.method || "sown")),
         sowing: h("input", { class: "input", type: "date", required: true, value: editing?.sowingDate || todayISO() }),
@@ -44,6 +52,11 @@ export async function render(ctx) {
         generate: h("input", { type: "checkbox", checked: !editing })
     };
     const transplantField = field(t("cycle.transplantDate"), f.transplant);
+    const hydroponicSystemField = field("Hydroponic system type", f.hydroponicSystem);
+    hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
+    f.growingMethod.addEventListener("change", () => {
+        hydroponicSystemField.hidden = f.growingMethod.value !== "hydroponics";
+    });
     const sowingLabel = h("span", {});
     const preview = h("div", { class: "cycle-preview" });
     const playbookHint = h("div", {});
@@ -88,7 +101,9 @@ export async function render(ctx) {
             const areaSqm = f.area.value ? Math.round(convertArea(Number(f.area.value), "acre", "sqm")) : (plot?.areaSqm || 0);
             const rec = {
                 farmId: farm.id, fieldId: Number(f.plot.value), crop: crop.key, variety: f.variety.value.trim(),
-                method: f.method.value, sowingDate: f.sowing.value,
+                method: f.method.value, growingMethod: f.growingMethod.value,
+                hydroponicSystem: f.growingMethod.value === "hydroponics" ? f.hydroponicSystem.value : null,
+                sowingDate: f.sowing.value,
                 transplantDate: f.method.value === "transplanted" ? f.transplant.value : null,
                 season: f.season.value, areaSqm, notes: f.notes.value.trim(), updatedAt: now()
             };
@@ -115,6 +130,7 @@ export async function render(ctx) {
             field(t("cycle.crop"), f.crop),
             playbookHint,
             h("div", { class: "row-2" }, field(t("cycle.variety"), f.variety), field(t("cycle.plot"), f.plot)),
+            h("div", { class: "row-2" }, field("Growing method", f.growingMethod), hydroponicSystemField),
             h("div", { class: "row-2" }, field(t("cycle.method"), f.method), field(t("cycle.season"), f.season)),
             h("div", { class: "row-2" }, h("label", { class: "field" }, h("span", { class: "field-label" }, sowingLabel), f.sowing), transplantField),
             field(t("cycle.areaAcres"), f.area, t("cycle.areaHint")),
