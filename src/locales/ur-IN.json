@@ -122,7 +122,20 @@
     "profile": "فارم کی جانکاری",
     "saved": "فارم محفوظ ہو گیا",
     "deleted": "فارم مٹا دیا گیا",
-    "deleteConfirm": "“{{name}}” کو اس کے سبھی کھیتوں، فصلوں، کاموں اور ریکارڈ کے ساتھ مٹا دیں؟ یہ واپس نہیں ہو سکتا۔"
+    "deleteConfirm": "“{{name}}” کو اس کے سبھی کھیتوں، فصلوں، کاموں اور ریکارڈ کے ساتھ مٹا دیں؟ یہ واپس نہیں ہو سکتا۔",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "خلاصہ",
