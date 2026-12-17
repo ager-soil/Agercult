@@ -39,6 +39,8 @@ const CATEGORY = {
                   stages: [["vegetative", 0, .9], ["flowering", .3, .95], ["fruitDevelopment", .45, 1.0], ["maturity", .8, .95]] },
     flower:     { base: 8, cap: 32, duration: 120, heatMax: 35, coldMin: 5, sensitive: ["flowering"],
                   stages: [["seedling", 0, .6], ["vegetative", .18, .85], ["flowering", .55, 1.05], ["maturity", .92, .8]] },
+    floweringPerennial: { base: 10, cap: 35, duration: 240, heatMax: 38, coldMin: 5, sensitive: ["flowering"], perennial: true,
+                  stages: [["vegetative", 0, .75], ["flowering", .4, 1.05], ["maturity", .95, .7]] },
     ornamental: { base: 10, cap: 34, duration: 365, heatMax: 38, coldMin: 8, sensitive: [], perennial: true,
                   stages: [["vegetative", 0, .75], ["maturity", .95, .7]] }
 };
@@ -58,7 +60,8 @@ const CATEGORY_OF = {
     rhizome: "turmeric ginger",
     fruitTree: "banana mango guava pomegranate grapes litchi jackfruit papaya pineapple apple pear peach plum ber aonla sapota drumstick",
     plantation: "tea coffee coconut rubber cocoa arecanut cashew cardamom",
-    flower: "lily marigold gerbera rose",
+    flower: "lily marigold gerbera rose dwarfPetunia tulip",
+    floweringPerennial: "aparajita nightQueen jasmine",
     ornamental: "pothos snakePlant monstera"
 };
 
@@ -68,7 +71,7 @@ const DURATION = {
     soybean: 100, groundnut: 115, mustard: 120, sesame: 90, sunflower: 95, safflower: 130, castor: 160, linseed: 130, niger: 110,
     cumin: 120, coriander: 100, fenugreek: 95, cotton: 165, jute: 120, sugarcane: 330,
     tomato: 120, chilli: 150, brinjal: 140, okra: 90, cucumber: 65, pumpkin: 110, capsicum: 130, watermelon: 90, muskmelon: 85,
-    lily: 150, marigold: 75, gerbera: 150, rose: 180, pothos: 365, snakePlant: 365, monstera: 365,
+    lily: 150, marigold: 75, gerbera: 150, rose: 180, dwarfPetunia: 100, aparajita: 180, nightQueen: 240, tulip: 120, jasmine: 240, pothos: 365, snakePlant: 365, monstera: 365,
     cauliflower: 90, cabbage: 90, broccoli: 85, spinach: 45, amaranth: 40, lettuce: 55, celery: 120,
     potato: 100, radish: 45, carrot: 90, beetroot: 70, turnip: 60, colocasia: 180, yam: 240,
     onion: 120, garlic: 140, turmeric: 250, ginger: 240, banana: 330, papaya: 300, pineapple: 450
