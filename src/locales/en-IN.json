@@ -122,7 +122,20 @@
     "profile": "Farm profile",
     "saved": "Farm saved",
     "deleted": "Farm deleted",
-    "deleteConfirm": "Delete “{{name}}” with all its plots, crops, tasks and records? This cannot be undone."
+    "deleteConfirm": "Delete “{{name}}” with all its plots, crops, tasks and records? This cannot be undone.",
+    "growingMethod": "Growing method",
+    "hydroponicSystem": "Hydroponic system type",
+    "soilBased": "Soil-based",
+    "hydroponics": "Hydroponics",
+    "aeroponics": "Aeroponics",
+    "substrate": "Substrate-based soilless",
+    "mixed": "Mixed cultivation",
+    "dwc": "DWC",
+    "nft": "NFT",
+    "ebbFlow": "Ebb and flow",
+    "drip": "Drip",
+    "wick": "Wick",
+    "other": "Other"
   },
   "farmTabs": {
     "overview": "Overview",
