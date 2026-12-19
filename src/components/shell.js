@@ -80,7 +80,7 @@ export async function renderShell() {
     mount(side,
         h("div", { class: "sidenav-head only-mobile" }, brand(), h("button", { class: "icon-btn", "aria-label": t("common.close"), onclick: () => document.body.classList.remove("drawer-open") }, icon("X"))),
         NAV.map(g => h("div", { class: "nav-group" },
-            h("div", { class: "nav-group-title" }, t(g.group)),
+            h("div", { class: "nav-group-title" }, `${t(g.group)}${g.group === "nav.groupAi" ? " (Coming Soon)" : ""}`),
             g.items.map(it => h("a", { href: link(it.path), class: "nav-link", dataset: { path: it.path }, onclick: () => document.body.classList.remove("drawer-open") },
                 icon(it.icon), h("span", {}, t(it.key)))))),
         h("div", { class: "sidenav-foot" },
