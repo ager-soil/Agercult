@@ -17,13 +17,12 @@ const NAV = [
         { path: "/logs", icon: "ClipboardList", key: "nav.logs" },
         { path: "/yield", icon: "ChartColumn", key: "nav.yield" }
     ] },
+    { group: "nav.groupKnowledge", items: [
+        { path: "/playbook", icon: "BookOpen", key: "nav.playbook" }
+    ] },
     { group: "nav.groupAi", items: [
         { path: "/agerbot", icon: "ScanLine", key: "nav.agerbot" },
         { path: "/expert", icon: "MessagesSquare", key: "nav.expert" }
-    ] },
-    { group: "nav.groupKnowledge", items: [
-        { path: "/playbook", icon: "BookOpen", key: "nav.playbook" },
-        { path: "/settings", icon: "Settings", key: "nav.settings" }
     ] }
 ];
 const BOTTOM = ["/", "/farms", "/calendar", "/agerbot"];
@@ -84,8 +83,13 @@ export async function renderShell() {
             g.items.map(it => h("a", { href: link(it.path), class: "nav-link", dataset: { path: it.path }, onclick: () => document.body.classList.remove("drawer-open") },
                 icon(it.icon), h("span", {}, t(it.key)))))),
         h("div", { class: "sidenav-foot" },
-            h("div", { class: "avatar" }, (store.profile.name || "?").trim().charAt(0).toUpperCase()),
-            h("div", {}, h("strong", {}, store.profile.name), h("small", {}, t(`roles.${store.profile.role || "farmer"}`)))));
+            h("div", { class: "sidenav-profile" },
+                h("div", { class: "avatar" }, (store.profile.name || "?").trim().charAt(0).toUpperCase()),
+                h("div", { class: "sidenav-profile-info" }, h("strong", {}, store.profile.name), h("small", {}, t(`roles.${store.profile.role || "farmer"}`)))),
+            h("a", {
+                href: link("/settings"), class: "sidenav-settings-link", "aria-label": t("nav.settings"),
+                onclick: () => document.body.classList.remove("drawer-open")
+            }, icon("Settings"), h("span", {}, t("nav.settings")))));
 
     const flat = NAV.flatMap(g => g.items);
     mount(bottom,
