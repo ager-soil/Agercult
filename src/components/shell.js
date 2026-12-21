@@ -25,7 +25,7 @@ const NAV = [
         { path: "/expert", icon: "MessagesSquare", key: "nav.expert" }
     ] }
 ];
-const BOTTOM = ["/", "/farms", "/calendar", "/agerbot"];
+const BOTTOM = ["/", "/farms", "/calendar", "/playbook"];
 
 export function openLanguagePicker() {
     return openModal({
