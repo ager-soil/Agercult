@@ -94,7 +94,7 @@ export async function renderShell() {
     const flat = NAV.flatMap(g => g.items);
     mount(bottom,
         BOTTOM.map(p => flat.find(i => i.path === p)).map(it =>
-            h("a", { href: link(it.path), class: "bottom-link", dataset: { path: it.path } }, icon(it.icon), h("span", {}, t(it.key)))),
+            h("a", { href: link(it.path), class: "bottom-link", dataset: { path: it.path } }, icon(it.icon), h("span", {}, it.path === "/playbook" ? t(it.key).replace(/^Crop\s+/i, "") : t(it.key)))),
         h("button", { class: "bottom-link", type: "button", onclick: () => document.body.classList.add("drawer-open") }, icon("Menu"), h("span", {}, t("nav.more"))));
 
     updateShellActive(location.hash.replace(/^#/, "").split("?")[0] || "/");
